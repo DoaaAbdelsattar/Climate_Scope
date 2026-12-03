@@ -1,0 +1,118 @@
+table 'gold MLClusterFeatures'
+	lineageTag: 14c97e14-6e77-40e1-9ce9-fd7bc447134f
+
+	column ISO3
+		dataType: string
+		lineageTag: 862a32a1-d226-47f8-94c9-6c787caae0be
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: ISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: f298a310-3219-4a8f-ba35-2340c7081e59
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CO2PerPerson
+		dataType: double
+		lineageTag: 69c83b93-7300-4250-933f-ae34293c9db4
+		summarizeBy: sum
+		sourceColumn: CO2PerPerson
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CO2PerGDP
+		dataType: double
+		lineageTag: ea93f310-971b-4f99-819d-a4cf3a615c3e
+		summarizeBy: sum
+		sourceColumn: CO2PerGDP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Growth2013To2023Pct
+		dataType: double
+		lineageTag: e9a135de-3961-42fb-88d0-b887cbc2c46c
+		summarizeBy: sum
+		sourceColumn: Growth2013To2023Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RenewablesElectricityPct
+		dataType: double
+		lineageTag: 870dd065-bfe4-4467-a7dd-2f212b009d51
+		summarizeBy: sum
+		sourceColumn: RenewablesElectricityPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NDGainScore
+		dataType: double
+		lineageTag: 4386587d-3121-45d5-87ec-b23bcd6f020e
+		summarizeBy: sum
+		sourceColumn: NDGainScore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ElectricityAccessPct
+		dataType: double
+		lineageTag: 4b8f5c75-dd19-4498-9fef-f8b052c98485
+		summarizeBy: sum
+		sourceColumn: ElectricityAccessPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WarmingCPerDecade
+		dataType: double
+		lineageTag: 2853562e-c0fb-4764-aec6-481c72b74d25
+		summarizeBy: sum
+		sourceColumn: WarmingCPerDecade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ClusterID
+		dataType: int64
+		formatString: 0
+		lineageTag: 24d1b29a-4e2b-4c3a-8186-bfc5360befbd
+		summarizeBy: none
+		sourceColumn: ClusterID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClusterName
+		dataType: string
+		lineageTag: e14c832a-4107-4df6-88d1-4a46871acdab
+		summarizeBy: none
+		sourceColumn: ClusterName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold MLClusterFeatures' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw", [EnableCrossDatabaseFolding = true]),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "MLClusterFeatures"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

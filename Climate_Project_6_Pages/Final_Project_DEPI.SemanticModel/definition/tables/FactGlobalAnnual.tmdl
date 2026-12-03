@@ -1,0 +1,68 @@
+table FactGlobalAnnual
+	lineageTag: 0f5ee6c6-d77b-4b6f-9603-d72faa463891
+
+	column YearKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5d61e3f8-8f59-4551-ac0b-eea12368511a
+		summarizeBy: none
+		sourceColumn: YearKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column GlobalSeriesKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cedb324-1a45-4452-af8c-9d26d17f5cab
+		summarizeBy: none
+		sourceColumn: GlobalSeriesKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: 571417ff-53e8-4f3c-8a03-7ffe6eec3c35
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LowerBound
+		dataType: double
+		lineageTag: c034dee7-60cb-4360-bcda-fbeb8a95a3b2
+		summarizeBy: sum
+		sourceColumn: LowerBound
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UpperBound
+		dataType: double
+		lineageTag: 2e89ed63-b21f-4af9-872c-08cb3e2cba39
+		summarizeBy: sum
+		sourceColumn: UpperBound
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactGlobalAnnual = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactGlobalAnnual"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(#"Navigation 1",{"ObservationDays"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,72 @@
+table DimSector
+	lineageTag: 32dca0c4-6a36-42d7-8e72-b88af5964829
+
+	column SectorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: da8b812b-42a9-4998-b2b6-1f5bb244302d
+		summarizeBy: none
+		sourceColumn: SectorKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SectorName
+		dataType: string
+		lineageTag: 998361e7-bfac-4db9-b377-7b4a6d65a788
+		summarizeBy: none
+		sourceColumn: SectorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentSectorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b90320d5-42db-41a8-8c64-6dcc305e96c9
+		summarizeBy: none
+		sourceColumn: ParentSectorKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SectorLevel
+		dataType: string
+		lineageTag: 09104b8a-14f9-4f29-8a02-2430f36bb518
+		summarizeBy: none
+		sourceColumn: SectorLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsMainSector =
+			
+			'DimSector'[SectorLevel] = "Sector"
+			    && 'DimSector'[SectorName] <> "Land Use, Land-Use Change and Forestry"
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c5811759-901b-4ca0-aa9b-072dfc21f8c7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentName = LOOKUPVALUE(DimSector[SectorName],DimSector[SectorKey],DimSector[ParentSectorKey])
+		lineageTag: d75de5a7-4075-4a26-9818-b1634be037ed
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSector = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimSector"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

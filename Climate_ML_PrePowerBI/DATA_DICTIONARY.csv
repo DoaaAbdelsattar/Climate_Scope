@@ -1,0 +1,19 @@
+﻿CSV,SQLTable,UniqueGrain,Columns
+anomaly_review.csv,gold.MLAnomalyReview,ISO3 + YearKey,"ISO3 CHAR(3); YearKey INT; PriorCO2Mt DECIMAL(28,10); TerritorialCO2Mt DECIMAL(28,10); EmitterSize VARCHAR(12); ExpectedGrowth DECIMAL(28,10); ActualGrowth DECIMAL(28,10); IsAnomaly BIT; ModelVersion VARCHAR(64); CountryName NVARCHAR(160); AbsoluteError_pp DECIMAL(28,10); Threshold_pp DECIMAL(28,10)"
+anomaly_thresholds.csv,gold.MLAnomalyThresholds,EmitterSize,"EmitterSize VARCHAR(12); Threshold_pp DECIMAL(28,10)"
+clustering_algorithm_comparison.csv,gold.MLClusteringAlgorithmComparison,Algorithm + Parameters,"Algorithm NVARCHAR(40); Parameters NVARCHAR(100); Groups INT; AssignedCountries INT; NoiseCountries INT; Silhouette DECIMAL(28,10); ARIWithKMeans DECIMAL(28,10)"
+clustering_features.csv,gold.MLClusterFeatures,ISO3,"ISO3 CHAR(3); CountryName NVARCHAR(160); CO2PerPerson DECIMAL(28,10); CO2PerGDP DECIMAL(28,10); Growth2013To2023Pct DECIMAL(28,10); RenewablesElectricityPct DECIMAL(28,10); NDGainScore DECIMAL(28,10); ElectricityAccessPct DECIMAL(28,10); WarmingCPerDecade DECIMAL(28,10); ClusterID INT; ClusterName NVARCHAR(160)"
+cluster_exclusions.csv,gold.MLClusterExclusions,ISO3,ISO3 CHAR(3); CountryName NVARCHAR(160); MissingOrInvalidInputs NVARCHAR(1000)
+cluster_profiles.csv,gold.MLClusterProfiles,ClusterID,"ClusterID INT; ClusterName NVARCHAR(160); Countries INT; CO2PerPerson DECIMAL(28,10); CO2PerGDP DECIMAL(28,10); Growth2013To2023Pct DECIMAL(28,10); RenewablesElectricityPct DECIMAL(28,10); NDGainScore DECIMAL(28,10); ElectricityAccessPct DECIMAL(28,10); WarmingCPerDecade DECIMAL(28,10)"
+cluster_selection.csv,gold.MLClusterSelection,K,"K INT; Silhouette DECIMAL(28,10); MeanARI DECIMAL(28,10); MinARI DECIMAL(28,10); SmallestCluster INT"
+data_coverage.csv,gold.MLDataCoverage,Metric,"Metric NVARCHAR(80); MissingRows INT; MissingPct DECIMAL(28,10); FirstValidYear DECIMAL(28,10); LastValidYear DECIMAL(28,10)"
+driver_diagnostics.csv,gold.MLDriverDiagnostics,CountryYears,"CountryYears INT; Countries INT; WithinR2 DECIMAL(28,10); ResidualStdLogUnits DECIMAL(28,10)"
+driver_intervals.csv,gold.MLDriverIntervals,DriverName,"DriverName NVARCHAR(80); Coefficient DECIMAL(28,10); StdError DECIMAL(28,10); CI95Low DECIMAL(28,10); CI95High DECIMAL(28,10); PValue DECIMAL(28,10)"
+driver_scenarios.csv,gold.MLDriverScenarios,Scenario,"Scenario NVARCHAR(160); AssociatedChangePct DECIMAL(28,10); CI95LowPct DECIMAL(28,10); CI95HighPct DECIMAL(28,10)"
+driver_sensitivity.csv,gold.MLDriverSensitivity,Specification,"Specification NVARCHAR(160); Coefficient DECIMAL(28,10); AssociatedChangePctFor10pp DECIMAL(28,10); CI95LowPct DECIMAL(28,10); CI95HighPct DECIMAL(28,10); CountryYears INT"
+growth_error_by_emitter_size.csv,gold.MLGrowthErrorBySize,EmitterSize,"EmitterSize VARCHAR(12); Naive MAE (pp) DECIMAL(28,10); Median MAE (pp) DECIMAL(28,10)"
+growth_test_metrics.csv,gold.MLGrowthTestMetrics,Rule,"Rule NVARCHAR(100); TestMAE_pp DECIMAL(28,10); TestRMSE_pp DECIMAL(28,10); TestR2_Growth DECIMAL(28,10)"
+growth_time_split.csv,gold.MLGrowthTimeSplit,Split,Split VARCHAR(20); Rows INT; Countries INT; FirstYear INT; LastYear INT
+ml_anomaly.csv,gold.MLAnomaly,ISO3 + YearKey,"ISO3 CHAR(3); YearKey INT; ExpectedGrowth DECIMAL(28,10); ActualGrowth DECIMAL(28,10); IsAnomaly BIT; ModelVersion VARCHAR(64)"
+ml_cluster_assignment.csv,gold.MLClusterAssignment,ISO3,ISO3 CHAR(3); ClusterID INT; ClusterName NVARCHAR(160); ModelVersion VARCHAR(64)
+ml_driver_coefficients.csv,gold.MLDriverCoefficients,DriverName,"DriverName NVARCHAR(80); Coefficient DECIMAL(28,10); StdError DECIMAL(28,10); ModelVersion VARCHAR(64)"

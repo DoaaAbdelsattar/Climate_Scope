@@ -1,0 +1,110 @@
+relationship 1dd9b702-9423-4f08-9040-324d85df9747
+	fromColumn: FactCountryDisasterYear.CountryKey
+	toColumn: DimCountry.CountryKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship f81e4b79-7757-45e7-8828-88ee00018cf1
+	fromColumn: FactCountryDisasterYear.DisasterTypeKey
+	toColumn: DimDisasterType.DisasterTypeKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0e64915d-3bf5-4aca-a6b3-0e3f518d3970
+	fromColumn: FactCountryDisasterYear.YearKey
+	toColumn: DimYear.YearKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3a18c47a-bdf3-4b21-b536-5bdbedba60c0
+	fromColumn: FactCountrySectorYear.CountryKey
+	toColumn: DimCountry.CountryKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9a8b3421-61c8-4df2-a487-d1a881e4aeab
+	fromColumn: FactCountrySectorYear.SectorKey
+	toColumn: DimSector.SectorKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship ea1b3e77-7d4c-4b76-9a1b-4418ad76121c
+	fromColumn: FactCountrySectorYear.YearKey
+	toColumn: DimYear.YearKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 977e4c29-9c50-4898-8425-0f70b6c49cd9
+	fromColumn: FactCountryYear.CountryKey
+	toColumn: DimCountry.CountryKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 778bb541-83c5-4304-a460-08d008331dd4
+	fromColumn: FactCountryYear.YearKey
+	toColumn: DimYear.YearKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9d392acd-e042-4b96-ac54-3fc4daef5ba3
+	fromColumn: FactGlobalAnnual.GlobalSeriesKey
+	toColumn: DimGlobalSeries.GlobalSeriesKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship d52d9b01-988f-4de6-a6b0-a0718a4c40e9
+	fromColumn: FactGlobalAnnual.YearKey
+	toColumn: DimYear.YearKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0cbd5510-e98e-280a-b249-50f8d638a89a
+	fromColumn: ElecMix.CountryKey
+	toColumn: DimCountry.CountryKey
+
+relationship 2a1ba953-bdbc-c122-b957-79442c97628a
+	fromColumn: ElecMix.YearKey
+	toColumn: DimYear.YearKey
+
+relationship 02ae88ef-91a7-4996-a7cf-f69fb7a91ea3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold MLRunMetadata'.SnapshotUTC
+	toColumn: LocalDateTable_74eb6ec7-2b10-4b6f-807b-3a6b9c3cadad.Date
+
+relationship 2f11af79-5c0d-4404-8938-32ad3b0b93af
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold MLRunMetadata'.LoadedAtUTC
+	toColumn: LocalDateTable_73f9b836-2f78-4587-984a-4f448bc0e087.Date
+
+relationship fa0345f8-5898-8c3c-8c40-ee519299175c
+	fromColumn: 'gold MLAnomalyReview'.ISO3
+	toColumn: MLDimCountry.ISO3
+
+relationship 7e25c26e-a7f8-a1ff-f74d-2ac52aeadc48
+	fromColumn: 'gold MLClusterFeatures'.ClusterID
+	toColumn: 'gold MLClusterProfiles'.ClusterID
+
+relationship bcd07d69-cddd-773e-7919-6e6631c370a1
+	fromColumn: 'gold MLClusterFeatures'.ISO3
+	toColumn: MLDimCountry.ISO3
+
+relationship 20e0e6e2-56e6-e7c7-a55a-e4a0f84e0eb8
+	fromColumn: 'gold MLClusterExclusions'.ISO3
+	toColumn: MLDimCountry.ISO3
+
+relationship 6a12c551-7e90-c363-7f74-4ea6af406c56
+	fromColumn: 'gold MLAnomalyReview'.YearKey
+	toColumn: MLDimYear.YearKey
+
+relationship 091f3ecd-84dd-5d27-9397-6c93ad71e125
+	fromColumn: MLCountryRepresentativeness.ISO3
+	toColumn: MLDimCountry.ISO3
+
+relationship 44fb093a-688d-5aa6-8ad2-d385412d86aa
+	fromColumn: MLCountryRepresentativeness.ClusterID
+	toColumn: 'gold MLClusterProfiles'.ClusterID
+
+relationship 644f388d-8750-526f-bdaa-835a54165602
+	fromColumn: 'gold MLGrowthErrorBySize'.EmitterSize
+	toColumn: MLEmitterSize.EmitterSize
+

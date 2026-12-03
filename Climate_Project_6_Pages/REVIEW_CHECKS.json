@@ -1,0 +1,11 @@
+{
+  "seven_review_items_structural_checks": "passed",
+  "ci_percentage_scale_check": "passed against earlier audited snapshot",
+  "buttons_point_to_existing_pages": true,
+  "hidden_methods_page": "ml_methods_documentation",
+  "six_visible_dashboards": true,
+  "filter_scope_routes": "passed",
+  "original_four_pages_byte_identical": true,
+  "live_sql_refresh_tested": false,
+  "desktop_render_of_this_revision_tested": false
+}

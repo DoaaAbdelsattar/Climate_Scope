@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Final_Project_DEPI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "72181c32-a547-4f16-8cc9-30fa57849d7a"
+  }
+}

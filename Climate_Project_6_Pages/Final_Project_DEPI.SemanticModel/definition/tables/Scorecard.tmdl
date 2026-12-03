@@ -1,0 +1,31 @@
+table Scorecard
+	lineageTag: 1116f546-37ea-4d10-9986-5a2a7d883245
+
+	column Metric
+		lineageTag: e0a08735-8e98-4f12-b537-af55e3a71a59
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		formatString: 0
+		lineageTag: 28cc8083-df4a-4bac-b780-bc89605e4638
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Scorecard = calculated
+		mode: import
+		source =
+				DATATABLE("Metric",STRING,"Order",INTEGER,{
+				{"CO2 (Mt)",1},{"CO2 per person (t)",2},{"CO2 per $ GDP (kg)",3},
+				{"Renewables % of electricity",4},{"Forest % of land",5},{"Electricity access %",6},
+				{"ND-GAIN score",7},{"Disaster deaths, last 10 yrs",8}})
+
+	annotation PBI_Id = 9e06cd9443284c9a925f0ba25e08692b
+

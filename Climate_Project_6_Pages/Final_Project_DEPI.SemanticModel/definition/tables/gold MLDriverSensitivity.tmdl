@@ -1,0 +1,69 @@
+table 'gold MLDriverSensitivity'
+	lineageTag: 246d98b2-2dfb-45a7-beb6-57b1c2692ab3
+
+	column Specification
+		dataType: string
+		lineageTag: 1308aa40-76af-45aa-9d1d-a084fe89e3b1
+		summarizeBy: none
+		sourceColumn: Specification
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coefficient
+		dataType: double
+		lineageTag: 01462c37-d210-44bd-bc4c-ceb43a1a699a
+		summarizeBy: sum
+		sourceColumn: Coefficient
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AssociatedChangePctFor10pp
+		dataType: double
+		lineageTag: 7edcc1cc-bd81-41be-b84f-ee0b13a3203d
+		summarizeBy: sum
+		sourceColumn: AssociatedChangePctFor10pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CI95LowPct
+		dataType: double
+		lineageTag: 47ac53bb-f195-4894-aa87-de015fd91756
+		summarizeBy: sum
+		sourceColumn: CI95LowPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CI95HighPct
+		dataType: double
+		lineageTag: 9b00e28b-6fd7-43e6-b3e6-2dd77b063683
+		summarizeBy: sum
+		sourceColumn: CI95HighPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CountryYears
+		dataType: int64
+		formatString: 0
+		lineageTag: 1578d495-972c-49e8-864b-7b1775f7aff0
+		summarizeBy: sum
+		sourceColumn: CountryYears
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold MLDriverSensitivity' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw", [EnableCrossDatabaseFolding = true]),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "MLDriverSensitivity"]}[Data]
+				in
+				  #"Navigation 1"
+

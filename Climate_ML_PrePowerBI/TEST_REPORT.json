@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "reference_run": "20261201T202610Z_1aa2b7e6",
+  "checks": [
+    "Repeated final validation is idempotent",
+    "Modified input snapshot rejected",
+    "Modified ND-GAIN input rejected",
+    "Mixed or edited output rejected",
+    "Different-run receipt rejected",
+    "Partial four-notebook execution rejected",
+    "Changed notebook code rejected",
+    "Changed runtime versions rejected",
+    "Finalized input cannot start another model pass",
+    "Modified delivery metadata rejected",
+    "Restored complete delivery passes every check",
+    "Python SQL extraction branch uses view and commits a serializable read (mock transport)",
+    "Wrong SQL database rejected with rollback",
+    "Loader mutations are restricted to additive gold.ML tables; original files remain unchanged",
+    "All 18 CSVs reconcile against original saved reference outputs (numeric tolerance; v2 ModelVersion)"
+  ],
+  "reference_scope": {
+    "rows": 7019,
+    "countries": 195,
+    "included_clusters": 166,
+    "excluded_clusters": 29,
+    "anomaly_country_years": 960,
+    "flags": 62
+  },
+  "result_csvs": 18,
+  "charts": 14,
+  "sql_execution": "Not executed on a real SQL Server. Python SQL transport mocked; T-SQL statically reviewed."
+}

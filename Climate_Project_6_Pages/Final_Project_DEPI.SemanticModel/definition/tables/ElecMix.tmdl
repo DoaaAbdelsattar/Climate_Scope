@@ -1,0 +1,80 @@
+table ElecMix
+	lineageTag: 3b7323e6-2569-424e-b2c0-99b39538cb1b
+
+	column CountryKey
+		formatString: 0
+		lineageTag: 40813845-4634-4427-a7f2-6f9286fc7d7e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CountryKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearKey
+		formatString: 0
+		lineageTag: c6b40b66-5965-4681-8003-965228628b89
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		lineageTag: 31c08e01-424d-4eed-af8d-5b9e68ca9e45
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Source]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		formatString: 0
+		lineageTag: 13f77a40-45ee-4508-af08-5348357197cf
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TWh
+		lineageTag: 39a3e431-0184-428d-add6-bf1d9710d525
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [TWh]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ElecMix = calculated
+		mode: import
+		source =
+				
+				UNION(
+				SELECTCOLUMNS(FactCountryYear,"CountryKey",FactCountryYear[CountryKey],
+				"YearKey",FactCountryYear[YearKey],"Source","Coal","Order",1,
+				"TWh",FactCountryYear[CoalElectricityTWh]),
+				SELECTCOLUMNS(FactCountryYear,"CountryKey",FactCountryYear[CountryKey],
+				"YearKey",FactCountryYear[YearKey],"Source","Gas","Order",2,
+				"TWh",FactCountryYear[GasElectricityTWh]),
+				SELECTCOLUMNS(FactCountryYear,"CountryKey",FactCountryYear[CountryKey],
+				"YearKey",FactCountryYear[YearKey],"Source","Oil","Order",3,
+				"TWh",FactCountryYear[OilElectricityTWh]),
+				SELECTCOLUMNS(FactCountryYear,"CountryKey",FactCountryYear[CountryKey],
+				"YearKey",FactCountryYear[YearKey],"Source","Nuclear","Order",4,
+				"TWh",FactCountryYear[NuclearElectricityTWh]),
+				SELECTCOLUMNS(FactCountryYear,"CountryKey",FactCountryYear[CountryKey],
+				"YearKey",FactCountryYear[YearKey],"Source","Hydro","Order",5,
+				"TWh",FactCountryYear[HydroElectricityTWh]),
+				SELECTCOLUMNS(FactCountryYear,"CountryKey",FactCountryYear[CountryKey],
+				"YearKey",FactCountryYear[YearKey],"Source","Wind","Order",6,
+				"TWh",FactCountryYear[WindElectricityTWh]),
+				SELECTCOLUMNS(FactCountryYear,"CountryKey",FactCountryYear[CountryKey],
+				"YearKey",FactCountryYear[YearKey],"Source","Solar","Order",7,
+				"TWh",FactCountryYear[SolarElectricityTWh]),
+				SELECTCOLUMNS(FactCountryYear,"CountryKey",FactCountryYear[CountryKey],
+				"YearKey",FactCountryYear[YearKey],"Source","Biofuel","Order",8,
+				"TWh",FactCountryYear[BiofuelElectricityTWh]))
+
+	annotation PBI_Id = cb2882b386a742c797cc46cb88a61392
+

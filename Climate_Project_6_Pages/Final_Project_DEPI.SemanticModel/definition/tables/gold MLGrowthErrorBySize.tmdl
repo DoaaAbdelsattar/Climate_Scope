@@ -1,0 +1,40 @@
+table 'gold MLGrowthErrorBySize'
+	lineageTag: 04f08e94-d9ad-47c4-b53c-0e523b857722
+
+	column EmitterSize
+		dataType: string
+		lineageTag: a6ea5fe5-6dfa-4d09-8118-b2c7847950d0
+		summarizeBy: none
+		sourceColumn: EmitterSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Naive MAE (pp)'
+		dataType: double
+		lineageTag: 0c436360-1feb-418d-b71b-120fa5ecd4d9
+		summarizeBy: sum
+		sourceColumn: Naive MAE (pp)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Median MAE (pp)'
+		dataType: double
+		lineageTag: 83327133-5f79-4c02-8e32-3ebf48204afa
+		summarizeBy: sum
+		sourceColumn: Median MAE (pp)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold MLGrowthErrorBySize' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw", [EnableCrossDatabaseFolding = true]),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "MLGrowthErrorBySize"]}[Data]
+				in
+				  #"Navigation 1"
+

@@ -1,0 +1,21 @@
+table MLProfileMetric
+	lineageTag: ce641b5d-b3ea-4df0-876f-020d6f26b260
+
+	column Metric
+		dataType: string
+		lineageTag: 9e5fc508-c698-4130-8945-c7f104af40bb
+		summarizeBy: none
+		sourceColumn: [Metric]
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: 706b05be-f7c9-4cd2-8896-f3758dcdcf30
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	partition MLProfileMetric = calculated
+		mode: import
+		source = DATATABLE ( "Metric", STRING, "Order", INTEGER, { { "CO2 (t/person)", 1 }, { "CO2 per GDP (kg / 2021 PPP $)", 2 }, { "CO2 change 2013-2023 (%)", 3 }, { "Renewable electricity (%)", 4 }, { "ND-GAIN score", 5 }, { "Electricity access (%)", 6 }, { "Warming trend (C / decade)", 7 } } )
+

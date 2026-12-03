@@ -1,0 +1,15 @@
+{
+  "source": "Uploaded final_project(Depi).pbix.zip, stored DataModel exported by PBIXRay",
+  "source_archive_sha256": "6b9d473cecd125bad21feaac2440626683f9c2ca6f5ac5ac771866d5d784ff90",
+  "join": "FactCountryYear.CountryKey = DimCountry.CountryKey",
+  "filter": "DimCountry.EntityType = Country; ISO3 is populated; YearKey >= 1990",
+  "rows": 7019,
+  "countries": 195,
+  "years": [
+    1990,
+    2025
+  ],
+  "snapshot_sha256": "d46f41ebf4cc04363cb34efe6777346478071a97e1165e8e0bba476aff01fdb5",
+  "ndgain_source": "Project-supplied nd_gain_country_index_2026_release_data_v2(1).zip, gain/gain.csv",
+  "ndgain_file_sha256": "e1192c4eb94380d6c55c3ae7a018ad9b04424babda7247b541473dd78d175d61"
+}

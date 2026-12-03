@@ -1,0 +1,40 @@
+# Python environments
+**/.venv/
+**/venv/
+**/env/
+
+# Python and notebook caches
+**/__pycache__/
+*.py[cod]
+**/.ipynb_checkpoints/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+**/config.json
+!**/config.example.json
+
+# Generated ML runs and snapshots
+**/runs/
+**/active_run.json
+
+# Power BI local caches and binary exports
+**/.pbi/
+*.abf
+*.pbix
+
+# Download archives and backups
+*.zip
+*.7z
+*.rar
+*.bak
+*.tmp
+*.log
+
+# Windows/macOS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+/source/Source data/
+/source/Climate_ML_Dashboard_Kit*/

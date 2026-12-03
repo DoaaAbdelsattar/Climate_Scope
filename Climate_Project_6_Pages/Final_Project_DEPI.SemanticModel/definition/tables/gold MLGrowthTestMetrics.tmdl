@@ -1,0 +1,50 @@
+table 'gold MLGrowthTestMetrics'
+	lineageTag: c1dca618-d704-491f-91df-3f4d6f399ffb
+
+	column Rule
+		dataType: string
+		lineageTag: e52ff366-bbb9-4ebb-8e8e-734a1638b2b2
+		summarizeBy: none
+		sourceColumn: Rule
+
+		annotation SummarizationSetBy = Automatic
+
+	column TestMAE_pp
+		dataType: double
+		lineageTag: 14c82eca-5860-4ce9-a61c-4e4dcbf1c981
+		summarizeBy: sum
+		sourceColumn: TestMAE_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TestRMSE_pp
+		dataType: double
+		lineageTag: c089927c-c702-4c2a-af46-a903b9bd76f3
+		summarizeBy: sum
+		sourceColumn: TestRMSE_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TestR2_Growth
+		dataType: double
+		lineageTag: 303b00fd-34c1-4786-9598-e21a703c57b3
+		summarizeBy: sum
+		sourceColumn: TestR2_Growth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold MLGrowthTestMetrics' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw", [EnableCrossDatabaseFolding = true]),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "MLGrowthTestMetrics"]}[Data]
+				in
+				  #"Navigation 1"
+

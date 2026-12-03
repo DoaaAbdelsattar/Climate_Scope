@@ -1,0 +1,65 @@
+table DimDisasterType
+	lineageTag: a1d9d4db-8b17-491c-af8c-6f242e2800a2
+
+	column DisasterTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3419ebeb-dc55-45ca-9f09-4b1481a019a9
+		summarizeBy: none
+		sourceColumn: DisasterTypeKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DisasterTypeName
+		dataType: string
+		lineageTag: 4531454a-7363-4399-80e1-2118e43c35ae
+		summarizeBy: none
+		sourceColumn: DisasterTypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsReportedTotal
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9b429c60-1482-4ff4-912c-66d1df72d840
+		summarizeBy: none
+		sourceColumn: IsReportedTotal
+
+		annotation SummarizationSetBy = Automatic
+
+	column DisasterGroup =
+			
+			SWITCH (
+			    'DimDisasterType'[DisasterTypeName],
+			    "Droughts", "Climate-related",
+			    "Floods", "Climate-related",
+			    "Storms", "Climate-related",
+			    "Wildfires", "Climate-related",
+			    "Extreme temperatures", "Climate-related",
+			    "Earthquakes", "Geophysical",
+			    "Volcanoes", "Geophysical",
+			    "Landslides", "Mixed",
+			    "All disasters", "Total",
+			    "Other"
+			)
+		lineageTag: afce71eb-ff51-447d-b7ca-e070f5237c70
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDisasterType = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimDisasterType"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

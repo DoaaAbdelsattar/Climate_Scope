@@ -1,0 +1,37 @@
+table DimYear
+	lineageTag: 5340a71e-b51e-4fdb-9a47-0941088bbec3
+
+	column YearKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 63f1ef30-ad65-401f-b637-5586cf491d2d
+		summarizeBy: none
+		sourceColumn: YearKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Decade
+		dataType: int64
+		formatString: 0
+		lineageTag: 19053201-fa9b-4801-9b39-140865d86a69
+		summarizeBy: sum
+		sourceColumn: Decade
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimYear = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimYear"]}[Data],
+				  #"Filtered rows" = Table.SelectRows(#"Navigation 1", each [YearKey] >= 1998 and [YearKey] <= 2024)
+				in
+				  #"Filtered rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

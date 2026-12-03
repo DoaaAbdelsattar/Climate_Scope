@@ -1,0 +1,28 @@
+{
+  "reviewed_unchanged_sources": {
+    "01_Staging_Refresh(1).sql": "538579564851427919a5fc7d6bc8ad910e7768adf1275b33558ffbdc6c122c19",
+    "02_Bronze_Incremental(1).sql": "dd22c1fd76cc0e4d02f1881d487eda67f5ea183790876aac5a284ffea1780801",
+    "03_Silver_Incremental(1).sql": "58174d6cf4d1256336d4953b969d35e2ae59dab9103cdc02f27219f8a6f8effb",
+    "04_Gold_Incremental(1).sql": "cbc626d374341b69884773ffa9d5e390a82db71636372693b277d10bbf70e056",
+    "Analysis(1).sql": "13c0e4cc5ab3dc48e8ddf441b15293d10dda97663dde2a734646fb67f6b50a6d"
+  },
+  "database": "ClimateWarehouse_dw",
+  "input_columns": [
+    "ISO3",
+    "CountryName",
+    "YearKey",
+    "Population",
+    "GDP2021PPP",
+    "TerritorialCO2Mt",
+    "ElectricityGenerationTWh",
+    "RenewablesElectricityPct",
+    "ElectricityAccessPct",
+    "TemperatureAnomalyC",
+    "NDGainScore"
+  ],
+  "notes": [
+    "All 11 input columns exist in supplied 04 DDL.",
+    "NDGain is present across supplied Staging/Bronze/Silver/Gold scripts.",
+    "No SQL Server instance is available here; live SQL execution must be validated locally."
+  ]
+}

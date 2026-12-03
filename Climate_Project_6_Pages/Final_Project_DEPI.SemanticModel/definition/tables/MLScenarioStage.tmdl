@@ -1,0 +1,21 @@
+table MLScenarioStage
+	lineageTag: efc707f6-0dd5-46f7-8ebc-30d05bed03f5
+
+	column Stage
+		dataType: string
+		lineageTag: 0a305eb8-a4b4-4b33-a94f-35e48d49833e
+		summarizeBy: none
+		sourceColumn: [Stage]
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: b0e908a8-1435-4f3a-99d3-e0deba9f440d
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	partition MLScenarioStage = calculated
+		mode: import
+		source = DATATABLE ( "Stage", STRING, "Order", INTEGER, { { "Baseline", 1 }, { "Scenario", 2 } } )
+

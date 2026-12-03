@@ -1,0 +1,59 @@
+table FactCountrySectorYear
+	lineageTag: d090b34b-d6fe-40b9-845b-adae5e802d1f
+
+	column CountryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0277ad4f-c90d-4de3-b1aa-e9abd63aa298
+		summarizeBy: none
+		sourceColumn: CountryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c137617c-55d0-404f-be45-ea239fce30ce
+		summarizeBy: none
+		sourceColumn: YearKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SectorKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 323cad25-1342-47bf-b3a0-a69edd21dea5
+		summarizeBy: none
+		sourceColumn: SectorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmissionsMtCO2e
+		dataType: double
+		lineageTag: 4110132f-b1a4-4254-9cea-744b4e129cdf
+		summarizeBy: sum
+		sourceColumn: EmissionsMtCO2e
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactCountrySectorYear = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactCountrySectorYear"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,154 @@
+table 'gold MLRunMetadata'
+	lineageTag: f014dfca-d26d-444b-95a6-caeb2b4018ee
+
+	column RunID
+		dataType: string
+		lineageTag: 18dc7f95-d57b-4066-8b09-8c2442e90b1f
+		summarizeBy: none
+		sourceColumn: RunID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceMode
+		dataType: string
+		lineageTag: c9f9bbab-1763-4feb-92c3-0bb807ead136
+		summarizeBy: none
+		sourceColumn: SourceMode
+
+		annotation SummarizationSetBy = Automatic
+
+	column SnapshotUTC
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 702c973a-c628-4492-acde-89420bdededf
+		summarizeBy: none
+		sourceColumn: SnapshotUTC
+
+		variation Variation
+			isDefault
+			relationship: 02ae88ef-91a7-4996-a7cf-f69fb7a91ea3
+			defaultHierarchy: LocalDateTable_74eb6ec7-2b10-4b6f-807b-3a6b9c3cadad.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SnapshotSHA256
+		dataType: string
+		lineageTag: f8cdf644-802a-48fd-b3c2-152479d7337e
+		summarizeBy: none
+		sourceColumn: SnapshotSHA256
+
+		annotation SummarizationSetBy = Automatic
+
+	column NDGainSHA256
+		dataType: string
+		lineageTag: 95c0d2f3-c05f-4449-b4fc-b362e8551372
+		summarizeBy: none
+		sourceColumn: NDGainSHA256
+
+		annotation SummarizationSetBy = Automatic
+
+	column InputRows
+		dataType: int64
+		formatString: 0
+		lineageTag: 70c2d44c-3b89-4186-a475-f2127f568e32
+		summarizeBy: sum
+		sourceColumn: InputRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column InputCountries
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f8bb042-500f-4614-894e-e3e2e976fa23
+		summarizeBy: sum
+		sourceColumn: InputCountries
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstYear
+		dataType: int64
+		formatString: 0
+		lineageTag: e50eeaed-69ee-421a-ab81-a66a863ff7e7
+		summarizeBy: sum
+		sourceColumn: FirstYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c96cdbf-ce79-4edb-aa33-edb40947eba4
+		summarizeBy: sum
+		sourceColumn: LastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProfileYear
+		dataType: int64
+		formatString: 0
+		lineageTag: a5eb73a6-390d-4544-b6a5-fdb70dbf3382
+		summarizeBy: sum
+		sourceColumn: ProfileYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelVersion
+		dataType: string
+		lineageTag: 812e285c-3938-441a-b5fd-7a47fbea79bc
+		summarizeBy: none
+		sourceColumn: ModelVersion
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManifestSHA256
+		dataType: string
+		lineageTag: a5bb0aef-84e6-4cdf-9a92-3c0260b6bc3b
+		summarizeBy: none
+		sourceColumn: ManifestSHA256
+
+		annotation SummarizationSetBy = Automatic
+
+	column FilesSHA256
+		dataType: string
+		lineageTag: 6ea735e0-bda2-4cb4-939f-cc759c570c0a
+		summarizeBy: none
+		sourceColumn: FilesSHA256
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedFiles
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cc10940-30ff-4ab5-8ee7-885769a1c1b1
+		summarizeBy: sum
+		sourceColumn: ExpectedFiles
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadedAtUTC
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2b50f35c-4aeb-4830-8321-465155fb999f
+		summarizeBy: none
+		sourceColumn: LoadedAtUTC
+
+		variation Variation
+			isDefault
+			relationship: 2f11af79-5c0d-4404-8938-32ad3b0b93af
+			defaultHierarchy: LocalDateTable_73f9b836-2f78-4587-984a-4f448bc0e087.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold MLRunMetadata' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw", [EnableCrossDatabaseFolding = true]),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "MLRunMetadata"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

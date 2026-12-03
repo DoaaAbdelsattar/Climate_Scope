@@ -1,0 +1,106 @@
+table DimCountry
+	lineageTag: 7b52aecc-51ba-41b2-8728-05b10dab4ed4
+
+	measure Sector_Emissions_Main =
+			
+			CALCULATE (
+			    SUM ( FactCountrySectorYear[EmissionsMtCO2e] ),
+			    DimSector[IsMainSector] = TRUE ()
+			)
+		lineageTag: df72bd23-3fbe-400b-b890-4eb9a26ac6fe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CountryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fa28377f-bb15-420e-b588-f03a118df8e4
+		summarizeBy: none
+		sourceColumn: CountryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EntityCode
+		dataType: string
+		isHidden
+		lineageTag: df8d8bfe-e93c-4f91-bde5-045f2072086b
+		summarizeBy: none
+		sourceColumn: EntityCode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISO3
+		dataType: string
+		lineageTag: c6b8653a-af14-40b0-8627-51bf558761c1
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: ISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: b151462d-0f28-4f00-8dcb-d56d017f38e7
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column EntityType
+		dataType: string
+		lineageTag: 6d8fdba7-8618-4fdd-8b3f-b0fc7d7dffa5
+		summarizeBy: none
+		sourceColumn: EntityType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: 9dfaafbf-6301-4f3c-b27d-b64f0d3c925f
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionName
+		dataType: string
+		lineageTag: adef12b8-da9e-4852-b522-12fd0e6d400c
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubRegionName
+		dataType: string
+		lineageTag: 119770c9-4ef6-469f-8058-931a40e56773
+		summarizeBy: none
+		sourceColumn: SubRegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCountry = 'DimCountry'[EntityType] = "Country"
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7eeef901-9d84-4814-aeab-3eb7e8bb0ddb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCountry = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimCountry"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(#"Navigation 1",{"Latitude", "Longitude"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

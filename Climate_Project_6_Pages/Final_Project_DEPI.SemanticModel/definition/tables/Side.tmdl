@@ -1,0 +1,27 @@
+table Side
+	lineageTag: 15f6b3e4-8379-4d6c-9a55-77b052887916
+
+	column Side
+		lineageTag: 0486a585-5f45-4a97-92ae-328171c88fe7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Side]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		formatString: 0
+		lineageTag: 4d98ff6f-6198-4ed3-889f-1ff126128d67
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Side = calculated
+		mode: import
+		source = DATATABLE("Side",STRING,"Order",INTEGER,{{"Highest",1},{"Lowest",2}})
+
+	annotation PBI_Id = a6af92835331467abc31651caa9e0f1d
+

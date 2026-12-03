@@ -1,0 +1,58 @@
+table FactCountryDisasterYear
+	lineageTag: 73e4aca4-f753-4206-91c9-f3fc840f8389
+
+	column CountryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b3f044d3-0b47-403f-908c-89ae57f77101
+		summarizeBy: none
+		sourceColumn: CountryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 648a5615-5783-4bf6-9d5a-d72def8b4e7a
+		summarizeBy: none
+		sourceColumn: YearKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DisasterTypeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e725d247-752f-422c-9355-e24a1e7367fd
+		summarizeBy: none
+		sourceColumn: DisasterTypeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportedDeaths
+		dataType: int64
+		formatString: 0
+		lineageTag: 357b9a1b-11e0-4f56-9af7-e4e799f39709
+		summarizeBy: sum
+		sourceColumn: ReportedDeaths
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactCountryDisasterYear = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactCountryDisasterYear"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,134 @@
+table MLCountryRepresentativeness
+	lineageTag: 0726c819-50df-473e-aa3e-4bb83c14f039
+
+	column ISO3
+		dataType: string
+		lineageTag: c10b9c86-810b-45ff-9564-da84afaf3c55
+		summarizeBy: none
+		sourceColumn: ISO3
+
+	column CountryName
+		dataType: string
+		lineageTag: 19fa898e-a4b1-4986-b346-ef2f6f19f87f
+		summarizeBy: none
+		sourceColumn: CountryName
+
+	column ClusterID
+		dataType: int64
+		formatString: 0
+		lineageTag: abe5e49b-fe21-4587-8c0d-fe60c3b6a4f7
+		summarizeBy: none
+		sourceColumn: ClusterID
+
+	column ClusterName
+		dataType: string
+		lineageTag: 0fc571cc-076c-423b-904b-416fc41bb239
+		summarizeBy: none
+		sourceColumn: ClusterName
+
+	column DistanceToCenter
+		dataType: double
+		formatString: 0.00
+		lineageTag: 658458cc-3ff9-4582-9ae3-f4d637104b6b
+		summarizeBy: none
+		sourceColumn: DistanceToCenter
+
+	column DistanceToNearestOther
+		dataType: double
+		formatString: 0.00
+		lineageTag: fbd785e0-04c1-4893-95f3-f5d8fa29e6cb
+		summarizeBy: none
+		sourceColumn: DistanceToNearestOther
+
+	column SeparationMargin
+		dataType: double
+		formatString: 0.00
+		lineageTag: 08af880b-4dd8-4800-ae70-4c466ff5fcc8
+		summarizeBy: none
+		sourceColumn: SeparationMargin
+
+	column RepresentativeRank
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e1b0b47-5b52-4085-a75b-bc5b053328f4
+		summarizeBy: none
+		sourceColumn: RepresentativeRank
+
+	partition MLCountryRepresentativeness = m
+		mode: import
+		source =
+				// New Power Query: MLCountryRepresentativeness.
+				// Reference MLClusterFeatures; do not replace the original query.
+				// Same seven model inputs, natural logs for the two CO2 ratios, population-variance scaling.
+				// No K-Means refit, population cutoff, or emissions ranking is applied.
+				let
+				    Source = Table.Buffer(
+				        Table.SelectColumns(#"gold MLClusterFeatures", {
+				            "ISO3", "CountryName", "ClusterID", "ClusterName",
+				            "CO2PerPerson", "CO2PerGDP", "Growth2013To2023Pct",
+				            "RenewablesElectricityPct", "NDGainScore", "ElectricityAccessPct", "WarmingCPerDecade"
+				        })
+				    ),
+				    Inputs = {"CO2PerPerson", "CO2PerGDP", "Growth2013To2023Pct", "RenewablesElectricityPct",
+				              "NDGainScore", "ElectricityAccessPct", "WarmingCPerDecade"},
+				    Validated =
+				        if Table.RowCount(Source) = 0 then error "MLClusterFeatures is empty."
+				        else if Table.RowCount(Table.Distinct(Source, {"ISO3"})) <> Table.RowCount(Source)
+				            then error "Duplicate ISO3 in MLClusterFeatures."
+				        else if List.AnyTrue(List.Transform(Table.ToRecords(Source), (r) =>
+				            List.AnyTrue(List.Transform(Inputs, (f) => not Value.Is(Record.Field(r, f), type number)))
+				            or r[CO2PerPerson] <= 0 or r[CO2PerGDP] <= 0))
+				            then error "All seven inputs must be numeric, with positive CO2 ratios."
+				        else Source,
+				    WithVector = Table.AddColumn(Validated, "Vector", each {
+				        Number.Log([CO2PerPerson]), Number.Log([CO2PerGDP]), [Growth2013To2023Pct],
+				        [RenewablesElectricityPct], [NDGainScore], [ElectricityAccessPct], [WarmingCPerDecade]
+				    }, type list),
+				    // List.StandardDeviation would use sample variance; explicitly use ddof=0 to match StandardScaler.
+				    Stats = List.Buffer(List.Transform({0..6}, (j) =>
+				        let
+				            Values = List.Transform(WithVector[Vector], (v) => v{j}),
+				            Mean = List.Average(Values),
+				            SD = Number.Sqrt(List.Average(List.Transform(Values, (v) => Number.Power(v - Mean, 2))))
+				        in [Mean = Mean, Scale = if SD = 0 then 1 else SD]
+				    )),
+				    WithZ = Table.AddColumn(WithVector, "Z", each
+				        let V = [Vector]
+				        in List.Transform({0..6}, (j) => (V{j} - Stats{j}[Mean]) / Stats{j}[Scale]), type list),
+				    Centers = Table.Group(WithZ, {"ClusterID"}, {
+				        {"Center", (T) => List.Transform({0..6}, (j) =>
+				            List.Average(List.Transform(T[Z], (V) => V{j}))), type list}
+				    }),
+				    CenterRecords = List.Buffer(Table.ToRecords(Centers)),
+				    CheckedCenters = if List.Count(CenterRecords) < 2 then error "At least two clusters are required." else CenterRecords,
+				    WithDistances = Table.AddColumn(WithZ, "DistanceRecord", (R) =>
+				        let
+				            Distances = List.Transform(CheckedCenters, (C) => [
+				                ClusterID = C[ClusterID],
+				                Distance = Number.Sqrt(List.Sum(List.Transform({0..6}, (j) =>
+				                    Number.Power(R[Z]{j} - C[Center]{j}, 2))))
+				            ]),
+				            Own = List.First(List.Select(Distances, (D) => D[ClusterID] = R[ClusterID]))[Distance],
+				            Other = List.Min(List.Transform(List.Select(Distances, (D) => D[ClusterID] <> R[ClusterID]), (D) => D[Distance]))
+				        in [DistanceToCenter = Own, DistanceToNearestOther = Other, SeparationMargin = Other - Own], type record),
+				    Expanded = Table.ExpandRecordColumn(WithDistances, "DistanceRecord", {
+				        "DistanceToCenter", "DistanceToNearestOther", "SeparationMargin"
+				    }),
+				    Reduced = Table.SelectColumns(Expanded, {"ISO3", "CountryName", "ClusterID", "ClusterName",
+				        "DistanceToCenter", "DistanceToNearestOther", "SeparationMargin"}),
+				    RankedGroups = Table.Group(Reduced, {"ClusterID"}, {
+				        {"Ranked", (T) => Table.AddIndexColumn(
+				            Table.Sort(T, {{"DistanceToCenter", Order.Ascending}, {"ISO3", Order.Ascending}}),
+				            "RepresentativeRank", 1, 1, Int64.Type), type table}
+				    }),
+				    Combined = Table.Combine(RankedGroups[Ranked]),
+				    Types = Table.TransformColumnTypes(Combined, {
+				        {"ISO3", type text}, {"CountryName", type text}, {"ClusterID", Int64.Type},
+				        {"ClusterName", type text}, {"DistanceToCenter", type number},
+				        {"DistanceToNearestOther", type number}, {"SeparationMargin", type number},
+				        {"RepresentativeRank", Int64.Type}
+				    }),
+				    Result = Table.Sort(Types, {{"ClusterID", Order.Ascending}, {"RepresentativeRank", Order.Ascending}})
+				in
+				    Result
+

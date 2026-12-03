@@ -1,0 +1,476 @@
+table FactCountryYear
+	lineageTag: 2564308e-ba05-4bf5-8dab-9292684ddc95
+
+	column CountryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 01d5fe3e-9027-4925-a59c-b99147286e7e
+		summarizeBy: none
+		sourceColumn: CountryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c6f626d2-6af8-4328-b06e-5fd46ce36cfe
+		summarizeBy: none
+		sourceColumn: YearKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Population
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f5689ff-ff72-4db4-a2b7-7abf0485b3fe
+		summarizeBy: none
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = User
+
+	column GDP2011PPP
+		dataType: double
+		isHidden
+		lineageTag: 65fcabd7-1595-41b6-a5db-c5a4e02774d4
+		summarizeBy: none
+		sourceColumn: GDP2011PPP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GDP2021PPP
+		dataType: double
+		lineageTag: 95b64884-dc2a-4381-b474-c5d80e1a6091
+		summarizeBy: none
+		sourceColumn: GDP2021PPP
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ElectricityAccessPct
+		dataType: double
+		lineageTag: 525f520c-89dd-4992-807f-f1a1525654d9
+		summarizeBy: none
+		sourceColumn: ElectricityAccessPct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TerritorialCO2Mt
+		dataType: double
+		lineageTag: 00858375-33a7-48a7-b393-5f7b13d0b051
+		summarizeBy: none
+		sourceColumn: TerritorialCO2Mt
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CO2IncludingLandUseMt
+		dataType: double
+		lineageTag: 7e2d8aef-2c33-416d-8a10-d1ddd30281e6
+		summarizeBy: none
+		sourceColumn: CO2IncludingLandUseMt
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LandUseChangeCO2Mt
+		dataType: double
+		isHidden
+		lineageTag: 25f75ec6-aadc-42d8-bdb1-ac6294df12c6
+		summarizeBy: none
+		sourceColumn: LandUseChangeCO2Mt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MethaneMtCO2e
+		dataType: double
+		lineageTag: 1ed2ca96-8016-43fb-9982-c80e1d52d3e5
+		summarizeBy: none
+		sourceColumn: MethaneMtCO2e
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NitrousOxideMtCO2e
+		dataType: double
+		lineageTag: cd7098b1-5736-4b0e-b967-d252679c1f70
+		summarizeBy: none
+		sourceColumn: NitrousOxideMtCO2e
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalGHGMtCO2e
+		dataType: double
+		lineageTag: e33a5c87-d5bd-4b2e-bdfb-f899522ce676
+		summarizeBy: none
+		sourceColumn: TotalGHGMtCO2e
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalGHGExclLandUseMtCO2e
+		dataType: double
+		lineageTag: d01d1cb6-b236-49fd-92b4-024e338bd421
+		summarizeBy: none
+		sourceColumn: TotalGHGExclLandUseMtCO2e
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ConsumptionCO2Mt
+		dataType: double
+		isHidden
+		lineageTag: 90f43aa5-40b3-4543-9dc6-1edcc6b9853c
+		summarizeBy: none
+		sourceColumn: ConsumptionCO2Mt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CumulativeCO2Mt
+		dataType: double
+		lineageTag: 648e1b1e-045a-406b-ae35-42001544a4c0
+		summarizeBy: none
+		sourceColumn: CumulativeCO2Mt
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ElectricityGenerationTWh
+		dataType: double
+		lineageTag: 189889d7-4a09-4a1f-8e97-bb5338694146
+		summarizeBy: none
+		sourceColumn: ElectricityGenerationTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CoalElectricityTWh
+		dataType: double
+		lineageTag: 5df9de73-8677-4914-b6fb-d1206ba4d20b
+		summarizeBy: none
+		sourceColumn: CoalElectricityTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GasElectricityTWh
+		dataType: double
+		lineageTag: 6b1b25b5-6a2e-45a5-bbf0-2df4eecae42a
+		summarizeBy: none
+		sourceColumn: GasElectricityTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OilElectricityTWh
+		dataType: double
+		lineageTag: baaf88f2-156c-438d-b03f-5ce19d49a31b
+		summarizeBy: none
+		sourceColumn: OilElectricityTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NuclearElectricityTWh
+		dataType: double
+		lineageTag: 022496e9-e4e9-43c1-a75a-ef52270a92fe
+		summarizeBy: sum
+		sourceColumn: NuclearElectricityTWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HydroElectricityTWh
+		dataType: double
+		lineageTag: be28fad4-16f2-4a8d-b3e8-ba462578045d
+		summarizeBy: none
+		sourceColumn: HydroElectricityTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SolarElectricityTWh
+		dataType: double
+		lineageTag: bc8e51bd-dd07-4084-aaf6-ad7a5347ca7f
+		summarizeBy: none
+		sourceColumn: SolarElectricityTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WindElectricityTWh
+		dataType: double
+		lineageTag: 0d7e0b64-19df-4289-988b-dcfa5693fb08
+		summarizeBy: none
+		sourceColumn: WindElectricityTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BiofuelElectricityTWh
+		dataType: double
+		lineageTag: cf45fcc7-c3c0-42ec-a616-6d3028169c7f
+		summarizeBy: none
+		sourceColumn: BiofuelElectricityTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OtherRenewableExclBiofuelTWh
+		dataType: double
+		lineageTag: 6374ff47-0d64-428a-90d5-967f0bfad125
+		summarizeBy: none
+		sourceColumn: OtherRenewableExclBiofuelTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RenewablesElectricityTWh
+		dataType: double
+		lineageTag: edb20fe5-24fe-41d1-a807-786f1e9b4c01
+		summarizeBy: none
+		sourceColumn: RenewablesElectricityTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LowCarbonElectricityTWh
+		dataType: double
+		lineageTag: 3368114c-8a30-4c15-b863-051cc7f48fa4
+		summarizeBy: none
+		sourceColumn: LowCarbonElectricityTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FossilElectricityTWh
+		dataType: double
+		lineageTag: 2c0aab2a-ce80-4264-bf2d-1e9db147220a
+		summarizeBy: none
+		sourceColumn: FossilElectricityTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RenewablesElectricityPct
+		dataType: double
+		lineageTag: f91859ca-9eb1-4d82-aa4f-6995fd48c652
+		summarizeBy: none
+		sourceColumn: RenewablesElectricityPct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LowCarbonElectricityPct
+		dataType: double
+		lineageTag: 1053434c-ca0d-425b-b0bb-d1d33e86b921
+		summarizeBy: none
+		sourceColumn: LowCarbonElectricityPct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ElectricityCarbonIntensity
+		dataType: double
+		lineageTag: 7442a10c-b870-45c8-b476-6043ce7c8094
+		summarizeBy: none
+		sourceColumn: ElectricityCarbonIntensity
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PrimaryEnergyTWh
+		dataType: double
+		lineageTag: d98ddd74-48b0-41ba-a337-6d57d862fac6
+		summarizeBy: none
+		sourceColumn: PrimaryEnergyTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CoalPrimaryEnergyTWh
+		dataType: double
+		lineageTag: 2f298eff-8168-46ba-9a17-413ca2e140c2
+		summarizeBy: none
+		sourceColumn: CoalPrimaryEnergyTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GasPrimaryEnergyTWh
+		dataType: double
+		lineageTag: 2871c259-7864-43c6-81fb-cf9e4936a44c
+		summarizeBy: none
+		sourceColumn: GasPrimaryEnergyTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OilPrimaryEnergyTWh
+		dataType: double
+		lineageTag: 5f6b42c1-e84c-4d0c-8ca9-c3943b20cac4
+		summarizeBy: none
+		sourceColumn: OilPrimaryEnergyTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NuclearPrimaryEnergyTWh
+		dataType: double
+		lineageTag: a64d03f6-e930-4385-b6d6-418459556323
+		summarizeBy: none
+		sourceColumn: NuclearPrimaryEnergyTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HydroPrimaryEnergyTWh
+		dataType: double
+		lineageTag: 9d67af69-104e-4573-bf12-a0321e72fbc0
+		summarizeBy: none
+		sourceColumn: HydroPrimaryEnergyTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SolarPrimaryEnergyTWh
+		dataType: double
+		lineageTag: fb186d12-6b48-480e-ae46-f6e9458e1d59
+		summarizeBy: none
+		sourceColumn: SolarPrimaryEnergyTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WindPrimaryEnergyTWh
+		dataType: double
+		lineageTag: ff39ea95-3d71-4188-b40c-dadb37134576
+		summarizeBy: none
+		sourceColumn: WindPrimaryEnergyTWh
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RenewablesPrimaryEnergyPct
+		dataType: double
+		lineageTag: 2c75067b-cf16-42b2-99a1-fe35137009ed
+		summarizeBy: none
+		sourceColumn: RenewablesPrimaryEnergyPct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LowCarbonPrimaryEnergyPct
+		dataType: double
+		lineageTag: fba6ab94-2e3e-4291-9efa-d5f8bff9cb06
+		summarizeBy: none
+		sourceColumn: LowCarbonPrimaryEnergyPct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForestPct
+		dataType: double
+		lineageTag: f589780a-9091-455d-88ea-9402f21f600e
+		summarizeBy: none
+		sourceColumn: ForestPct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TemperatureAnomalyC
+		dataType: double
+		lineageTag: 35b79637-01ce-4765-84cd-5fb4759e71ee
+		summarizeBy: none
+		sourceColumn: TemperatureAnomalyC
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IncomeGroup
+		dataType: string
+		lineageTag: 2c74901f-89e5-4771-b7be-31122fedf34e
+		summarizeBy: none
+		sourceColumn: IncomeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column NDGainScore
+		dataType: double
+		lineageTag: 2aef3b27-54b3-4a5f-acff-a94605513b18
+		summarizeBy: none
+		sourceColumn: NDGainScore
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactCountryYear = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactCountryYear"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

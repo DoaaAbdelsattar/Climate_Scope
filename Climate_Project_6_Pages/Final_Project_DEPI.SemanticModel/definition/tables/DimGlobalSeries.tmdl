@@ -1,0 +1,87 @@
+table DimGlobalSeries
+	lineageTag: c779e198-6f14-4962-bda7-565c2cac41ad
+
+	column GlobalSeriesKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9ec40d4d-051b-4819-b1e7-6a88be1ece9e
+		summarizeBy: none
+		sourceColumn: GlobalSeriesKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SeriesCode
+		dataType: string
+		lineageTag: c3cc7f1f-3580-49d5-b994-45f143cc7ceb
+		summarizeBy: none
+		sourceColumn: SeriesCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column SeriesName
+		dataType: string
+		lineageTag: 8aa5959b-d906-4711-a027-d089b3683a74
+		summarizeBy: none
+		sourceColumn: SeriesName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: 7418225d-5b5d-4e5f-9c94-84410ec6c5ac
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceName
+		dataType: string
+		lineageTag: f24def5d-3163-49d4-a06b-54c012a9bc7f
+		summarizeBy: none
+		sourceColumn: SourceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column GeographicScope
+		dataType: string
+		lineageTag: 3f6a1ac8-38df-409b-9db2-751053863512
+		summarizeBy: none
+		sourceColumn: GeographicScope
+
+		annotation SummarizationSetBy = Automatic
+
+	column BaselineStartYear
+		dataType: int64
+		formatString: 0
+		lineageTag: bd1d0d49-05d8-400f-9c36-6da100c0c0fa
+		summarizeBy: none
+		sourceColumn: BaselineStartYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column BaselineEndYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 523e54bf-7f0c-407f-8fb8-3bd306acb623
+		summarizeBy: none
+		sourceColumn: BaselineEndYear
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimGlobalSeries = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimGlobalSeries"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(#"Navigation 1",{"SourceFile"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

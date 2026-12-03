@@ -1,0 +1,37 @@
+table 'gold MLClusterExclusions'
+	lineageTag: a4e0ab03-9927-4829-85b8-645ce46d70be
+
+	column ISO3
+		dataType: string
+		lineageTag: 4d2c4bc0-db08-4562-961a-05f63e521ffe
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: ISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: f484555e-801c-47dc-9175-0337d102e4ae
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MissingOrInvalidInputs
+		dataType: string
+		lineageTag: ea7cd6d5-c661-4feb-a404-8026b06aa67b
+		summarizeBy: none
+		sourceColumn: MissingOrInvalidInputs
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold MLClusterExclusions' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw", [EnableCrossDatabaseFolding = true]),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "MLClusterExclusions"]}[Data]
+				in
+				  #"Navigation 1"
+

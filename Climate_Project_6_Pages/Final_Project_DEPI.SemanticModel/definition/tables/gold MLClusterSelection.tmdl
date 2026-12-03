@@ -1,0 +1,60 @@
+table 'gold MLClusterSelection'
+	lineageTag: 0e1db0bf-94de-45fe-841e-aa5fdb1f11fc
+
+	column K
+		dataType: int64
+		formatString: 0
+		lineageTag: 3eb0fa54-4546-4edb-b8c8-0fb270851542
+		summarizeBy: sum
+		sourceColumn: K
+
+		annotation SummarizationSetBy = Automatic
+
+	column Silhouette
+		dataType: double
+		lineageTag: e25d60ed-3e92-4433-b43b-1e66767537c0
+		summarizeBy: sum
+		sourceColumn: Silhouette
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MeanARI
+		dataType: double
+		lineageTag: 3fa18591-bdff-47a1-b289-3a224d42de30
+		summarizeBy: sum
+		sourceColumn: MeanARI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MinARI
+		dataType: double
+		lineageTag: b2df7753-40df-4199-87f1-34c08efe6c23
+		summarizeBy: sum
+		sourceColumn: MinARI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SmallestCluster
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b3e50ab-716e-4a73-9db2-083e806163a6
+		summarizeBy: sum
+		sourceColumn: SmallestCluster
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold MLClusterSelection' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw", [EnableCrossDatabaseFolding = true]),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "MLClusterSelection"]}[Data]
+				in
+				  #"Navigation 1"
+

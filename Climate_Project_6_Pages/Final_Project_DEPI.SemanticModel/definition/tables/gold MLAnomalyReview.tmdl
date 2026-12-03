@@ -1,0 +1,123 @@
+table 'gold MLAnomalyReview'
+	lineageTag: 34716b07-9184-4ff6-a94c-eab2de148895
+
+	column ISO3
+		dataType: string
+		lineageTag: 0618886d-9fed-4251-bb16-1f8fad4569e1
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: ISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a74adab5-8210-416e-a8c4-2bb7db454d64
+		summarizeBy: none
+		sourceColumn: YearKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriorCO2Mt
+		dataType: double
+		lineageTag: 400ccb05-fe87-4095-8163-567082bd6612
+		summarizeBy: sum
+		sourceColumn: PriorCO2Mt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TerritorialCO2Mt
+		dataType: double
+		lineageTag: 4ceaec11-53c2-4f3e-b814-72f7746798ac
+		summarizeBy: sum
+		sourceColumn: TerritorialCO2Mt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EmitterSize
+		dataType: string
+		lineageTag: 61670660-a8b6-482a-a121-c71f472f5162
+		summarizeBy: none
+		sourceColumn: EmitterSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedGrowth
+		dataType: double
+		lineageTag: 57e76cc8-61cb-476a-947a-9cd967859fc7
+		summarizeBy: sum
+		sourceColumn: ExpectedGrowth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualGrowth
+		dataType: double
+		lineageTag: 9852d728-2fcd-4666-b32c-0032b0f2de85
+		summarizeBy: sum
+		sourceColumn: ActualGrowth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsAnomaly
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b9cd47f8-a1dc-475c-8a4f-1cea35edbcff
+		summarizeBy: none
+		sourceColumn: IsAnomaly
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelVersion
+		dataType: string
+		lineageTag: 716078ee-1455-49b5-bf25-78ec6ce82a94
+		summarizeBy: none
+		sourceColumn: ModelVersion
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: 981345b4-19cf-4f99-9b18-09dad19a1e67
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbsoluteError_pp
+		dataType: double
+		lineageTag: 1aa97c33-c938-499d-884e-9118c61913fc
+		summarizeBy: sum
+		sourceColumn: AbsoluteError_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Threshold_pp
+		dataType: double
+		lineageTag: 2dde34e2-b44a-4b0f-8acb-7e4b516ca8d0
+		summarizeBy: sum
+		sourceColumn: Threshold_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold MLAnomalyReview' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw", [EnableCrossDatabaseFolding = true]),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "MLAnomalyReview"]}[Data]
+				in
+				  #"Navigation 1"
+

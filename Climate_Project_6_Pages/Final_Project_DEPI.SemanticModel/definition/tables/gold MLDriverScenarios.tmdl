@@ -1,0 +1,60 @@
+table 'gold MLDriverScenarios'
+	lineageTag: 2f345ed7-b993-42cd-bfd5-cbcd530184da
+
+	column Scenario
+		dataType: string
+		lineageTag: 6178e66f-29cc-4df6-b578-ceec1ff91bd1
+		summarizeBy: none
+		sourceColumn: Scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssociatedChangePct
+		dataType: double
+		lineageTag: a009d8de-e70c-4fe3-9663-723c0e7eff7b
+		summarizeBy: sum
+		sourceColumn: AssociatedChangePct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CI95LowPct
+		dataType: double
+		lineageTag: c07da4e0-72dd-457e-8064-8d724559c7b1
+		summarizeBy: sum
+		sourceColumn: CI95LowPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CI95HighPct
+		dataType: double
+		lineageTag: 85a50aa6-6d4e-4627-bbb4-c3ed00550c3a
+		summarizeBy: sum
+		sourceColumn: CI95HighPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ScenarioLabel =
+			SWITCH ( 'gold MLDriverScenarios'[Scenario],
+			    "Electricity per person +10%", "Electricity/person +10%",
+			    "GDP per person +10%", "GDP/person +10%",
+			    "Renewable electricity share +10 percentage points", "Renewables +10 pp",
+			    'gold MLDriverScenarios'[Scenario] )
+		dataType: string
+		lineageTag: aabdfcad-e729-50cb-91e3-205a549ce676
+		summarizeBy: none
+
+	partition 'gold MLDriverScenarios' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw", [EnableCrossDatabaseFolding = true]),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "MLDriverScenarios"]}[Data]
+				in
+				  #"Navigation 1"
+

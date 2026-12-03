@@ -1,0 +1,25 @@
+table MLDimYear
+	lineageTag: c744809f-20ab-4af3-bd69-7b98bac7f63a
+
+	column YearKey
+		formatString: 0
+		lineageTag: be0c36d9-8b26-4836-8f71-7c0568e693ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MLDimYear = calculated
+		mode: import
+		source =
+				
+				DISTINCT (
+				    SELECTCOLUMNS (
+				        'gold MLAnomalyReview',
+				        "YearKey", 'gold MLAnomalyReview'[YearKey]
+				    )
+				)
+
+	annotation PBI_Id = 07bfaaa49289438386203ebeb03636c8
+

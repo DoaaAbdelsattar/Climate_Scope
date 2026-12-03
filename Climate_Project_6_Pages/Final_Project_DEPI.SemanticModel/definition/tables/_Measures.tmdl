@@ -1,0 +1,424 @@
+table _Measures
+	lineageTag: 7225c94f-7401-42b4-8fb0-add66bf3e9ca
+
+	measure CO2_Mt =
+			
+			CALCULATE (
+			    SUM ( FactCountryYear[TerritorialCO2Mt] ),
+			    DimCountry[IsCountry] = TRUE ()
+			)
+		lineageTag: 46480976-505e-426e-9fea-f488156be52c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Population_Total =
+			
+			CALCULATE (
+			    SUM ( FactCountryYear[Population] ),
+			    DimCountry[IsCountry] = TRUE ()
+			)
+		formatString: 0
+		lineageTag: f696af76-f281-4aef-897a-acc8f5b8d3f1
+
+	measure CO2_PerCapita_T =
+			
+			DIVIDE ( [CO2_Mt] * 1000000, [Population_Total] )
+		lineageTag: 2e7b0f35-8317-4d7d-9694-15aa121198e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Disaster_Deaths =
+			
+			CALCULATE (
+			    SUM ( FactCountryDisasterYear[ReportedDeaths] ),
+			    DimDisasterType[IsReportedTotal] = FALSE ()
+			)
+		formatString: 0
+		lineageTag: 7dcb9be3-b1ad-4cc7-80fb-825528d78eb2
+
+	measure Climate_Disaster_Deaths =
+			
+			CALCULATE (
+			    SUM ( FactCountryDisasterYear[ReportedDeaths] ),
+			    DimDisasterType[DisasterGroup] = "Climate-related"
+			)
+		formatString: 0
+		lineageTag: 830940be-5845-4de0-a345-71940948e434
+
+	measure Total_Excl_LULUCF =
+			
+			CALCULATE (
+			    SUM ( FactCountrySectorYear[EmissionsMtCO2e] ),
+			    REMOVEFILTERS ( DimSector ),
+			    DimSector[SectorName] = "Total excluding LULUCF"
+			)
+		lineageTag: 7bc05114-5db6-4528-8fb1-c7a39c0b7910
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Sector_Share_Pct =
+			
+			DIVIDE ( [Sector_Emissions_Main], [Total_Excl_LULUCF] )
+		lineageTag: 0b576692-9f7b-4026-bc29-305bed16d4ff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sector Emissions' = SUM(FactCountrySectorYear[EmissionsMtCO2e])
+		lineageTag: 1d2355f2-fe11-4489-8e1b-a1a67d8d811a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Excl LULUCF' =
+			
+			CALCULATE([Sector Emissions],REMOVEFILTERS(DimSector),DimSector[SectorName]="Total excluding LULUCF")
+		lineageTag: 78172a98-5415-4e06-902c-0888e9a99f00
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Energy Emissions' =
+			
+			CALCULATE([Sector Emissions],REMOVEFILTERS(DimSector),DimSector[SectorName]="Energy")
+		lineageTag: a6f7541b-7fef-4d2f-ab90-43ec2bdd9eb7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Power Heat Emissions' =
+			
+			CALCULATE([Sector Emissions],REMOVEFILTERS(DimSector),DimSector[SectorName]="Electricity/Heat")
+		lineageTag: f622fb99-54a7-4137-b06d-8f5557c627d1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Transport Emissions' =
+			
+			CALCULATE([Sector Emissions],REMOVEFILTERS(DimSector),DimSector[SectorName]="Transportation")
+		lineageTag: 95b09a69-1b8d-4cb1-94a9-b438a2223a19
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sector Share %' = DIVIDE([Sector Emissions],[Total Excl LULUCF])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 76582b67-dfed-4900-b7da-06f838d7e359
+
+	measure 'Energy Share %' = DIVIDE([Energy Emissions],[Total Excl LULUCF])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d441fd9c-ad3c-4e27-810c-96dd813da816
+
+	measure 'Power Heat Share %' = DIVIDE([Power Heat Emissions],[Total Excl LULUCF])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9ea17133-b4f9-400e-ad98-0278cf10a798
+
+	measure 'Elec Generation' = SUM(FactCountryYear[ElectricityGenerationTWh])
+		lineageTag: b0110e21-f88b-4856-98c0-0e2bf1d4a5ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fossil Elec %' = DIVIDE(SUM(FactCountryYear[FossilElectricityTWh]),[Elec Generation])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7b9c8a71-66d2-4795-9305-b3620a3e7d6b
+
+	measure 'Renewables Elec %' = DIVIDE(SUM(FactCountryYear[RenewablesElectricityTWh]),[Elec Generation])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d4a50633-b15d-4c5e-8ba2-6efb3cfe994a
+
+	measure 'Low-carbon Elec %' = DIVIDE(SUM(FactCountryYear[LowCarbonElectricityTWh]),[Elec Generation])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fa8e61b2-9f48-44ab-9e8a-a79fd8f562fd
+
+	measure 'Carbon Intensity' =
+			
+			DIVIDE(SUMX(FactCountryYear,FactCountryYear[ElectricityCarbonIntensity]
+			*FactCountryYear[ElectricityGenerationTWh]),[Elec Generation])
+		lineageTag: 5805d4f7-9f0e-46c0-95e0-5fd2a3b8aa61
+
+		formatStringDefinition = "#,0"" g "
+
+	measure 'Solar+Wind TWh' = SUM(FactCountryYear[SolarElectricityTWh])+SUM(FactCountryYear[WindElectricityTWh])
+		lineageTag: def68ac1-2fcc-49dd-ba6d-a5656d95d713
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coal TWh' = SUM(FactCountryYear[CoalElectricityTWh])
+		lineageTag: b36de810-bb90-4fff-8c9a-041ce3eb7574
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Elec TWh' = SUM(ElecMix[TWh])
+		lineageTag: b0e08f03-e88b-47a8-90c0-496f072d2227
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Sector Emissions' = CALCULATE([Sector Emissions],DimSector[SectorLevel]="Sector")
+		lineageTag: 615063b4-63ef-4fe0-8e5d-d615e1a7a306
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Sector Share %' = DIVIDE([Selected Sector Emissions],[Total Excl LULUCF])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3a4d610e-ec1a-4aeb-a2d6-2613912a4e4c
+
+	measure 'Rank Metric' =
+			
+			SWITCH(SELECTEDVALUE('Rank By'[Parameter Order],0),0,[CO2_Mt],1,[CO2_PerCapita_T],2,[Cummulative CO2])
+		lineageTag: d4c09191-c36b-4cb1-925c-0cc0c53de1aa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cummulative CO2' =
+			
+			VAR SelectedYear =
+			    MAX ( DimYear[YearKey] )
+			RETURN
+			    CALCULATE (
+			        SUM ( FactCountryYear[CumulativeCO2Mt] ),
+			        KEEPFILTERS (
+			            DimYear[YearKey] = SelectedYear
+			        )
+			    )
+		lineageTag: 2cef934e-d374-4074-8344-6c89802d5d49
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Highest Country' =
+			
+			CALCULATE(
+			  MAXX(TOPN(1,FILTER(ALL(DimCountry),DimCountry[EntityType]="Country"&&[Eligible]=1),
+			        [Rank Metric],DESC),DimCountry[CountryName]),
+			  REMOVEFILTERS(DimCountry))
+		lineageTag: 49abd613-5ceb-448a-a7b4-d6b3d7fc7803
+
+	measure Population = SUM(FactCountryYear[Population])
+		formatString: 0
+		lineageTag: e173791d-9dde-4121-bd49-d278a6a5c593
+
+	measure Eligible = IF([Population]>=1000000,1,0)
+		formatString: 0
+		lineageTag: fd7f19b6-dc0b-43de-9bb5-2960e3cddca6
+
+	measure 'Lowest Country' =
+			
+			CALCULATE(
+			  MAXX(TOPN(1,FILTER(ALL(DimCountry),DimCountry[EntityType]="Country"&&[Eligible]=1
+			        &&NOT ISBLANK([Rank Metric])),[Rank Metric],ASC),DimCountry[CountryName]),
+			  REMOVEFILTERS(DimCountry))
+		lineageTag: e003bbef-16f5-4098-8859-2021f9a90184
+
+	measure 'Selected Country' =
+			
+			IF(SELECTEDVALUE(Side[Side],"Highest")="Highest",[Highest Country],[Lowest Country])
+		lineageTag: 57dec3e3-279f-4610-ae17-593c1170256d
+
+	measure 'CO2 (Sel)' =
+			
+			CALCULATE([CO2_Mt],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		lineageTag: 21e9cc2d-48b9-4e39-9f31-798a7092ba20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CO2 per Capita (Sel)' =
+			
+			CALCULATE([CO2_PerCapita_T],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		lineageTag: 4ef230cb-22ff-4950-967a-2ed8b6497eaf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CO2 per GDP (Sel)' =
+			
+			CALCULATE([CO2 per GDP],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		lineageTag: 2533af2a-22bc-4831-b4ba-3cefabbda91d
+
+	measure 'CO2 per GDP' = DIVIDE([CO2_Mt]*1000000000,SUM(FactCountryYear[GDP2021PPP]))
+		lineageTag: 40633ab9-7793-457e-a2ab-4404af76c3c8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sector Emissions (Sel)' =
+			
+			CALCULATE([Sector Emissions],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		lineageTag: d59aec4b-1dd7-40c5-a7cf-c0359c395f08
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Elec TWh (Sel)' =
+			
+			CALCULATE([Elec TWh],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		lineageTag: 390c0bad-1648-45db-a36c-a58b6c08beab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fossil Elec % (Sel)' =
+			
+			CALCULATE([Fossil Elec %],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8ec41872-74dc-492b-9921-05a92b287a26
+
+	measure 'Renewables Elec % (Sel)' =
+			
+			CALCULATE([Renewables Elec %],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bf78eba8-5975-4d21-a4cd-40f86a5cfcc2
+
+	measure 'Forest % (Sel)' =
+			
+			CALCULATE([Forest %],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 11c47123-9168-45f4-bf97-a34c046e4971
+
+	measure 'Forest %' = AVERAGE(FactCountryYear[ForestPct])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 58d28d6d-8bef-407c-bb9d-aa1658dcc70b
+
+	measure 'Deaths by Type (Sel)' =
+			
+			CALCULATE([Deaths by Type],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		lineageTag: 80080ba7-2995-47e4-8896-90cfa0616604
+
+	measure 'Avg ND-GAIN (Sel)' =
+			
+			CALCULATE([Avg ND-GAIN],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		lineageTag: 205dafa2-5db2-48a8-8ce6-add944549c80
+
+	measure 'Electricity Access % (Sel)' =
+			
+			CALCULATE([Electricity Access %],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a3464f80-a1fb-4a9a-b11b-c1bc714aada2
+
+	measure 'Rank Metric (Sel)' =
+			
+			CALCULATE([Rank Metric],REMOVEFILTERS(DimCountry),
+			  TREATAS({[Selected Country]},DimCountry[CountryName]))
+		lineageTag: cfacfa15-e43a-44ac-a335-96e24ae9ce96
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cumulative CO2 (Sel)' =
+			
+			CALCULATE (
+			    [Cummulative CO2],
+			    REMOVEFILTERS ( DimCountry ),
+			    TREATAS (
+			        { [Selected Country] },
+			        DimCountry[CountryName]
+			    )
+			)
+		lineageTag: 849ece79-e489-4315-9533-5c9d45840231
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Share of Global CO2 %' =
+			
+			DIVIDE([CO2 (Sel)],CALCULATE([CO2_Mt],REMOVEFILTERS(DimCountry),DimCountry[EntityType]="Country"))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: da4e4f41-ad6c-4fe2-ba54-f07dfd04a167
+
+	measure 'Share of Cumulative CO2 %' =
+			
+			DIVIDE([Cumulative CO2 (Sel)],
+			  CALCULATE([Cummulative CO2],REMOVEFILTERS(DimCountry),DimCountry[EntityType]="Country"))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 13fe6e07-b276-44fe-a058-ae4973d2ff6e
+
+	measure 'Rank (Sel)' =
+			
+			VAR v = [Rank Metric (Sel)]
+			RETURN RANKX(FILTER(ALL(DimCountry),DimCountry[EntityType]="Country"&&[Eligible]=1),[Rank Metric],v,DESC)
+		formatString: 0
+		lineageTag: 1c7b9bcd-9fc3-4cca-b5eb-449c4e8dd2f2
+
+	measure 'World CO2 per Capita' =
+			
+			DIVIDE(CALCULATE([CO2_Mt],REMOVEFILTERS(DimCountry),DimCountry[EntityType]="Country")*1000000,
+			  CALCULATE([Population],REMOVEFILTERS(DimCountry),DimCountry[EntityType]="Country"))
+		lineageTag: 5a56349e-9cea-4842-aaa5-14d4bdf75371
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top Sector (Sel)' =
+			
+			MAXX(TOPN(1,FILTER(ALL(DimSector[SectorName],DimSector[IsMainSector]),DimSector[IsMainSector]=TRUE()),
+			  [Sector Emissions (Sel)]),DimSector[SectorName])
+		lineageTag: ff0e667f-86b2-470b-9723-1152f704d390
+
+	measure 'Top Power Source (Sel)' =
+			
+			MAXX(TOPN(1,ALL(ElecMix[Source]),[Elec TWh (Sel)]),ElecMix[Source])
+		lineageTag: 2b4eff19-5fbb-4628-9482-0182e2a48bb3
+
+	measure Story =
+			
+			[Selected Country] & " emitted " & FORMAT([CO2 (Sel)],"#,##0") & " Mt of CO2, "
+			& FORMAT([Share of Global CO2 %],"0.0%") & " of the world total. Its biggest source is "
+			& [Top Sector (Sel)] & ", and its main power source is " & [Top Power Source (Sel)] & "."
+		lineageTag: d3d1bcb2-0687-4367-a8fc-41715985d228
+
+	measure 'Deaths 10y' =
+			
+			VAR y = MAX(DimYear[YearKey])
+			RETURN CALCULATE([Disaster_Deaths],FILTER(ALL(DimYear),DimYear[YearKey]>y-10 && DimYear[YearKey]<=y))
+		formatString: 0
+		lineageTag: 2966bdd9-52c0-47f4-aad6-c70d69a828e0
+
+	measure 'Scorecard Highest' =
+			
+			VAR m = SELECTEDVALUE(Scorecard[Order])
+			RETURN CALCULATE(SWITCH(m,1,[CO2_Mt],2,[CO2_perCapita_T],3,[CO2 per GDP],4,[Renewables Elec %]*100,
+			  5,[Forest %],6,[Electricity Access %],7,[Avg ND-GAIN],8,[Deaths 10y]),
+			  REMOVEFILTERS(DimCountry),TREATAS({[Highest Country]},DimCountry[CountryName]))
+		lineageTag: 6eccbda9-38cc-4dbe-80aa-974394d2b8cc
+
+	measure 'Scorecard Lowest' =
+			
+			VAR m = SELECTEDVALUE(Scorecard[Order])
+			RETURN CALCULATE(SWITCH(m,1,[CO2_Mt],2,[CO2_perCapita_T],3,[CO2 per GDP],4,[Renewables Elec %]*100,
+			  5,[Forest %],6,[Electricity Access %],7,[Avg ND-GAIN],8,[Deaths 10y]),
+			  REMOVEFILTERS(DimCountry),TREATAS({[Lowest Country]},DimCountry[CountryName]))
+		lineageTag: 67d5b8f7-5e54-44f1-864d-81c1d082367c
+
+	measure 'Scorecard Gap' = DIVIDE([Scorecard Highest],[Scorecard Lowest])
+		lineageTag: e08e3d99-d3fc-457e-9775-e18b62ba5a52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Electricity Access %' = AVERAGE(FactCountryYear[ElectricityAccessPct])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6d4460f2-d7dc-47c2-a8e1-2ebef38b04b8
+
+	measure 'Avg ND-GAIN' = AVERAGE(FactCountryYear[NDGainScore])
+		lineageTag: 9d4e9c63-e50f-4bf4-ba6b-4a5abb0b6221
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Deaths by Type' = SUM(FactCountryDisasterYear[ReportedDeaths])
+		formatString: 0
+		lineageTag: c633b599-5372-4295-8c22-6b937be01c47
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 403e9ef9-504f-4042-ad1d-f88c32c07f0b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 74094c94e72a4a53ab86688c00dae573
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

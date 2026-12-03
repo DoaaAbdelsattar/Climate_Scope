@@ -1,0 +1,14 @@
+table MLRenewablesIncrease
+	lineageTag: 4c83604e-e62b-48fe-a118-fc4dcc6d1f31
+
+	column IncreasePP
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c6f52fc-a1bf-489b-8448-7c5e65afcee0
+		summarizeBy: none
+		sourceColumn: [IncreasePP]
+
+	partition MLRenewablesIncrease = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 30, 1 ), "IncreasePP", [Value] )
+

@@ -1,0 +1,70 @@
+table 'gold MLDriverIntervals'
+	lineageTag: 61fbc1cd-b5e3-4d14-95b3-3b1c96f7aa9d
+
+	column DriverName
+		dataType: string
+		lineageTag: 3adc0efa-5128-4a86-aefb-3cff5b976e8a
+		summarizeBy: none
+		sourceColumn: DriverName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coefficient
+		dataType: double
+		lineageTag: ed88df30-ce27-423d-bfd6-553bd4c8b0e6
+		summarizeBy: sum
+		sourceColumn: Coefficient
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StdError
+		dataType: double
+		lineageTag: ba9234eb-2f4a-4c83-a65e-587c1135f5d6
+		summarizeBy: sum
+		sourceColumn: StdError
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CI95Low
+		dataType: double
+		lineageTag: 22344841-6f09-43f5-83bb-c8a88e9aa18e
+		summarizeBy: sum
+		sourceColumn: CI95Low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CI95High
+		dataType: double
+		lineageTag: 0d1f3054-fb8c-4622-b0ee-72e138f642ad
+		summarizeBy: sum
+		sourceColumn: CI95High
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PValue
+		dataType: double
+		lineageTag: c3ab0c77-233b-4a36-9a5d-1729202e10df
+		summarizeBy: sum
+		sourceColumn: PValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold MLDriverIntervals' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw", [EnableCrossDatabaseFolding = true]),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "MLDriverIntervals"]}[Data]
+				in
+				  #"Navigation 1"
+

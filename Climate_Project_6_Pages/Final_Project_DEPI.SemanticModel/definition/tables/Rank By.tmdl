@@ -1,0 +1,49 @@
+table 'Rank By'
+	lineageTag: 7af67a52-684c-40ce-b868-59ab18d60ddb
+
+	column Parameter
+		lineageTag: a2c9ab77-13b7-4013-9587-612c00a03bcc
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 75c28fbf-cebf-4254-a292-44707d1176c0
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: ed39b506-dfb4-49a7-8e28-b0988c206d4d
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rank By' = calculated
+		mode: import
+		source =
+				{
+				    ("CO2_Mt", NAMEOF('_Measures'[CO2_Mt]), 0),
+				    ("CO2_PerCapita_T", NAMEOF('_Measures'[CO2_PerCapita_T]), 1),
+				    ("CumulativeCO2", NAMEOF('_Measures'[Cummulative CO2]), 2)
+				}
+
+	annotation PBI_Id = 95054db87d7d42a4ba305680f63c5e5c
+

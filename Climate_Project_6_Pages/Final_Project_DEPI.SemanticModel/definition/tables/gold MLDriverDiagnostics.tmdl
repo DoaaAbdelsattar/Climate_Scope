@@ -1,0 +1,50 @@
+table 'gold MLDriverDiagnostics'
+	lineageTag: 49959d95-211a-4479-be0f-c7ea06be340b
+
+	column CountryYears
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f9f8bba-9817-4424-be1f-0ceb30c4bfff
+		summarizeBy: sum
+		sourceColumn: CountryYears
+
+		annotation SummarizationSetBy = Automatic
+
+	column Countries
+		dataType: int64
+		formatString: 0
+		lineageTag: 30f7f11d-53d6-4671-9205-0b9096265802
+		summarizeBy: sum
+		sourceColumn: Countries
+
+		annotation SummarizationSetBy = Automatic
+
+	column WithinR2
+		dataType: double
+		lineageTag: 27436881-b73a-4a98-9f3d-7e3ecc052687
+		summarizeBy: sum
+		sourceColumn: WithinR2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ResidualStdLogUnits
+		dataType: double
+		lineageTag: 857694af-d7d7-4cec-8a22-c7862de244b4
+		summarizeBy: sum
+		sourceColumn: ResidualStdLogUnits
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold MLDriverDiagnostics' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw", [EnableCrossDatabaseFolding = true]),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "MLDriverDiagnostics"]}[Data]
+				in
+				  #"Navigation 1"
+

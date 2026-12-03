@@ -1,0 +1,20 @@
+{
+  "base_project": "Climate_Project_6_Pages_v2_updated",
+  "visible_dashboard_pages": 6,
+  "hidden_methods_pages": 1,
+  "seven_review_items_implemented": true,
+  "ci_display": "Always-visible interval table below driver chart; lower/upper measures divide stored pct by 100",
+  "sort": "Power BI literal dimension MLEmitterSize with SizeOrder; Small=1 Middle=2 Large=3",
+  "scenario_axis_start": 0,
+  "sensitivity_axis_domain": [
+    -0.1,
+    0
+  ],
+  "growth_median_colour": "#8A8D91",
+  "footer": "Dynamic table in reserved y=986..1054 band",
+  "filters": "Explicit per-slicer DataFilter routes; all other interactions NoFilter",
+  "sql_modified": false,
+  "original_four_pages_unchanged": true,
+  "existing_M_partitions_unchanged": true,
+  "desktop_render_of_this_revision_tested": false
+}

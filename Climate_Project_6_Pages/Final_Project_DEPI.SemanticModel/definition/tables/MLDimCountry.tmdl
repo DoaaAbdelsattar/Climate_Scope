@@ -1,0 +1,38 @@
+table MLDimCountry
+	lineageTag: cfd48de0-7b17-4ef1-acf6-872311b89951
+
+	column ISO3
+		lineageTag: 3050bb4d-b119-46a4-9258-8a3123373673
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ISO3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		lineageTag: b217d32b-42c3-4b36-b78b-3d0ee61f5b2c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CountryName]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MLDimCountry = calculated
+		mode: import
+		source =
+				
+				DISTINCT (
+				    SELECTCOLUMNS (
+				        FILTER (
+				            DimCountry,
+				            DimCountry[EntityType] = "Country"
+				                && NOT ISBLANK ( DimCountry[ISO3] )
+				                && TRIM ( DimCountry[ISO3] ) <> ""
+				        ),
+				        "ISO3", TRIM ( DimCountry[ISO3] ),
+				        "CountryName", DimCountry[CountryName]
+				    )
+				)
+
+	annotation PBI_Id = d48775b8d7c04d5685511200abe40f15
+
