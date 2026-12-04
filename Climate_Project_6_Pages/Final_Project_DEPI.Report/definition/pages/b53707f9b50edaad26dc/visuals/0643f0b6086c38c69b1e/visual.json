@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "0643f0b6086c38c69b1e",
   "position": {
-    "x": 1284.4444444444443,
-    "y": 288.88888888888886,
+    "x": 1284.782608695652,
+    "y": 315.21739130434781,
     "z": 7000,
     "height": 353.33333333333331,
     "width": 595.55555555555554,
@@ -577,48 +577,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "072f8c02dd10c5121c46",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimYear"
-              }
-            },
-            "Property": "YearKey"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "33d668c25486d69584d2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ElecMix"
-              }
-            },
-            "Property": "Source"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "cb58bf4b197e62a61333",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Elec TWh (Sel)"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

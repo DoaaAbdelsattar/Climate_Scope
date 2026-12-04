@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 0,
-    "width": 1920,
+    "z": 0,
     "height": 100,
-    "z": 1000,
-    "tabOrder": 1000
+    "width": 1920,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which patterns can guide climate action?",
+                    "value": "                                               Which patterns can guide climate action?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Georgia",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Driver associations, conditional scenarios and unusual growth | associations, not causal effects",
+                    "value": "                                                                                                 Driver associations, conditional scenarios and unusual growth | associations, not causal effects",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",

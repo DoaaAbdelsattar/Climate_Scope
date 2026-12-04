@@ -5,8 +5,8 @@
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 100,
-    "width": 1920,
+    "height": 119.56521739130434,
+    "width": 1919.5652173913043,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Where do emissions come from?",
+                    "value": "                           Where do emissions come from?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Georgia",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Greenhouse gas emissions by sector and how electricity is made 1990-2023",
+                    "value": "                                                             Greenhouse gas emissions by sector and how electricity is made 1990-2023",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "14pt",

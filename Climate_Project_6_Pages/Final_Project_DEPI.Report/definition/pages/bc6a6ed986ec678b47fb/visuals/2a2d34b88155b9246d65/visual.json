@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 0,
-    "width": 1920,
-    "height": 100,
-    "z": 1000,
-    "tabOrder": 1000
+    "z": 0,
+    "height": 121.73913043478261,
+    "width": 1919.5652173913043,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Beyond emissions: how do countries compare?",
+                    "value": "                                               Beyond emissions: how do countries compare?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Georgia",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Country profiles across emissions, energy, warming and ND-GAIN | 2023",
+                    "value": "                                                                                       Country profiles across emissions, energy, warming and ND-GAIN | 2023",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",

@@ -5,8 +5,8 @@
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 88.888888888888886,
-    "width": 1920,
+    "height": 115.21739130434783,
+    "width": 1919.5652173913043,
     "tabOrder": 0
   },
   "visual": {
@@ -19,12 +19,35 @@
               {
                 "textRuns": [
                   {
-                    "value": "How do the extremes behave?",
+                    "value": "                                          How do the extremes behave?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Georgia",
                       "fontSize": "30pt",
                       "color": "#ffffff"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "                                                                ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Georgia",
+                      "fontSize": "14pt",
+                      "color": "#ffffff"
+                    }
+                  },
+                  {
+                    "value": " Highest & lowest country",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Georgia",
+                      "fontSize": "14pt",
+                      "color": "#e6e6e6"
                     }
                   }
                 ],

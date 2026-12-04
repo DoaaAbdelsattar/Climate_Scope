@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "a88ab32e7f6e5765925e",
   "position": {
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 100,
-    "width": 1920,
+    "height": 123.91304347826086,
+    "width": 1919.5652173913043,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Emitters landscape: who is responsible?",
+                    "value": "                                        Emitters landscape: who is responsible?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Georgia",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "CO₂ emissions by country, 1998–2024  ·  Use the year selector for the ranking charts; the trend chart always shows the full period",
+                    "value": "                                                                                                            CO₂ emissions by country, 1998–2024  ·  Use the year selector for the ranking charts; the trend chart always shows the full period",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",

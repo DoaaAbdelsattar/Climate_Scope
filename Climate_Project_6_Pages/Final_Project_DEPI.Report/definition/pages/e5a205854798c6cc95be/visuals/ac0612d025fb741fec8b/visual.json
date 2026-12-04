@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "ac0612d025fb741fec8b",
   "position": {
-    "x": 32,
-    "y": 1022,
+    "x": 1884.782608695652,
+    "y": 1021.7391304347825,
     "z": 11000,
-    "height": 40,
-    "width": 1856,
+    "height": 41.304347826086953,
+    "width": 2.1739130434782608,
     "tabOrder": 11000
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sources: Our World in Data (Global Carbon Project), World Bank.  CO₂ means territorial emissions from fossil fuels and cement.  Income groups follow the World Bank classification.",
+                    "value": "S",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

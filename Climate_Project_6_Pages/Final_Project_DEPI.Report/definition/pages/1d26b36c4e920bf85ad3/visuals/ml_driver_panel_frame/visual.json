@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "ml_driver_panel_frame",
   "position": {
     "x": 32,
     "y": 270,
-    "z": 17500,
+    "z": 13000,
     "height": 360,
     "width": 604,
-    "tabOrder": 17500
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "textbox",

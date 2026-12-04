@@ -54,7 +54,7 @@ table DimDisasterType
 		mode: import
 		source =
 				let
-				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				  Source = Sql.Database("localhost\SQLEXPRESS02", "ClimateWarehouse_dw"),
 				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimDisasterType"]}[Data]
 				in
 				  #"Navigation 1"
