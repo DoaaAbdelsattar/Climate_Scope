@@ -1,0 +1,3247 @@
+{
+  "note": "Supporting visual definitions retained for audit; not an extra report page. Model outputs remain unchanged.",
+  "visuals": {
+    "ml_growth_honesty_note": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+      "name": "ml_growth_honesty_note",
+      "position": {
+        "x": 32,
+        "y": 910,
+        "z": 16000,
+        "height": 76,
+        "width": 1852,
+        "tabOrder": 16000
+      },
+      "visual": {
+        "visualType": "textbox",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "paragraphs": [
+                  {
+                    "textRuns": [
+                      {
+                        "value": "The growth-median rule loses to the no-growth baseline. Negative test R² does not support a reliable growth forecast. Flags are statistical review signals, not evidence of climate-event attribution.",
+                        "textStyle": {
+                          "fontFamily": "Segoe UI",
+                          "fontSize": "11pt",
+                          "color": "#6f7b85"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "drillFilterOtherVisuals": true
+      }
+    },
+    "e496f86781e467e6800f": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+      "name": "e496f86781e467e6800f",
+      "position": {
+        "x": 328,
+        "y": 122,
+        "z": 7000,
+        "height": 130,
+        "width": 280,
+        "tabOrder": 7000
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Flagged Total"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML Flagged Total",
+                  "nativeQueryRef": "ML Flagged Total"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "36D"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#3D405B'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI Semibold'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "visualContainerObjects": {
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Flagged country-years'"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "15D"
+                    }
+                  }
+                },
+                "bold": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#26323C'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Georgia'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "subTitle": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#FFFFFF'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "transparency": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "0D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#E3DCCB'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "radius": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "width": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "padding": [
+            {
+              "properties": {
+                "top": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "bottom": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "8D"
+                    }
+                  }
+                },
+                "left": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                },
+                "right": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "drillFilterOtherVisuals": true
+      }
+    },
+    "4d8d6126b021daec57cd": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+      "name": "4d8d6126b021daec57cd",
+      "position": {
+        "x": 656,
+        "y": 390,
+        "z": 11000,
+        "height": 500,
+        "width": 604,
+        "tabOrder": 11000
+      },
+      "visual": {
+        "visualType": "tableEx",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold MLGrowthTestMetrics"
+                        }
+                      },
+                      "Property": "Rule"
+                    }
+                  },
+                  "queryRef": "gold MLGrowthTestMetrics.Rule",
+                  "nativeQueryRef": "Rule"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Test MAE PP"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML Test MAE PP",
+                  "nativeQueryRef": "ML Test MAE PP",
+                  "displayName": "MAE (pp)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Test RMSE PP"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML Test RMSE PP",
+                  "nativeQueryRef": "ML Test RMSE PP",
+                  "displayName": "RMSE (pp)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Test R2 Growth"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML Test R2 Growth",
+                  "nativeQueryRef": "ML Test R2 Growth",
+                  "displayName": "Test R²"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "grid": [
+            {
+              "properties": {
+                "gridVertical": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "gridHorizontal": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "rowPadding": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "6D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "values": [
+            {
+              "properties": {
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "11D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "columnHeaders": [
+            {
+              "properties": {
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "11D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI Semibold'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "total": [
+            {
+              "properties": {
+                "totals": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "visualContainerObjects": {
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Growth prediction | test results, not level R2'"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "15D"
+                    }
+                  }
+                },
+                "bold": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#26323C'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Georgia'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "subTitle": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Test period 2020-2024, percentage points'"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#6F7B85'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#FFFFFF'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "transparency": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "0D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#E3DCCB'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "radius": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "width": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "padding": [
+            {
+              "properties": {
+                "top": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "bottom": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "8D"
+                    }
+                  }
+                },
+                "left": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                },
+                "right": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "drillFilterOtherVisuals": true
+      }
+    },
+    "ad8563d16521a67edd27": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+      "name": "ad8563d16521a67edd27",
+      "position": {
+        "x": 624,
+        "y": 122,
+        "z": 13000,
+        "height": 250,
+        "width": 1260,
+        "tabOrder": 13000
+      },
+      "visual": {
+        "visualType": "lineChart",
+        "query": {
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold MLClusterSelection"
+                        }
+                      },
+                      "Property": "K"
+                    }
+                  },
+                  "queryRef": "gold MLClusterSelection.K",
+                  "nativeQueryRef": "K",
+                  "active": true
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML K Stability"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML K Stability",
+                  "nativeQueryRef": "ML K Stability",
+                  "displayName": "Mean resampling ARI"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML K Silhouette"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML K Silhouette",
+                  "nativeQueryRef": "ML K Silhouette",
+                  "displayName": "Silhouette"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "categoryAxis": [
+            {
+              "properties": {
+                "axisType": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Categorical'"
+                    }
+                  }
+                },
+                "showAxisTitle": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                },
+                "labelColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#6F7B85'"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "valueAxis": [
+            {
+              "properties": {
+                "showAxisTitle": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                },
+                "labelColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#6F7B85'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "gridlineShow": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "gridlineColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#EFEAE0'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "start": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "0D"
+                    }
+                  }
+                },
+                "end": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "legend": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "9D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "dataPoint": [
+            {
+              "properties": {
+                "fill": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#5B8C5A'"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "lineStyles": [
+            {
+              "properties": {
+                "strokeWidth": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "3D"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "visualContainerObjects": {
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Choosing k | stability and separation'"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "15D"
+                    }
+                  }
+                },
+                "bold": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#26323C'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Georgia'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "subTitle": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Resampling ARI and silhouette by number of groups (k)'"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#6F7B85'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#FFFFFF'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "transparency": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "0D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#E3DCCB'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "radius": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "width": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "padding": [
+            {
+              "properties": {
+                "top": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "bottom": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "8D"
+                    }
+                  }
+                },
+                "left": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                },
+                "right": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "drillFilterOtherVisuals": true
+      }
+    },
+    "c34863ad0f7a3b49057e": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+      "name": "c34863ad0f7a3b49057e",
+      "position": {
+        "x": 1280,
+        "y": 390,
+        "z": 12000,
+        "height": 500,
+        "width": 604,
+        "tabOrder": 12000
+      },
+      "visual": {
+        "visualType": "tableEx",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold MLAnomalyReview"
+                        }
+                      },
+                      "Property": "CountryName"
+                    }
+                  },
+                  "queryRef": "gold MLAnomalyReview.CountryName",
+                  "nativeQueryRef": "CountryName",
+                  "displayName": "Country"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold MLAnomalyReview"
+                        }
+                      },
+                      "Property": "YearKey"
+                    }
+                  },
+                  "queryRef": "gold MLAnomalyReview.YearKey",
+                  "nativeQueryRef": "YearKey",
+                  "displayName": "Year"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Actual Growth"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML Actual Growth",
+                  "nativeQueryRef": "ML Actual Growth",
+                  "displayName": "Actual growth"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Absolute Deviation PP"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML Absolute Deviation PP",
+                  "nativeQueryRef": "ML Absolute Deviation PP",
+                  "displayName": "Deviation (pp)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Threshold PP"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML Threshold PP",
+                  "nativeQueryRef": "ML Threshold PP",
+                  "displayName": "Threshold (pp)"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "MLMeasures"
+                      }
+                    },
+                    "Property": "ML Absolute Deviation PP"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        "objects": {
+          "grid": [
+            {
+              "properties": {
+                "gridVertical": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "gridHorizontal": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "rowPadding": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "6D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "values": [
+            {
+              "properties": {
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "11D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "columnHeaders": [
+            {
+              "properties": {
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "11D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI Semibold'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "total": [
+            {
+              "properties": {
+                "totals": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "visualContainerObjects": {
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Growth deviations | review flags, not attribution'"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "15D"
+                    }
+                  }
+                },
+                "bold": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#26323C'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Georgia'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "subTitle": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Flagged only, ordered by deviation (pp)'"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#6F7B85'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#FFFFFF'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "transparency": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "0D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#E3DCCB'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "radius": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "width": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "padding": [
+            {
+              "properties": {
+                "top": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "bottom": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "8D"
+                    }
+                  }
+                },
+                "left": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                },
+                "right": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "drillFilterOtherVisuals": true
+      },
+      "filterConfig": {
+        "filters": [
+          {
+            "name": "f0a30203df3d5974fb71",
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold MLAnomalyReview"
+                  }
+                },
+                "Property": "IsAnomaly"
+              }
+            },
+            "type": "Categorical",
+            "filter": {
+              "Version": 2,
+              "From": [
+                {
+                  "Name": "a",
+                  "Entity": "gold MLAnomalyReview",
+                  "Type": 0
+                }
+              ],
+              "Where": [
+                {
+                  "Condition": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "a"
+                              }
+                            },
+                            "Property": "IsAnomaly"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "appendix_footer": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+      "name": "appendix_footer",
+      "position": {
+        "x": 32,
+        "y": 1000,
+        "z": 15000,
+        "height": 62,
+        "width": 1852,
+        "tabOrder": 15000
+      },
+      "visual": {
+        "visualType": "tableEx",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Snapshot Footer"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML Snapshot Footer",
+                  "nativeQueryRef": "ML Snapshot Footer",
+                  "displayName": "Run provenance"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "grid": [
+            {
+              "properties": {
+                "gridVertical": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "gridHorizontal": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "rowPadding": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "3D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "values": [
+            {
+              "properties": {
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                },
+                "wordWrap": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#26323C'"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "columnHeaders": [
+            {
+              "properties": {
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI Semibold'"
+                    }
+                  }
+                },
+                "wordWrap": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#3D405B'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "total": [
+            {
+              "properties": {
+                "totals": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "visualContainerObjects": {
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "''"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "15D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Georgia'"
+                    }
+                  }
+                },
+                "bold": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#26323C'"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#FFFFFF'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "transparency": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "0D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#E3DCCB'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "radius": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "width": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "padding": [
+            {
+              "properties": {
+                "top": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "2D"
+                    }
+                  }
+                },
+                "bottom": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "2D"
+                    }
+                  }
+                },
+                "left": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "2D"
+                    }
+                  }
+                },
+                "right": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "2D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "subTitle": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "''"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#6F7B85'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ce4e8ac1b54b3c027055": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+      "name": "ce4e8ac1b54b3c027055",
+      "position": {
+        "x": 32,
+        "y": 122,
+        "z": 6000,
+        "height": 130,
+        "width": 280,
+        "tabOrder": 6000
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Baseline Test MAE PP"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML Baseline Test MAE PP",
+                  "nativeQueryRef": "ML Baseline Test MAE PP"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "36D"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#3D405B'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI Semibold'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "visualContainerObjects": {
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Baseline MAE | pp'"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "15D"
+                    }
+                  }
+                },
+                "bold": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#26323C'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Georgia'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "subTitle": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#FFFFFF'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "transparency": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "0D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#E3DCCB'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "radius": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "width": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "padding": [
+            {
+              "properties": {
+                "top": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "bottom": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "8D"
+                    }
+                  }
+                },
+                "left": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                },
+                "right": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "drillFilterOtherVisuals": true
+      }
+    },
+    "3f3f439b2d036c98315e": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+      "name": "3f3f439b2d036c98315e",
+      "position": {
+        "x": 32,
+        "y": 390,
+        "z": 10000,
+        "height": 500,
+        "width": 604,
+        "tabOrder": 10000
+      },
+      "visual": {
+        "visualType": "clusteredColumnChart",
+        "query": {
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLEmitterSize"
+                        }
+                      },
+                      "Property": "EmitterSize"
+                    }
+                  },
+                  "queryRef": "MLEmitterSize.EmitterSize",
+                  "nativeQueryRef": "EmitterSize",
+                  "active": true,
+                  "displayName": "Emitter size"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Baseline MAE By Size PP"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML Baseline MAE By Size PP",
+                  "nativeQueryRef": "ML Baseline MAE By Size PP",
+                  "displayName": "No-growth baseline"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Median MAE By Size PP"
+                    }
+                  },
+                  "queryRef": "MLMeasures.ML Median MAE By Size PP",
+                  "nativeQueryRef": "ML Median MAE By Size PP",
+                  "displayName": "Growth median"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "MLEmitterSize"
+                      }
+                    },
+                    "Property": "EmitterSize"
+                  }
+                },
+                "direction": "Ascending"
+              }
+            ]
+          }
+        },
+        "objects": {
+          "categoryAxis": [
+            {
+              "properties": {
+                "axisType": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Categorical'"
+                    }
+                  }
+                },
+                "showAxisTitle": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                },
+                "labelColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#6F7B85'"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "valueAxis": [
+            {
+              "properties": {
+                "showAxisTitle": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                },
+                "labelColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#6F7B85'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "gridlineShow": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "gridlineColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#EFEAE0'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "invertAxis": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "roundRange": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "legend": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "9D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "dataPoint": [
+            {
+              "properties": {
+                "fill": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#3D405B'"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "selector": {
+                "metadata": "MLMeasures.ML Baseline MAE By Size PP"
+              }
+            },
+            {
+              "properties": {
+                "fill": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#8A8D91'"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "selector": {
+                "metadata": "MLMeasures.ML Median MAE By Size PP"
+              }
+            }
+          ],
+          "zoom": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "visualContainerObjects": {
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Test MAE by emitter size | percentage points'"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "15D"
+                    }
+                  }
+                },
+                "bold": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#26323C'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Georgia'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "subTitle": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Percentage points of annual growth, test 2020-2024'"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#6F7B85'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#FFFFFF'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "transparency": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "0D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#E3DCCB'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "radius": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "width": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "padding": [
+            {
+              "properties": {
+                "top": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "bottom": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "8D"
+                    }
+                  }
+                },
+                "left": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                },
+                "right": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "drillFilterOtherVisuals": true
+      }
+    },
+    "appendix_header": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+      "name": "appendix_header",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "height": 100,
+        "width": 1920,
+        "tabOrder": 0
+      },
+      "visual": {
+        "visualType": "textbox",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "paragraphs": [
+                  {
+                    "textRuns": [
+                      {
+                        "value": "ML validation | supporting evidence",
+                        "textStyle": {
+                          "fontWeight": "bold",
+                          "fontFamily": "Georgia",
+                          "fontSize": "30pt",
+                          "color": "#ffffff"
+                        }
+                      }
+                    ],
+                    "horizontalTextAlignment": "center"
+                  },
+                  {
+                    "textRuns": [
+                      {
+                        "value": "Growth benchmarks, statistical review flags and clustering diagnostics",
+                        "textStyle": {
+                          "fontFamily": "Segoe UI",
+                          "fontSize": "14pt",
+                          "color": "#c9d1d8"
+                        }
+                      }
+                    ],
+                    "horizontalTextAlignment": "center"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "visualContainerObjects": {
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#313832'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "transparency": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "28D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "padding": [
+            {
+              "properties": {
+                "top": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "16D"
+                    }
+                  }
+                },
+                "bottom": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "left": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "40D"
+                    }
+                  }
+                },
+                "right": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "40D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "dropShadow": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "position": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Inner'"
+                    }
+                  }
+                },
+                "preset": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Top'"
+                    }
+                  }
+                },
+                "angle": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "270L"
+                    }
+                  }
+                },
+                "shadowDistance": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10L"
+                    }
+                  }
+                },
+                "shadowBlur": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "15L"
+                    }
+                  }
+                },
+                "shadowSpread": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                },
+                "transparency": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "70L"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "visualHeader": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "drillFilterOtherVisuals": true
+      }
+    },
+    "appendix_context": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+      "name": "appendix_context",
+      "position": {
+        "x": 32,
+        "y": 270,
+        "z": 19000,
+        "height": 104,
+        "width": 576,
+        "tabOrder": 19000
+      },
+      "visual": {
+        "visualType": "textbox",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "paragraphs": [
+                  {
+                    "textRuns": [
+                      {
+                        "value": "How to read these checks",
+                        "textStyle": {
+                          "fontFamily": "Georgia",
+                          "fontSize": "11pt",
+                          "fontWeight": "bold",
+                          "color": "#26323C"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "textRuns": [
+                      {
+                        "value": "k is a diagnostic comparison. Country assignments shown on the main page use k = 4.",
+                        "textStyle": {
+                          "fontFamily": "Segoe UI",
+                          "fontSize": "11pt",
+                          "color": "#52616D"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "textRuns": [
+                      {
+                        "value": "MAE is measured in percentage points of annual CO2 growth; lower is better.",
+                        "textStyle": {
+                          "fontFamily": "Segoe UI",
+                          "fontSize": "11pt",
+                          "color": "#52616D"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "visualContainerObjects": {
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "''"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "15D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Georgia'"
+                    }
+                  }
+                },
+                "bold": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#26323C'"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#FFFFFF'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "transparency": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "0D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "color": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#E3DCCB'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "radius": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "width": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "padding": [
+            {
+              "properties": {
+                "top": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "bottom": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "6D"
+                    }
+                  }
+                },
+                "left": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                },
+                "right": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "14D"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "subTitle": [
+            {
+              "properties": {
+                "show": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "text": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "''"
+                    }
+                  }
+                },
+                "fontSize": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "10D"
+                    }
+                  }
+                },
+                "fontFamily": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'Segoe UI'"
+                    }
+                  }
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'#6F7B85'"
+                        }
+                      }
+                    }
+                  }
+                },
+                "alignment": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'center'"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -4,5 +4,142 @@
   "displayName": "Emitters Landscape",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "18ae6a8b3ccdb6f7509e",
+      "target": "f1f15542e1270e2732e6",
+      "type": "DataFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "9a61ccc10066ca0ebb08",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9a61ccc10066ca0ebb08",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "eb126d41577d261ba0de",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eb126d41577d261ba0de",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "783adcb67d6ab6d461fa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "783adcb67d6ab6d461fa",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "e8fca01b34d677c94096",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e8fca01b34d677c94096",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "5d94094b97c26168ae91",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5d94094b97c26168ae91",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "a88ab32e7f6e5765925e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a88ab32e7f6e5765925e",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "ac0612d025fb741fec8b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ac0612d025fb741fec8b",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "18ae6a8b3ccdb6f7509e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "18ae6a8b3ccdb6f7509e",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "254705219aa4066fad1c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "254705219aa4066fad1c",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "f1f15542e1270e2732e6",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f1f15542e1270e2732e6",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "a32b6a17272085907fe6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a32b6a17272085907fe6",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "35b1cae425815d8dbd82",
+      "type": "NoFilter"
+    },
+    {
+      "source": "35b1cae425815d8dbd82",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_period_year_slicer",
+      "target": "b643abc7fe30cada2b58",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b643abc7fe30cada2b58",
+      "target": "trend_period_year_slicer",
+      "type": "NoFilter"
+    }
+  ]
 }

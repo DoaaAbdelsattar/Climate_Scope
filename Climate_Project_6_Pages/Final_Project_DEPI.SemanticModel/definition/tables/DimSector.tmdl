@@ -61,10 +61,10 @@ table DimSector
 		mode: import
 		source =
 				let
-				  Source = Sql.Database("localhost\SQLEXPRESS02", "ClimateWarehouse_dw"),
-				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimSector"]}[Data]
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				    gold_DimSector = Source{[Schema="gold",Item="DimSector"]}[Data]
 				in
-				  #"Navigation 1"
+				    gold_DimSector
 
 	annotation PBI_ResultType = Table
 

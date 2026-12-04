@@ -56,7 +56,7 @@ table FactGlobalAnnual
 		mode: import
 		source =
 				let
-				  Source = Sql.Database("localhost\SQLEXPRESS02", "ClimateWarehouse_dw"),
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
 				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactGlobalAnnual"]}[Data],
 				    #"Removed Columns" = Table.RemoveColumns(#"Navigation 1",{"ObservationDays"})
 				in

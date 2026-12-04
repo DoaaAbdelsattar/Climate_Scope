@@ -4,6 +4,7 @@ table 'gold MLClusterFeatures'
 	column ISO3
 		dataType: string
 		lineageTag: 862a32a1-d226-47f8-94c9-6c787caae0be
+		dataCategory: Country
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: ISO3

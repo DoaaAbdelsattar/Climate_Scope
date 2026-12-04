@@ -514,6 +514,39 @@ table MLMeasures
 		displayFolder: ML results / Methods
 		lineageTag: edc4b2b8-fd9a-4ea5-9528-cc535cc8721a
 
+	measure 'ML Map Country Label' = SELECTEDVALUE ( 'gold MLClusterFeatures'[CountryName] )
+		displayFolder: ML insights
+		lineageTag: 6f5bce1c-772b-4dfc-806d-d6c624755a27
+
+	measure 'ML Renewable Share Comparison' =
+			SWITCH ( SELECTEDVALUE ( MLScenarioStage[Stage] ),
+			    "Baseline", DIVIDE ( [ML Selected Renewables PP], 100 ),
+			    "Scenario", [ML Scenario Renewable Share] )
+		formatString: 0.0%
+		displayFolder: ML scenario charts
+		lineageTag: f5a1c4f5-1797-4a07-8fad-a8073433a9d8
+
+	measure 'ML Curve CO2 Per Person' =
+			VAR StepPP = SELECTEDVALUE ( MLRenewablesIncrease[IncreasePP] )
+			VAR BaseShare = [ML Selected Renewables PP]
+			VAR BaseCO2 = [ML Selected CO2 Per Person]
+			VAR B = [ML Renewables Coefficient]
+			VAR HeadroomPP = MAX ( 0, INT ( 100 - BaseShare + 0.00000001 ) )
+			RETURN IF ( NOT ISBLANK ( BaseCO2 ) && NOT ISBLANK ( B ) && NOT ISBLANK ( StepPP ) && StepPP <= HeadroomPP,
+			    BaseCO2 * EXP ( B * StepPP ) )
+		formatString: 0.00
+		displayFolder: ML scenario charts
+		lineageTag: ed8cc1c1-b7bb-42fe-b47b-3a3e95917284
+
+	measure 'ML Curve Baseline CO2' =
+			VAR StepPP = SELECTEDVALUE ( MLRenewablesIncrease[IncreasePP] )
+			VAR BaseShare = [ML Selected Renewables PP]
+			VAR BaseCO2 = [ML Selected CO2 Per Person]
+			RETURN IF ( NOT ISBLANK ( BaseCO2 ) && NOT ISBLANK ( StepPP ) && StepPP <= MAX ( 0, INT ( 100 - BaseShare + 0.00000001 ) ), BaseCO2 )
+		formatString: 0.00
+		displayFolder: ML scenario charts
+		lineageTag: e215b42f-4cb9-42b0-bc78-e9012e424639
+
 	column Value
 		isHidden
 		formatString: 0

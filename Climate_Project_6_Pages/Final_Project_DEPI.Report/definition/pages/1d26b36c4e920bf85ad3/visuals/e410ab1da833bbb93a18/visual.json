@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "e410ab1da833bbb93a18",
   "position": {
-    "x": 1100,
-    "y": 122.2,
+    "x": 1040,
+    "y": 122,
     "z": 5000,
-    "height": 131.1,
-    "width": 264.4,
+    "height": 130,
+    "width": 400,
     "tabOrder": 5000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "MLMeasures.ML Scenario CO2 Per Person",
-              "nativeQueryRef": "ML Scenario CO2 Per Person"
+              "nativeQueryRef": "ML Scenario CO2 Per Person",
+              "displayName": "Scenario CO2 | t/person"
             }
           ]
         }

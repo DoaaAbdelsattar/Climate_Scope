@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "1d94349ec5eb3e906ff6",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "ml_profile_world_map_v3",
   "position": {
-    "x": 30.434782608695652,
-    "y": 291.30434782608694,
+    "x": 32,
+    "y": 275,
     "z": 8000,
-    "height": 360,
-    "width": 604,
+    "height": 650,
+    "width": 1852,
     "tabOrder": 8000
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "azureMap",
     "query": {
       "queryState": {
         "Category": {
@@ -23,13 +23,12 @@
                       "Entity": "gold MLClusterFeatures"
                     }
                   },
-                  "Property": "CountryName"
+                  "Property": "ISO3"
                 }
               },
-              "queryRef": "gold MLClusterFeatures.CountryName",
-              "nativeQueryRef": "CountryName",
-              "active": true,
-              "displayName": "Country"
+              "queryRef": "gold MLClusterFeatures.ISO3",
+              "nativeQueryRef": "ISO3",
+              "active": true
             }
           ]
         },
@@ -48,11 +47,11 @@
               },
               "queryRef": "gold MLClusterFeatures.ClusterName",
               "nativeQueryRef": "ClusterName",
-              "displayName": "Country profile"
+              "active": true
             }
           ]
         },
-        "X": {
+        "Tooltips": {
           "projections": [
             {
               "field": {
@@ -62,18 +61,13 @@
                       "Entity": "MLMeasures"
                     }
                   },
-                  "Property": "ML Renewable Electricity Share"
+                  "Property": "ML Map Country Label"
                 }
               },
-              "queryRef": "MLMeasures.ML Renewable Electricity Share",
-              "nativeQueryRef": "ML Renewable Electricity Share",
-              "active": true,
-              "displayName": "Renewable electricity (%)"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "queryRef": "MLMeasures.ML Map Country Label",
+              "nativeQueryRef": "ML Map Country Label",
+              "displayName": "ML Map Country Label"
+            },
             {
               "field": {
                 "Measure": {
@@ -87,13 +81,176 @@
               },
               "queryRef": "MLMeasures.ML CO2 Per Person",
               "nativeQueryRef": "ML CO2 Per Person",
-              "displayName": "CO2 (t/person)"
+              "displayName": "ML CO2 Per Person"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MLMeasures"
+                    }
+                  },
+                  "Property": "ML Renewable Electricity Share"
+                }
+              },
+              "queryRef": "MLMeasures.ML Renewable Electricity Share",
+              "nativeQueryRef": "ML Renewable Electricity Share",
+              "displayName": "ML Renewable Electricity Share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MLMeasures"
+                    }
+                  },
+                  "Property": "ML ND GAIN Score"
+                }
+              },
+              "queryRef": "MLMeasures.ML ND GAIN Score",
+              "nativeQueryRef": "ML ND GAIN Score",
+              "displayName": "ML ND GAIN Score"
             }
           ]
         }
       }
     },
     "objects": {
+      "mapControls": [
+        {
+          "properties": {
+            "autoZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "worldWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "defaultStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'grayscale_light'"
+                }
+              }
+            },
+            "showNavigationControls": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showCountryRegionBorders": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showRoadDetails": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showSelectionControl": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "pitch": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "zoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.83D"
+                }
+              }
+            },
+            "centerLatitude": {
+              "expr": {
+                "Literal": {
+                  "Value": "19.88075741407569D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "bubbleLayer": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "sizeByValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "clusteringEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "bubbleRadius": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MLMeasures"
+                        }
+                      },
+                      "Property": "ML Cluster Color"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "legend": [
         {
           "properties": {
@@ -104,10 +261,24 @@
                 }
               }
             },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bottom'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "11D"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -279,19 +450,6 @@
             ]
           }
         }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "logAxisScale": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -308,7 +466,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CO2 per person vs renewable electricity'"
+                  "Value": "'Where are similar country profiles located?'"
                 }
               }
             },
@@ -360,14 +518,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Colour = profile, 2023 values'"
+                  "Value": "'2023 | 4 profiles | drag map background to pan; + / - to zoom'"
                 }
               }
             },

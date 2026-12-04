@@ -1,0 +1,43 @@
+{
+  "modified_existing_files": [
+    "Final_Project_DEPI.Report/definition/pages/e5a205854798c6cc95be/page.json",
+    "Final_Project_DEPI.Report/definition/pages/e5a205854798c6cc95be/visuals/18ae6a8b3ccdb6f7509e/visual.json",
+    "Final_Project_DEPI.Report/definition/pages/e5a205854798c6cc95be/visuals/a88ab32e7f6e5765925e/visual.json",
+    "Final_Project_DEPI.Report/definition/pages/e5a205854798c6cc95be/visuals/f1f15542e1270e2732e6/visual.json",
+    "Final_Project_DEPI.SemanticModel/definition/model.tmdl",
+    "Final_Project_DEPI.SemanticModel/definition/tables/_Measures.tmdl"
+  ],
+  "unchanged_original_files": 155,
+  "other_pages_byte_identical": true,
+  "existing_measures_preserved": true,
+  "relationships_unchanged": true,
+  "only_new_model_objects": [
+    "TrendPeriodYear",
+    "CO2 Trend Fixed Ranking Year"
+  ],
+  "reference_logic_checks": {
+    "1998": {
+      "top_five_ISO3": [
+        "USA",
+        "CHN",
+        "RUS",
+        "JPN",
+        "DEU"
+      ],
+      "period_2010_2020_years": 11,
+      "single_year_1999_points": 5
+    },
+    "2023": {
+      "top_five_ISO3": [
+        "CHN",
+        "USA",
+        "IND",
+        "RUS",
+        "JPN"
+      ],
+      "period_2010_2020_years": 11,
+      "single_year_1999_points": 5
+    }
+  },
+  "desktop_and_dax_execution": "not available; verify in Desktop"
+}

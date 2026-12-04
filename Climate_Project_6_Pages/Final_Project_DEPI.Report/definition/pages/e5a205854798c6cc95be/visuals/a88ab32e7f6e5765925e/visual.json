@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "                                                                                                            CO₂ emissions by country, 1998–2024  ·  Use the year selector for the ranking charts; the trend chart always shows the full period",
+                    "value": "                                                                                                            CO₂ emissions by country, 1998–2024  ·  Ranking Year controls rankings; Trend period controls the trend only",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",

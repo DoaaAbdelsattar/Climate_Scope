@@ -7,968 +7,83 @@
   "width": 1920,
   "visualInteractions": [
     {
-      "source": "ml_growth_honesty_note",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
+      "source": "ml_p6_footer",
       "target": "c984201e8688ae3f9781",
       "type": "NoFilter"
     },
     {
-      "source": "ml_growth_honesty_note",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "bd8d8063bac6a9807963",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
-      "target": "ml_driver_panel_frame",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_growth_honesty_note",
+      "source": "ml_p6_footer",
       "target": "4f86ae626073bd925da8",
       "type": "NoFilter"
     },
     {
-      "source": "ml_driver_ci_table",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
+      "source": "ml_p6_footer",
       "target": "484a4dca9c040d41cce0",
       "type": "NoFilter"
     },
     {
-      "source": "ml_driver_ci_table",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "bd8d8063bac6a9807963",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "ml_driver_panel_frame",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_ci_table",
-      "target": "4f86ae626073bd925da8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
+      "source": "ml_p6_footer",
       "target": "ml_driver_ci_table",
       "type": "NoFilter"
     },
     {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "e496f86781e467e6800f",
+      "source": "ml_p6_footer",
+      "target": "ml_conditional_response_curve",
       "type": "NoFilter"
     },
     {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
+      "source": "ml_p6_footer",
       "target": "7b0c73b054688ab5af97",
       "type": "NoFilter"
     },
     {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
+      "source": "ml_p6_footer",
       "target": "bd8d8063bac6a9807963",
       "type": "NoFilter"
     },
     {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "ml_driver_panel_frame",
-      "type": "NoFilter"
-    },
-    {
-      "source": "9b43d9245c941ecd5e3c",
-      "target": "4f86ae626073bd925da8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
+      "source": "ml_p6_footer",
       "target": "e410ab1da833bbb93a18",
       "type": "NoFilter"
     },
     {
-      "source": "e496f86781e467e6800f",
-      "target": "c34863ad0f7a3b49057e",
+      "source": "ml_p6_footer",
+      "target": "ml_renewables_before_after",
       "type": "NoFilter"
     },
     {
-      "source": "e496f86781e467e6800f",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "bd8d8063bac6a9807963",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "ml_driver_panel_frame",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e496f86781e467e6800f",
-      "target": "4f86ae626073bd925da8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
+      "source": "ml_p6_footer",
       "target": "9b43d9245c941ecd5e3c",
       "type": "NoFilter"
     },
     {
-      "source": "4d8d6126b021daec57cd",
-      "target": "e496f86781e467e6800f",
+      "source": "ml_p6_footer",
+      "target": "ml_live_change_card",
       "type": "NoFilter"
     },
     {
-      "source": "4d8d6126b021daec57cd",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
-      "target": "bd8d8063bac6a9807963",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4d8d6126b021daec57cd",
+      "source": "ml_p6_footer",
       "target": "ml_driver_panel_frame",
       "type": "NoFilter"
     },
     {
-      "source": "4d8d6126b021daec57cd",
-      "target": "4f86ae626073bd925da8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
+      "source": "ml_p6_footer",
       "target": "d1460a0057510e167c84",
       "type": "NoFilter"
     },
     {
-      "source": "e410ab1da833bbb93a18",
-      "target": "bd8d8063bac6a9807963",
+      "source": "c984201e8688ae3f9781",
+      "target": "ml_p6_footer",
       "type": "NoFilter"
     },
     {
-      "source": "e410ab1da833bbb93a18",
-      "target": "ml_driver_panel_frame",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e410ab1da833bbb93a18",
-      "target": "4f86ae626073bd925da8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "bd8d8063bac6a9807963",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "ml_driver_panel_frame",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c34863ad0f7a3b49057e",
-      "target": "4f86ae626073bd925da8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "bd8d8063bac6a9807963",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "ml_driver_panel_frame",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7b0c73b054688ab5af97",
-      "target": "4f86ae626073bd925da8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "bd8d8063bac6a9807963",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "ml_driver_panel_frame",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce4e8ac1b54b3c027055",
-      "target": "4f86ae626073bd925da8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "bd8d8063bac6a9807963",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "ml_driver_panel_frame",
-      "type": "NoFilter"
-    },
-    {
-      "source": "3f3f439b2d036c98315e",
-      "target": "4f86ae626073bd925da8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "bd8d8063bac6a9807963",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "ml_driver_panel_frame",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d64b76043742f10b2188",
-      "target": "4f86ae626073bd925da8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "bd8d8063bac6a9807963",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
-      "target": "ml_driver_panel_frame",
-      "type": "NoFilter"
-    },
-    {
-      "source": "484a4dca9c040d41cce0",
+      "source": "c984201e8688ae3f9781",
       "target": "4f86ae626073bd925da8",
       "type": "NoFilter"
     },
     {
       "source": "c984201e8688ae3f9781",
-      "target": "ml_growth_honesty_note",
+      "target": "484a4dca9c040d41cce0",
       "type": "NoFilter"
     },
     {
@@ -978,57 +93,12 @@
     },
     {
       "source": "c984201e8688ae3f9781",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c984201e8688ae3f9781",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c984201e8688ae3f9781",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c984201e8688ae3f9781",
-      "target": "e410ab1da833bbb93a18",
+      "target": "ml_conditional_response_curve",
       "type": "DataFilter"
     },
     {
       "source": "c984201e8688ae3f9781",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c984201e8688ae3f9781",
       "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c984201e8688ae3f9781",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c984201e8688ae3f9781",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c984201e8688ae3f9781",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c984201e8688ae3f9781",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "c984201e8688ae3f9781",
-      "target": "d1460a0057510e167c84",
       "type": "DataFilter"
     },
     {
@@ -1038,97 +108,377 @@
     },
     {
       "source": "c984201e8688ae3f9781",
+      "target": "e410ab1da833bbb93a18",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c984201e8688ae3f9781",
+      "target": "ml_renewables_before_after",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c984201e8688ae3f9781",
+      "target": "9b43d9245c941ecd5e3c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c984201e8688ae3f9781",
+      "target": "ml_live_change_card",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c984201e8688ae3f9781",
       "target": "ml_driver_panel_frame",
       "type": "NoFilter"
     },
     {
       "source": "c984201e8688ae3f9781",
-      "target": "4f86ae626073bd925da8",
+      "target": "d1460a0057510e167c84",
+      "type": "DataFilter"
+    },
+    {
+      "source": "4f86ae626073bd925da8",
+      "target": "ml_p6_footer",
       "type": "NoFilter"
     },
     {
-      "source": "d1460a0057510e167c84",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1460a0057510e167c84",
+      "source": "4f86ae626073bd925da8",
       "target": "c984201e8688ae3f9781",
       "type": "NoFilter"
     },
     {
-      "source": "d1460a0057510e167c84",
+      "source": "4f86ae626073bd925da8",
+      "target": "484a4dca9c040d41cce0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4f86ae626073bd925da8",
+      "target": "ml_driver_ci_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4f86ae626073bd925da8",
+      "target": "ml_conditional_response_curve",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4f86ae626073bd925da8",
+      "target": "7b0c73b054688ab5af97",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4f86ae626073bd925da8",
       "target": "bd8d8063bac6a9807963",
       "type": "NoFilter"
     },
     {
-      "source": "d1460a0057510e167c84",
+      "source": "4f86ae626073bd925da8",
+      "target": "e410ab1da833bbb93a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4f86ae626073bd925da8",
+      "target": "ml_renewables_before_after",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4f86ae626073bd925da8",
+      "target": "9b43d9245c941ecd5e3c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4f86ae626073bd925da8",
+      "target": "ml_live_change_card",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4f86ae626073bd925da8",
       "target": "ml_driver_panel_frame",
       "type": "NoFilter"
     },
     {
-      "source": "d1460a0057510e167c84",
+      "source": "4f86ae626073bd925da8",
+      "target": "d1460a0057510e167c84",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "ml_p6_footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "c984201e8688ae3f9781",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "4f86ae626073bd925da8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "ml_driver_ci_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "ml_conditional_response_curve",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "7b0c73b054688ab5af97",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "bd8d8063bac6a9807963",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "e410ab1da833bbb93a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "ml_renewables_before_after",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "9b43d9245c941ecd5e3c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "ml_live_change_card",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "ml_driver_panel_frame",
+      "type": "NoFilter"
+    },
+    {
+      "source": "484a4dca9c040d41cce0",
+      "target": "d1460a0057510e167c84",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "ml_p6_footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "c984201e8688ae3f9781",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "4f86ae626073bd925da8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "484a4dca9c040d41cce0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "ml_conditional_response_curve",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "7b0c73b054688ab5af97",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "bd8d8063bac6a9807963",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "e410ab1da833bbb93a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "ml_renewables_before_after",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "9b43d9245c941ecd5e3c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "ml_live_change_card",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "ml_driver_panel_frame",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_ci_table",
+      "target": "d1460a0057510e167c84",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "ml_p6_footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "c984201e8688ae3f9781",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "4f86ae626073bd925da8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "484a4dca9c040d41cce0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "ml_driver_ci_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "7b0c73b054688ab5af97",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "bd8d8063bac6a9807963",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "e410ab1da833bbb93a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "ml_renewables_before_after",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "9b43d9245c941ecd5e3c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "ml_live_change_card",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "ml_driver_panel_frame",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_conditional_response_curve",
+      "target": "d1460a0057510e167c84",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "ml_p6_footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "c984201e8688ae3f9781",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "4f86ae626073bd925da8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "484a4dca9c040d41cce0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "ml_driver_ci_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "ml_conditional_response_curve",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "bd8d8063bac6a9807963",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "e410ab1da833bbb93a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "ml_renewables_before_after",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "9b43d9245c941ecd5e3c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "ml_live_change_card",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "ml_driver_panel_frame",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b0c73b054688ab5af97",
+      "target": "d1460a0057510e167c84",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bd8d8063bac6a9807963",
+      "target": "ml_p6_footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bd8d8063bac6a9807963",
+      "target": "c984201e8688ae3f9781",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bd8d8063bac6a9807963",
       "target": "4f86ae626073bd925da8",
       "type": "NoFilter"
     },
     {
       "source": "bd8d8063bac6a9807963",
-      "target": "ml_growth_honesty_note",
+      "target": "484a4dca9c040d41cce0",
       "type": "NoFilter"
     },
     {
@@ -1138,17 +488,12 @@
     },
     {
       "source": "bd8d8063bac6a9807963",
-      "target": "9b43d9245c941ecd5e3c",
+      "target": "ml_conditional_response_curve",
       "type": "NoFilter"
     },
     {
       "source": "bd8d8063bac6a9807963",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "bd8d8063bac6a9807963",
-      "target": "4d8d6126b021daec57cd",
+      "target": "7b0c73b054688ab5af97",
       "type": "NoFilter"
     },
     {
@@ -1158,42 +503,17 @@
     },
     {
       "source": "bd8d8063bac6a9807963",
-      "target": "c34863ad0f7a3b49057e",
+      "target": "ml_renewables_before_after",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bd8d8063bac6a9807963",
+      "target": "9b43d9245c941ecd5e3c",
       "type": "NoFilter"
     },
     {
       "source": "bd8d8063bac6a9807963",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "bd8d8063bac6a9807963",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "bd8d8063bac6a9807963",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "bd8d8063bac6a9807963",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "bd8d8063bac6a9807963",
-      "target": "484a4dca9c040d41cce0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "bd8d8063bac6a9807963",
-      "target": "c984201e8688ae3f9781",
-      "type": "NoFilter"
-    },
-    {
-      "source": "bd8d8063bac6a9807963",
-      "target": "d1460a0057510e167c84",
+      "target": "ml_live_change_card",
       "type": "DataFilter"
     },
     {
@@ -1203,67 +523,272 @@
     },
     {
       "source": "bd8d8063bac6a9807963",
+      "target": "d1460a0057510e167c84",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e410ab1da833bbb93a18",
+      "target": "ml_p6_footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e410ab1da833bbb93a18",
+      "target": "c984201e8688ae3f9781",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e410ab1da833bbb93a18",
       "target": "4f86ae626073bd925da8",
       "type": "NoFilter"
     },
     {
-      "source": "ml_driver_panel_frame",
-      "target": "ml_growth_honesty_note",
+      "source": "e410ab1da833bbb93a18",
+      "target": "484a4dca9c040d41cce0",
       "type": "NoFilter"
     },
     {
-      "source": "ml_driver_panel_frame",
+      "source": "e410ab1da833bbb93a18",
       "target": "ml_driver_ci_table",
       "type": "NoFilter"
     },
     {
-      "source": "ml_driver_panel_frame",
-      "target": "9b43d9245c941ecd5e3c",
+      "source": "e410ab1da833bbb93a18",
+      "target": "ml_conditional_response_curve",
       "type": "NoFilter"
     },
     {
-      "source": "ml_driver_panel_frame",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_panel_frame",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_panel_frame",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_panel_frame",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_panel_frame",
+      "source": "e410ab1da833bbb93a18",
       "target": "7b0c73b054688ab5af97",
       "type": "NoFilter"
     },
     {
-      "source": "ml_driver_panel_frame",
-      "target": "ce4e8ac1b54b3c027055",
+      "source": "e410ab1da833bbb93a18",
+      "target": "bd8d8063bac6a9807963",
       "type": "NoFilter"
     },
     {
-      "source": "ml_driver_panel_frame",
-      "target": "3f3f439b2d036c98315e",
+      "source": "e410ab1da833bbb93a18",
+      "target": "ml_renewables_before_after",
       "type": "NoFilter"
     },
     {
-      "source": "ml_driver_panel_frame",
-      "target": "d64b76043742f10b2188",
+      "source": "e410ab1da833bbb93a18",
+      "target": "9b43d9245c941ecd5e3c",
       "type": "NoFilter"
     },
     {
-      "source": "ml_driver_panel_frame",
+      "source": "e410ab1da833bbb93a18",
+      "target": "ml_live_change_card",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e410ab1da833bbb93a18",
+      "target": "ml_driver_panel_frame",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e410ab1da833bbb93a18",
+      "target": "d1460a0057510e167c84",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "ml_p6_footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "c984201e8688ae3f9781",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "4f86ae626073bd925da8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
       "target": "484a4dca9c040d41cce0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "ml_driver_ci_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "ml_conditional_response_curve",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "7b0c73b054688ab5af97",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "bd8d8063bac6a9807963",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "e410ab1da833bbb93a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "9b43d9245c941ecd5e3c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "ml_live_change_card",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "ml_driver_panel_frame",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_renewables_before_after",
+      "target": "d1460a0057510e167c84",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "ml_p6_footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "c984201e8688ae3f9781",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "4f86ae626073bd925da8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "484a4dca9c040d41cce0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "ml_driver_ci_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "ml_conditional_response_curve",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "7b0c73b054688ab5af97",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "bd8d8063bac6a9807963",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "e410ab1da833bbb93a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "ml_renewables_before_after",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "ml_live_change_card",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "ml_driver_panel_frame",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b43d9245c941ecd5e3c",
+      "target": "d1460a0057510e167c84",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "ml_p6_footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "c984201e8688ae3f9781",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "4f86ae626073bd925da8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "484a4dca9c040d41cce0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "ml_driver_ci_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "ml_conditional_response_curve",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "7b0c73b054688ab5af97",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "bd8d8063bac6a9807963",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "e410ab1da833bbb93a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "ml_renewables_before_after",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "9b43d9245c941ecd5e3c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "ml_driver_panel_frame",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_live_change_card",
+      "target": "d1460a0057510e167c84",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_panel_frame",
+      "target": "ml_p6_footer",
       "type": "NoFilter"
     },
     {
@@ -1273,96 +798,121 @@
     },
     {
       "source": "ml_driver_panel_frame",
-      "target": "d1460a0057510e167c84",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_panel_frame",
-      "target": "bd8d8063bac6a9807963",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ml_driver_panel_frame",
       "target": "4f86ae626073bd925da8",
       "type": "NoFilter"
     },
     {
-      "source": "4f86ae626073bd925da8",
-      "target": "ml_growth_honesty_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4f86ae626073bd925da8",
-      "target": "ml_driver_ci_table",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4f86ae626073bd925da8",
-      "target": "9b43d9245c941ecd5e3c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4f86ae626073bd925da8",
-      "target": "e496f86781e467e6800f",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4f86ae626073bd925da8",
-      "target": "4d8d6126b021daec57cd",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4f86ae626073bd925da8",
-      "target": "e410ab1da833bbb93a18",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4f86ae626073bd925da8",
-      "target": "c34863ad0f7a3b49057e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4f86ae626073bd925da8",
-      "target": "7b0c73b054688ab5af97",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4f86ae626073bd925da8",
-      "target": "ce4e8ac1b54b3c027055",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4f86ae626073bd925da8",
-      "target": "3f3f439b2d036c98315e",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4f86ae626073bd925da8",
-      "target": "d64b76043742f10b2188",
-      "type": "NoFilter"
-    },
-    {
-      "source": "4f86ae626073bd925da8",
+      "source": "ml_driver_panel_frame",
       "target": "484a4dca9c040d41cce0",
       "type": "NoFilter"
     },
     {
-      "source": "4f86ae626073bd925da8",
-      "target": "c984201e8688ae3f9781",
+      "source": "ml_driver_panel_frame",
+      "target": "ml_driver_ci_table",
       "type": "NoFilter"
     },
     {
-      "source": "4f86ae626073bd925da8",
-      "target": "d1460a0057510e167c84",
+      "source": "ml_driver_panel_frame",
+      "target": "ml_conditional_response_curve",
       "type": "NoFilter"
     },
     {
-      "source": "4f86ae626073bd925da8",
+      "source": "ml_driver_panel_frame",
+      "target": "7b0c73b054688ab5af97",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_panel_frame",
       "target": "bd8d8063bac6a9807963",
       "type": "NoFilter"
     },
     {
-      "source": "4f86ae626073bd925da8",
+      "source": "ml_driver_panel_frame",
+      "target": "e410ab1da833bbb93a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_panel_frame",
+      "target": "ml_renewables_before_after",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_panel_frame",
+      "target": "9b43d9245c941ecd5e3c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_panel_frame",
+      "target": "ml_live_change_card",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ml_driver_panel_frame",
+      "target": "d1460a0057510e167c84",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "ml_p6_footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "c984201e8688ae3f9781",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "4f86ae626073bd925da8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "484a4dca9c040d41cce0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "ml_driver_ci_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "ml_conditional_response_curve",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "7b0c73b054688ab5af97",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "bd8d8063bac6a9807963",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "e410ab1da833bbb93a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "ml_renewables_before_after",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "9b43d9245c941ecd5e3c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
+      "target": "ml_live_change_card",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d1460a0057510e167c84",
       "target": "ml_driver_panel_frame",
       "type": "NoFilter"
     }

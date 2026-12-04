@@ -5,7 +5,7 @@
     "x": 1280,
     "y": 270,
     "z": 9000,
-    "height": 360,
+    "height": 400,
     "width": 604,
     "tabOrder": 9000
   },
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Renewables +10 pp | specification sensitivity'"
+                  "Value": "'Does the renewables association persist?'"
                 }
               }
             },
@@ -309,7 +309,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Associated change in CO₂ per person (%)'"
+                  "Value": "'+10 pp renewables | different model specifications'"
                 }
               }
             },

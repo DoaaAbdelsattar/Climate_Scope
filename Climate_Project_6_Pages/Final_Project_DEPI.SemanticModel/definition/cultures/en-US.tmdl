@@ -12385,19 +12385,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "CountryName"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Country": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "gold_mlclusterfeatures.clustername": {
 			      "Definition": {
@@ -12406,19 +12394,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ClusterName"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Country profile": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlmeasures.ml_renewable_electricity_share": {
 			      "Definition": {
@@ -12430,7 +12406,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Renewable electricity (%)": {
+			          "ML Renewable Electricity Share": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -12451,7 +12427,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "CO2 (t/person)": {
+			          "ML CO2 Per Person": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -12472,7 +12448,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Run / snapshot": {
+			          "Run provenance": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -12490,19 +12466,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ML K Stability"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Mean resampling ARI": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlmeasures.ml_k_silhouette": {
 			      "Definition": {
@@ -12511,19 +12475,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ML K Silhouette"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Silhouette": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlmeasures.ml_country_input_value": {
 			      "Definition": {
@@ -12553,19 +12505,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ML Baseline MAE By Size PP"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "No-growth baseline": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlmeasures.ml_median_mae_by_size_pp": {
 			      "Definition": {
@@ -12574,19 +12514,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ML Median MAE By Size PP"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Growth median": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlmeasures.ml_test_mae_pp": {
 			      "Definition": {
@@ -12595,19 +12523,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ML Test MAE PP"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "MAE (pp)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlmeasures.ml_test_rmse_pp": {
 			      "Definition": {
@@ -12616,19 +12532,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ML Test RMSE PP"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "RMSE (pp)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlmeasures.ml_test_r2_growth": {
 			      "Definition": {
@@ -12637,19 +12541,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ML Test R2 Growth"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Test R²": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlmeasures.ml_actual_growth": {
 			      "Definition": {
@@ -12658,19 +12550,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ML Actual Growth"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Actual growth": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlmeasures.ml_absolute_deviation_pp": {
 			      "Definition": {
@@ -12679,19 +12559,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ML Absolute Deviation PP"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Deviation (pp)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlmeasures.ml_threshold_pp": {
 			      "Definition": {
@@ -12700,19 +12568,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ML Threshold PP"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Threshold (pp)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlmeasures.ml_scenario_tooltip_lower": {
 			      "Definition": {
@@ -12826,19 +12682,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ML Methods Value"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Value": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlcountryrepresentativeness.clustername": {
 			      "Definition": {
@@ -12847,19 +12691,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ClusterName"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Country profile": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlcountryrepresentativeness.countryname": {
 			      "Definition": {
@@ -12868,19 +12700,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "CountryName"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Country": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlcountryrepresentativeness.distancetocenter": {
 			      "Definition": {
@@ -12889,19 +12709,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "DistanceToCenter"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Distance": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlcountryrepresentativeness.separationmargin": {
 			      "Definition": {
@@ -12910,19 +12718,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "SeparationMargin"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Margin": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "mlemittersize.emittersize": {
 			      "Definition": {
@@ -12931,19 +12727,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "EmitterSize"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Emitter size": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "gold_mldriverscenarios.scenariolabel": {
 			      "Definition": {
@@ -12983,19 +12767,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "CountryName"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Country": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "gold_mlanomalyreview.yearkey": {
 			      "Definition": {
@@ -13004,19 +12776,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "YearKey"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Year": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "gold_mlclusterexclusions.countryname": {
 			      "Definition": {
@@ -13025,19 +12785,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "CountryName"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Country": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "gold_mlclusterexclusions.missingorinvalidinputs": {
 			      "Definition": {
@@ -13046,10 +12794,28 @@ cultureInfo en-US
 			          "ConceptualProperty": "MissingOrInvalidInputs"
 			        }
 			      },
+			      "State": "Generated"
+			    },
+			    "mlmethodsfields.field": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "MLMethodsFields",
+			          "ConceptualProperty": "Field"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "mlmeasures.ml_map_country_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "MLMeasures",
+			          "ConceptualProperty": "ML Map Country Label"
+			        }
+			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Missing / invalid inputs": {
+			          "ML Map Country Label": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -13060,17 +12826,164 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "mlmethodsfields.field": {
+			    "mlmeasures.ml_nd_gain_score": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "MLMethodsFields",
-			          "ConceptualProperty": "Field"
+			          "ConceptualEntity": "MLMeasures",
+			          "ConceptualProperty": "ML ND GAIN Score"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Recorded field": {
+			          "ML ND GAIN Score": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mlmeasures.ml_selected_co2_per_person": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "MLMeasures",
+			          "ConceptualProperty": "ML Selected CO2 Per Person"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Baseline CO2 | t/person": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mlmeasures.ml_scenario_co2_per_person": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "MLMeasures",
+			          "ConceptualProperty": "ML Scenario CO2 Per Person"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Scenario CO2 | t/person": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mlmeasures.ml_curve_baseline_co2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "MLMeasures",
+			          "ConceptualProperty": "ML Curve Baseline CO2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Baseline CO2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mlmeasures.ml_curve_co2_per_person": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "MLMeasures",
+			          "ConceptualProperty": "ML Curve CO2 Per Person"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Conditional CO2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mlmeasures.ml_scenario_change": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "MLMeasures",
+			          "ConceptualProperty": "ML Scenario Change"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Conditional change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mlmeasures.ml_renewable_share_comparison": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "MLMeasures",
+			          "ConceptualProperty": "ML Renewable Share Comparison"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Renewable electricity (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mlrenewablesincrease.increasepp": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "MLRenewablesIncrease",
+			          "ConceptualProperty": "IncreasePP"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Additional renewable electricity (pp)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

@@ -465,10 +465,10 @@ table FactCountryYear
 		mode: import
 		source =
 				let
-				  Source = Sql.Database("localhost\SQLEXPRESS02", "ClimateWarehouse_dw"),
-				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactCountryYear"]}[Data]
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
+				    gold_FactCountryYear = Source{[Schema="gold",Item="FactCountryYear"]}[Data]
 				in
-				  #"Navigation 1"
+				    gold_FactCountryYear
 
 	annotation PBI_ResultType = Table
 

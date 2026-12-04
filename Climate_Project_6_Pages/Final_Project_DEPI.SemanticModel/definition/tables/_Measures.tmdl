@@ -404,6 +404,40 @@ table _Measures
 		formatString: 0
 		lineageTag: c633b599-5372-4295-8c22-6b937be01c47
 
+	measure 'CO2 Trend Fixed Ranking Year' =
+			VAR RankingYear = SELECTEDVALUE ( DimYear[YearKey] )
+			VAR AxisYear = SELECTEDVALUE ( TrendPeriodYear[YearKey] )
+			VAR CurrentCountry = SELECTEDVALUE ( DimCountry[CountryKey] )
+			VAR Candidates =
+			    FILTER (
+			        ADDCOLUMNS (
+			            FILTER ( ALL ( DimCountry ), DimCountry[IsCountry] = TRUE () ),
+			            "__RankingCO2",
+			                CALCULATE (
+			                    [CO2_Mt],
+			                    REMOVEFILTERS ( DimYear ),
+			                    TREATAS ( { RankingYear }, DimYear[YearKey] )
+			                )
+			        ),
+			        NOT ISBLANK ( [__RankingCO2] ) && [__RankingCO2] >= 0
+			    )
+			VAR TopFive =
+			    TOPN ( 5, Candidates, [__RankingCO2], DESC, DimCountry[CountryKey], ASC )
+			VAR IncludedCountry =
+			    CONTAINS ( TopFive, DimCountry[CountryKey], CurrentCountry )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( RankingYear ) && NOT ISBLANK ( AxisYear ) && IncludedCountry,
+			        CALCULATE (
+			            [CO2_Mt],
+			            REMOVEFILTERS ( DimYear ),
+			            TREATAS ( { AxisYear }, DimYear[YearKey] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Emitters trend
+		lineageTag: aa50282a-0ad3-48b3-9cfd-888e3375382a
+
 	column Column
 		isHidden
 		formatString: 0

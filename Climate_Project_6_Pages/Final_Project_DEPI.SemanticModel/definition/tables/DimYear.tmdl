@@ -25,7 +25,7 @@ table DimYear
 		mode: import
 		source =
 				let
-				  Source = Sql.Database("localhost\SQLEXPRESS02", "ClimateWarehouse_dw"),
+				  Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
 				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimYear"]}[Data],
 				  #"Filtered rows" = Table.SelectRows(#"Navigation 1", each [YearKey] >= 1998 and [YearKey] <= 2024)
 				in

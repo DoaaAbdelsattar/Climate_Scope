@@ -51,6 +51,7 @@ ref table MLScenarioStage
 ref table MLCountryRepresentativeness
 ref table MLEmitterSize
 ref table MLMethodsFields
+ref table TrendPeriodYear
 
 ref cultureInfo en-US
 

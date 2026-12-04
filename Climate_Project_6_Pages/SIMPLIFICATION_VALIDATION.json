@@ -1,0 +1,13 @@
+{
+  "first_four_pages_byte_identical": true,
+  "protected_files": 61,
+  "page_count": 6,
+  "page5_height": 1280,
+  "map_height": 650,
+  "map_autofit": true,
+  "map_selection_toolbar": false,
+  "page6_narrative_insight_visuals": 0,
+  "page6_charts": 5,
+  "new_curve_formula_checks": "passed; zero increase, monotonicity for negative coefficient, share cap",
+  "desktop_render_and_dax": "not executed"
+}

@@ -1,81 +1,52 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "275c6c0ad5c800143b9c",
   "position": {
-    "x": 656.52173913043475,
-    "y": 667.391304347826,
+    "x": 1280.4371240181786,
+    "y": 944.72587805710987,
     "z": 12000,
-    "height": 390.38537315785328,
-    "width": 604.64339191425643,
+    "height": 314.19129429689758,
+    "width": 602.55864659678991,
     "tabOrder": 12000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "barChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MLCountryRepresentativeness"
+                      "Entity": "gold MLClusterProfiles"
                     }
                   },
                   "Property": "ClusterName"
                 }
               },
-              "queryRef": "MLCountryRepresentativeness.ClusterName",
+              "queryRef": "gold MLClusterProfiles.ClusterName",
               "nativeQueryRef": "ClusterName",
-              "displayName": "Country profile"
-            },
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MLCountryRepresentativeness"
+                      "Entity": "MLMeasures"
                     }
                   },
-                  "Property": "CountryName"
+                  "Property": "ML Countries In Profile"
                 }
               },
-              "queryRef": "MLCountryRepresentativeness.CountryName",
-              "nativeQueryRef": "CountryName",
-              "displayName": "Country"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "MLCountryRepresentativeness"
-                    }
-                  },
-                  "Property": "DistanceToCenter"
-                }
-              },
-              "queryRef": "MLCountryRepresentativeness.DistanceToCenter",
-              "nativeQueryRef": "DistanceToCenter",
-              "displayName": "Distance",
-              "format": "0.00"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "MLCountryRepresentativeness"
-                    }
-                  },
-                  "Property": "SeparationMargin"
-                }
-              },
-              "queryRef": "MLCountryRepresentativeness.SeparationMargin",
-              "nativeQueryRef": "SeparationMargin",
-              "displayName": "Margin",
-              "format": "0.00"
+              "queryRef": "MLMeasures.ML Countries In Profile",
+              "nativeQueryRef": "ML Countries In Profile"
             }
           ]
         }
@@ -84,67 +55,40 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "MLCountryRepresentativeness"
+                    "Entity": "MLMeasures"
                   }
                 },
-                "Property": "ClusterID"
+                "Property": "ML Countries In Profile"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": true
       }
     },
     "objects": {
-      "grid": [
-        {
-          "properties": {
-            "gridVertical": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "gridHorizontal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "rowPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "6D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "values": [
+      "categoryAxis": [
         {
           "properties": {
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "60D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Corbel'"
                 }
               }
             },
-            "wordWrap": {
+            "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -154,40 +98,20 @@
           }
         }
       ],
-      "columnHeaders": [
+      "valueAxis": [
         {
           "properties": {
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "20D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "total": [
-        {
-          "properties": {
-            "totals": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "'Georgia'"
                 }
               }
             }
@@ -209,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Which country best represents each profile?'"
+                  "Value": "'Countries in each profile'"
                 }
               }
             },
@@ -268,7 +192,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Closest to the profile centre; margin is not a probability'"
+                  "Value": "'Number of countries'"
                 }
               }
             },
@@ -321,8 +245,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
                     }
                   }
                 }
@@ -352,8 +277,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#E3DCCB'"
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
                     }
                   }
                 }
@@ -404,6 +330,19 @@
               "expr": {
                 "Literal": {
                   "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

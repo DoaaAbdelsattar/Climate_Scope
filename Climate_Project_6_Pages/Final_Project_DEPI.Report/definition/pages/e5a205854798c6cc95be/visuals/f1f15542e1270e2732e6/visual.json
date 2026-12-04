@@ -3,9 +3,9 @@
   "name": "f1f15542e1270e2732e6",
   "position": {
     "x": 32.608695652173914,
-    "y": 682.60869565217388,
+    "y": 800,
     "z": 8000,
-    "height": 360,
+    "height": 242,
     "width": 900,
     "tabOrder": 8000
   },
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimYear"
+                      "Entity": "TrendPeriodYear"
                     }
                   },
                   "Property": "YearKey"
                 }
               },
-              "queryRef": "DimYear.YearKey",
+              "queryRef": "TrendPeriodYear.YearKey",
               "nativeQueryRef": "YearKey",
               "active": true,
               "format": "0"
@@ -61,15 +61,32 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "CO2_Mt"
+                  "Property": "CO2 Trend Fixed Ranking Year"
                 }
               },
-              "queryRef": "_Measures.CO2_Mt",
-              "nativeQueryRef": "CO2_Mt",
+              "queryRef": "_Measures.CO2 Trend Fixed Ranking Year",
+              "nativeQueryRef": "CO2 Trend Fixed Ranking Year",
               "format": "#,0"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "TrendPeriodYear"
+                  }
+                },
+                "Property": "YearKey"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -226,6 +243,20 @@
               "expr": {
                 "Literal": {
                   "Value": "3D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
                 }
               }
             }
@@ -513,7 +544,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CO₂ emissions of the five largest emitters over the period (million tonnes)'"
+                  "Value": "'Top 5 fixed by Ranking Year | selected trend period | million tonnes CO2'"
                 }
               }
             },
@@ -657,90 +688,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e43769aa965a4084ab89",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimCountry"
-              }
-            },
-            "Property": "CountryName"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "DimCountry",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "CountryName"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'China'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'US'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'India'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Russia'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Japan'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

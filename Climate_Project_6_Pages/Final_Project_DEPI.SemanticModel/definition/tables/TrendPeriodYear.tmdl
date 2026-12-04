@@ -1,0 +1,14 @@
+table TrendPeriodYear
+	lineageTag: 47a35a2f-ee3c-40b5-811d-444a2099758a
+
+	column YearKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 643e93b6-1244-4feb-93fe-4e8bdd444143
+		summarizeBy: none
+		sourceColumn: [YearKey]
+
+	partition TrendPeriodYear = calculated
+		mode: import
+		source = SELECTCOLUMNS ( FILTER ( DimYear, NOT ISBLANK ( DimYear[YearKey] ) ), "YearKey", DimYear[YearKey] )
+

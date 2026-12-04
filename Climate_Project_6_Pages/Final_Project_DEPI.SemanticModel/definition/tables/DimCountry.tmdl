@@ -94,7 +94,7 @@ table DimCountry
 		mode: import
 		source =
 				let
-				  Source = Sql.Database("localhost\SQLEXPRESS02", "ClimateWarehouse_dw"),
+				Source = Sql.Database(".\SQLEXPRESS", "ClimateWarehouse_dw"),
 				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimCountry"]}[Data],
 				    #"Removed Columns" = Table.RemoveColumns(#"Navigation 1",{"Latitude", "Longitude"})
 				in
