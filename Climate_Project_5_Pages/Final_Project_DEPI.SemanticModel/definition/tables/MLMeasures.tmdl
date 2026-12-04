@@ -1,0 +1,164 @@
+table MLMeasures
+	lineageTag: 1f1680e5-4956-46cb-8486-7b2138315b3f
+
+	measure 'ML Included Countries Total' =
+			CALCULATE (
+			    DISTINCTCOUNT ( 'gold MLClusterFeatures'[ISO3] ),
+			    REMOVEFILTERS ( MLDimCountry ),
+			    REMOVEFILTERS ( 'gold MLClusterProfiles' ),
+			    REMOVEFILTERS ( 'gold MLClusterFeatures' )
+			)
+		formatString: #,0
+		displayFolder: ML results
+		lineageTag: 4ec02141-57a1-4804-8ab6-67600d062fdb
+
+	measure 'ML Countries In Profile' =
+			CALCULATE (
+			    DISTINCTCOUNT ( 'gold MLClusterFeatures'[ISO3] ),
+			    REMOVEFILTERS ( MLDimCountry )
+			)
+		formatString: #,0
+		displayFolder: ML results
+		lineageTag: 7f0080c7-6dce-4670-a7f4-4454ba04a80c
+
+	measure 'ML Profile Count' =
+			CALCULATE (
+			    DISTINCTCOUNT ( 'gold MLClusterFeatures'[ClusterID] ),
+			    REMOVEFILTERS ( MLDimCountry ),
+			    REMOVEFILTERS ( 'gold MLClusterProfiles' ),
+			    REMOVEFILTERS ( 'gold MLClusterFeatures' )
+			)
+		formatString: #,0
+		displayFolder: ML results
+		lineageTag: de24574c-f7a0-4bda-991f-7c5988fd29b9
+
+	measure 'ML Excluded Countries' = CALCULATE ( COUNTROWS ( 'gold MLClusterExclusions' ), REMOVEFILTERS ( MLDimCountry ) )
+		formatString: #,0
+		displayFolder: ML results
+		lineageTag: 539d819d-dc75-446d-8468-c5b832cf1475
+
+	measure 'ML Stability ARI K4' =
+			CALCULATE (
+			    MAX ( 'gold MLClusterSelection'[MeanARI] ),
+			    REMOVEFILTERS ( 'gold MLClusterSelection' ),
+			    'gold MLClusterSelection'[K] = 4
+			)
+		formatString: 0.000
+		displayFolder: ML results
+		lineageTag: 4767387c-40f2-4ade-8e39-ab720159942c
+
+	measure 'ML Silhouette K4' =
+			CALCULATE (
+			    MAX ( 'gold MLClusterSelection'[Silhouette] ),
+			    REMOVEFILTERS ( 'gold MLClusterSelection' ),
+			    'gold MLClusterSelection'[K] = 4
+			)
+		formatString: 0.000
+		displayFolder: ML results
+		lineageTag: f2f86695-a84f-4f65-8a4f-4cfb66f08813
+
+	measure 'ML CO2 Per Person' = MEDIAN ( 'gold MLClusterFeatures'[CO2PerPerson] )
+		formatString: 0.00
+		displayFolder: ML results
+		lineageTag: 241d5ba2-35ed-4846-9d3f-e1c85fabfce0
+
+	measure 'ML CO2 Per GDP' = MEDIAN ( 'gold MLClusterFeatures'[CO2PerGDP] )
+		formatString: 0.00
+		displayFolder: ML results
+		lineageTag: 3bda141f-6576-4ef2-a14e-efb2875c446b
+
+	measure 'ML Renewable Electricity Share' = DIVIDE ( MEDIAN ( 'gold MLClusterFeatures'[RenewablesElectricityPct] ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: ML results
+		lineageTag: ae570e90-eafc-444b-bf86-6485df021c7e
+
+	measure 'ML Electricity Access Share' = DIVIDE ( MEDIAN ( 'gold MLClusterFeatures'[ElectricityAccessPct] ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: ML results
+		lineageTag: 40819d60-b772-4dd7-a25d-e5be46fa3725
+
+	measure 'ML CO2 Growth 2013 2023' = DIVIDE ( MEDIAN ( 'gold MLClusterFeatures'[Growth2013To2023Pct] ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: ML results
+		lineageTag: c91449cb-8d99-44a3-b518-69b14a726403
+
+	measure 'ML ND GAIN Score' = MEDIAN ( 'gold MLClusterFeatures'[NDGainScore] )
+		formatString: 0.00
+		displayFolder: ML results
+		lineageTag: e1d93138-fb55-499f-90e6-400b59875c39
+
+	measure 'ML Warming C Per Decade' = MEDIAN ( 'gold MLClusterFeatures'[WarmingCPerDecade] )
+		formatString: 0.00
+		displayFolder: ML results
+		lineageTag: f7ead274-37d4-4d20-9b29-bd7c47debcbb
+
+	measure 'ML Selected Profile' =
+			IF (
+			    HASONEVALUE ( MLDimCountry[ISO3] ),
+			    SELECTEDVALUE ( 'gold MLClusterFeatures'[ClusterName], "No complete 2023 profile" ),
+			    "Select one country"
+			)
+		displayFolder: ML results
+		lineageTag: b5aee8c7-a7ea-44c9-bd0a-cd4ce20aa1af
+
+	measure 'ML Cluster Color' = SWITCH ( SELECTEDVALUE ( 'gold MLClusterFeatures'[ClusterID] ), 1, "#3D405B", 2, "#A9313E", 3, "#728574", 4, "#BC9B69", "#6F7B85" )
+		displayFolder: ML results
+		lineageTag: c417e7ed-f2d4-4a6b-8aaa-91aac228299e
+
+	measure 'ML Run ID' = SELECTEDVALUE ( 'gold MLRunMetadata'[RunID], "Run metadata missing or mixed" )
+		displayFolder: ML results
+		lineageTag: 304a7c6e-e8a4-4024-9752-d60dd5aa5908
+
+	measure 'ML Profile Year' = SELECTEDVALUE ( 'gold MLRunMetadata'[ProfileYear] )
+		formatString: #,0
+		displayFolder: ML results
+		lineageTag: aacbd76e-179e-4a0a-a8b3-a258d4dc4ad5
+
+	measure 'ML Snapshot Hash' = SELECTEDVALUE ( 'gold MLRunMetadata'[SnapshotSHA256] )
+		displayFolder: ML results
+		lineageTag: c63a69a4-93f0-4c55-95b0-133b95711f6a
+
+	measure 'ML Snapshot Footer' =
+			VAR SnapshotTime = SELECTEDVALUE ( 'gold MLRunMetadata'[SnapshotUTC] )
+			VAR ProfileYear = [ML Profile Year]
+			RETURN
+			    "Run " & [ML Run ID]
+			        & " | Snapshot UTC " & IF ( NOT ISBLANK ( SnapshotTime ), FORMAT ( SnapshotTime, "yyyy-MM-dd HH:mm:ss" ), "missing" )
+			        & " | Profile year " & FORMAT ( ProfileYear, "0" )
+			        & " | SHA-256 " & LEFT ( [ML Snapshot Hash], 12 ) & "..."
+		displayFolder: ML results
+		lineageTag: 6b049aac-02d3-4c4e-834b-2fe0b3d3ba79
+
+	measure 'ML Model Version' = SELECTEDVALUE ( 'gold MLRunMetadata'[ModelVersion] )
+		displayFolder: ML results
+		lineageTag: 9dcf4afc-b5fd-4fa1-8e44-175211a43186
+
+	measure 'ML Source Mode' = SELECTEDVALUE ( 'gold MLRunMetadata'[SourceMode] )
+		displayFolder: ML results
+		lineageTag: aa1b91f9-a27d-4cb3-b668-bca22f4e9571
+
+	measure 'ML Country Input Value' = IF ( HASONEVALUE ( MLDimCountry[ISO3] ), SWITCH ( SELECTEDVALUE ( MLProfileMetric[Order] ), 1, [ML CO2 Per Person], 2, [ML CO2 Per GDP], 3, 100 * [ML CO2 Growth 2013 2023], 4, 100 * [ML Renewable Electricity Share], 5, [ML ND GAIN Score], 6, 100 * [ML Electricity Access Share], 7, [ML Warming C Per Decade] ) )
+		formatString: 0.00
+		displayFolder: ML results
+		lineageTag: 1bd9e67c-dc20-4a3b-8e95-49fc9a97a411
+
+	measure 'ML Map Country Label' = SELECTEDVALUE ( 'gold MLClusterFeatures'[CountryName] )
+		displayFolder: ML insights
+		lineageTag: 6f5bce1c-772b-4dfc-806d-d6c624755a27
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: 5ceea27c-1b96-4fda-a1dc-25db2fe6f782
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MLMeasures = calculated
+		mode: import
+		source = { BLANK() }
+
+	annotation PBI_Id = 5444692e50f34af59079f55347c1735c
+

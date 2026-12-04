@@ -30,11 +30,6 @@ NOTEBOOKS = {
     "01_Country_Clustering.ipynb": ["ml_cluster_assignment.csv", "cluster_profiles.csv",
         "cluster_exclusions.csv", "cluster_selection.csv", "clustering_algorithm_comparison.csv",
         "clustering_features.csv"],
-    "02_Country_Driver_Model.ipynb": ["ml_driver_coefficients.csv", "driver_intervals.csv",
-        "driver_scenarios.csv", "driver_sensitivity.csv", "driver_diagnostics.csv"],
-    "03_CO2_Growth_Anomalies.ipynb": ["ml_anomaly.csv", "anomaly_review.csv",
-        "growth_time_split.csv", "growth_test_metrics.csv", "growth_error_by_emitter_size.csv",
-        "anomaly_thresholds.csv"],
 }
 
 
@@ -202,8 +197,7 @@ def create_run(root, source_mode="sql"):
         "ndgain_source": reference_meta["ndgain_source"], "random_seeds": {"clustering": 42},
         "runtime_versions": versions, "code_hashes": source_hashes(root),
         "analysis_windows": {"profiles": 2023, "co2_growth": [2013, 2023],
-                             "warming": [2005, 2023], "driver": [1990, 2024],
-                             "validation": [2018, 2019], "test": [2020, 2024]},
+                             "warming": [2005, 2023]},
         "missing_policy": "Preserve missing; model-specific complete cases. ND-GAIN fallback is frozen.",
         "baseline_reference_counts": {"rows": 7019, "countries": 195},
     }
@@ -289,7 +283,9 @@ def validate_results(root, run_id=None):
             records[name] = actual
     tables = {name: pd.read_csv(run / "results" / name, encoding="utf-8-sig") for name in records}
     from csv_contracts import CONTRACTS
-    require(set(tables) == set(CONTRACTS), "Unexpected result-file set.")
+    # csv_contracts.py also keeps contracts for retired notebooks; only active outputs are checked here.
+    active = {name for files in NOTEBOOKS.values() for name in files}
+    require(set(tables) == active and active <= set(CONTRACTS), "Unexpected result-file set.")
     for name, table in tables.items():
         spec = CONTRACTS[name]
         require(table.columns.tolist() == [c[0] for c in spec["columns"]], f"Column contract changed: {name}")
@@ -325,28 +321,7 @@ def validate_results(root, run_id=None):
         actual = features.groupby("ClusterID")[col].median().sort_index()
         reported = profile.set_index("ClusterID")[col].sort_index()
         require(np.allclose(actual, reported, atol=2e-8, rtol=1e-7), f"Median profile mismatch: {col}")
-    coefficients = tables["ml_driver_coefficients.csv"]
-    require(set(coefficients.DriverName) == {"LogGDPPerCapita", "RenewablesSharePct", "LogElectricityPerCapita"},
-            "Driver contract mismatch.")
-    require(coefficients.StdError.ge(0).all(), "Negative standard error.")
-    intervals = tables["driver_intervals.csv"].set_index("DriverName")
-    require(np.allclose(coefficients.set_index("DriverName").loc[intervals.index, "Coefficient"],
-                        intervals.Coefficient), "Driver coefficient mismatch.")
-    require(intervals.CI95Low.le(intervals.Coefficient).all() and
-            intervals.Coefficient.le(intervals.CI95High).all(), "Invalid coefficient interval.")
-    anomaly = tables["ml_anomaly.csv"]
-    review = tables["anomaly_review.csv"]
-    require(anomaly.IsAnomaly.isin([0, 1]).all(), "Invalid anomaly flag.")
-    require(review.PriorCO2Mt.gt(0).all() and review.TerritorialCO2Mt.ge(0).all(), "Invalid growth denominator.")
-    require(np.allclose(review.ActualGrowth, 100 * (review.TerritorialCO2Mt / review.PriorCO2Mt - 1),
-                        atol=2e-6, rtol=1e-7), "Actual growth does not reconcile.")
-    expected_flag = (review.ActualGrowth - review.ExpectedGrowth).abs() > review.Threshold_pp
-    require(expected_flag.astype(int).eq(review.IsAnomaly).all(), "Anomaly flag mismatch.")
-    a = anomaly.sort_values(["ISO3", "YearKey"]).reset_index(drop=True)
-    b = review[a.columns].sort_values(["ISO3", "YearKey"]).reset_index(drop=True)
-    require(a.equals(b), "Anomaly CSV and review table disagree.")
-    for name in ["ml_cluster_assignment.csv", "ml_driver_coefficients.csv", "ml_anomaly.csv"]:
-        require(tables[name].ModelVersion.eq(MODEL_VERSION).all(), "Mixed model versions.")
+    require(tables["ml_cluster_assignment.csv"].ModelVersion.eq(MODEL_VERSION).all(), "Mixed model versions.")
     return run, meta, records, tables
 
 

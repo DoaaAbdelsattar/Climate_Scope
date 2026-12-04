@@ -14,7 +14,7 @@
 D:\grad project DEPI\source\Climate_ML_PrePowerBI
 ```
 
-افتح **الفولدر نفسه** في VS Code، واختار Python environment الخاصة بالمشروع من Select Kernel. الـ4 Notebooks الحالية موجودة بأسمائها، ومعاهم Notebook للاستخراج وNotebook للتحقق.
+افتح **الفولدر نفسه** في VS Code، واختار Python environment الخاصة بالمشروع من Select Kernel. نسخة الـ Clustering فقط: Notebookين للتحليل (00 EDA و01 Clustering)، ومعاهم Notebook للاستخراج وNotebook للتحقق. Notebooks الـ Driver والـ Growth/Anomaly اتشالوا من الحزمة.
 
 في Terminal الخاص بنفس الـenvironment:
 
@@ -82,13 +82,11 @@ runs/<RunID>/data/
 ```text
 00_EDA_Insights.ipynb
 01_Country_Clustering.ipynb
-02_Country_Driver_Model.ipynb
-03_CO2_Growth_Anomalies.ipynb
 ```
 
-كل Notebook تعرض RunID ومصدر وتاريخ البيانات في البداية. سيب `RUN_ID = None` لاستخدام active_run.json، أو اكتب نفس RunID صراحة في الأربع لو شغال على أكتر من نسخة. لا تبدأ استخراجًا جديدًا وسط تشغيل الأربع.
+كل Notebook تعرض RunID ومصدر وتاريخ البيانات في البداية. سيب `RUN_ID = None` لاستخدام active_run.json، أو اكتب نفس RunID صراحة في الاتنين لو شغال على أكتر من نسخة. لا تبدأ استخراجًا جديدًا وسط تشغيل الاتنين.
 
-كل واحدة بتقرأ نفس Snapshot بنفسها وتكتب داخل `runs/<RunID>/results`. آخر Cell تسجل Receipt ببصمات ملفاتها. ما تتخطاش الـCell دي. الـ18 CSV موزعين: EDA واحد، Clustering ستة، Driver خمسة، Growth ستة. وفيه 14 رسمًا.
+كل واحدة بتقرأ نفس Snapshot بنفسها وتكتب داخل `runs/<RunID>/results`. آخر Cell تسجل Receipt ببصمات ملفاتها. ما تتخطاش الـCell دي. الـ7 CSV موزعين: EDA واحد وClustering ستة.
 
 تعديل المدخلات أو كود أي Notebook أو المكتبات بعد الاستخراج يوقف التشغيل. الحل: راجع التغيير ثم أنشئ Snapshot/Run جديدة. حفظ Outputs جديدة داخل Notebook لا يغيّر Code hash.
 
@@ -104,7 +102,7 @@ runs/<RunID>/data/
 runs/<RunID>/delivery/
 ```
 
-يضم الـ18 CSV و`ml_run.csv` و`ml_files.csv` و`provenance.json`. كل CSV UTF-8 BOM وCRLF ومن غير index. المخرجات الأساسية الثلاثة احتفظت بنفس أسماء الأعمدة المتفق عليها. ModelVersion الجديد `climate-ml-v2`.
+يضم الـ7 CSV و`ml_run.csv` و`ml_files.csv` و`provenance.json`. كل CSV UTF-8 BOM وCRLF ومن غير index. المخرجات الأساسية الثلاثة احتفظت بنفس أسماء الأعمدة المتفق عليها. ModelVersion الجديد `climate-ml-v2`.
 
 بعد Finalize، ملفات التشغيل تعتبر نهائية. إعادة Notebook موديل تتطلب Run جديدة. إعادة Notebook التحقق مسموحة إذا لم تتغير الملفات.
 
@@ -142,18 +140,14 @@ sql/06_Validate_ML.sql
 
 لو ظهرت رسالة نجاح هنا، يبقى جزء ما قبل Power BI اكتمل على جهازك. SQL Server عندك غير متاح لبيئة إعداد الحزمة؛ التنفيذ الفعلي للـView وBULK INSERT لازم يتم محليًا، وليس شيئًا تم ادعاء نجاحه هنا.
 
-## شرح الـ4 Notebooks وحدود النتائج
+## شرح الـ Notebooks وحدود النتائج
 
-| Notebook | الوظيفة | أهم حدود التفسير |
-|---|---|---|
-| 00 EDA | Missingness، Coverage، توزيعات وCorrelations | ارتباطات العينة وليست سببية؛ السنوات ليست بنفس التغطية |
+| Notebook      | الوظيفة                                                                | أهم حدود التفسير                                                                                                                                                                            |
+| ------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 00 EDA        | Missingness، Coverage، توزيعات وCorrelations                        | ارتباطات العينة وليست سببية؛ السنوات ليست بنفس التغطية                                                                                                     |
 | 01 Clustering | سبع Features، Logs وStandardScaler، K-Means، ARI، Ward، DBSCAN، PCA | Peer profiles وليست ترتيب خطر مناخي. K=4 قرار تفسيري؛ K=2 أفضل عدديًا في المرجع. إعادة التدريب قد تغيّر العضوية والأسماء |
-| 02 Driver | Country fixed effects مع country-clustered SE وSensitivity | Association وليست أثر سياسة. Within R² على عينة التقدير وليست Test R² |
-| 03 Growth | مقارنة Baseline وMedian لآخر 3 Growth values، وFlags | قاعدة بسيطة وليست ML forecaster مدربًا. اختبار rolling one-step وليس توقعًا إلى 2050 |
 
 Features الـClustering: CO2/person وCO2/GDP لسنة 2023، التغيّر الكلي 2013–2023، Renewable electricity share وND-GAIN وAccess لسنة 2023، Warming slope 2005–2023. Logs لمؤشري CO2، ثم StandardScaler. في اختبارات 80% يعاد fit للـScaler داخل العينة. Full-sample fit النهائي وصفي وليس supervised train/test.
-
-الـDriver لا يستخدم train/test لأنه نموذج علاقات وصفية مع متغيرات من نفس السنة. Test MAE وTest R² موجودين في تجربة النمو المنفصلة.
 
 ND-GAIN fallback المرفق ثابت في كل Run وتتم مقارنة درجته مع Gold عند توافر المصدرين. أي اختلاف أكبر من دقة المقارنة يوقف الـClustering للمراجعة. تغيير إصدار ND-GAIN يتطلب تحديثًا موثقًا للمرجع وبصمته، وليس استبدال الملف بصمت.
 
@@ -162,12 +156,12 @@ ND-GAIN fallback المرفق ثابت في كل Run وتتم مقارنة در�
 ## الصفحتين اللي هنبنيهم بعد كده
 
 - Country Profiles: Assignments + Features + Profiles + Exclusions؛ Selection ومقارنة الخوارزميات لتفاصيل المنهجية.
-- Drivers & Growth Review: Coefficients + Intervals + Scenarios + Sensitivity؛ Growth test metrics وError by size؛ Anomaly وAnomaly review.
+- صفحة 6 (التوقع): مش جزء من الحزمة دي. هتتبني من Notebooks توقع منفصلة بعد مرحلة Data Readiness.
 - Footer: RunID وSnapshotUTC وProfileYear من `gold.MLRunMetadata`. بصمة SnapshotSHA256 كاملة في Data/Methods.
 
-فيه 18 جدول نتائج لأن الـGrains مختلفة، ومعاهم `gold.MLRunMetadata` و`gold.MLFileAudit`. لا تحتاج تحمل كل جدول في صفحة التقرير. التفاصيل والعقود في `DATA_DICTIONARY.csv`.
+فيه 7 جداول نتائج لأن الـGrains مختلفة، ومعاهم `gold.MLRunMetadata` و`gold.MLFileAudit`. لا تحتاج تحمل كل جدول في صفحة التقرير. التفاصيل والعقود في `DATA_DICTIONARY.csv`.
 
-Power BI connection سيكون على gold.ML*، وليس مسارات Snapshot. لا توجد إعدادات Power BI داخل الحزمة دي. تحديث الـWarehouse وحده لا يشغل ML تلقائيًا: يلزم Extraction ثم الأربع ثم Validation ثم SQL Load، وبعدها Power BI Refresh يدويًا. لو الـDW اتحدثت بعد Run ML، يجب إظهار تاريخ النسخة وعدم تقديمها كأنها تعكس آخر تحديث للـDW.
+Power BI connection سيكون على gold.ML*، وليس مسارات Snapshot. لا توجد إعدادات Power BI داخل الحزمة دي. تحديث الـWarehouse وحده لا يشغل ML تلقائيًا: يلزم Extraction ثم الاتنين (00 و01) ثم Validation ثم SQL Load، وبعدها Power BI Refresh يدويًا. لو الـDW اتحدثت بعد Run ML، يجب إظهار تاريخ النسخة وعدم تقديمها كأنها تعكس آخر تحديث للـDW.
 
 ## تسليم زميلك
 
@@ -175,9 +169,9 @@ Power BI connection سيكون على gold.ML*، وليس مسارات Snapshot.
 
 ## لو اختبار Offline فقط
 
-تقدر تستخدم SOURCE_MODE="reference" في Notebook الاستخراج، ثم تشغل الأربع والتحقق. ده يعيد تجربة بيانات الـPBIX المرفقة، ويظهر بوضوح كـreference؛ SQL loader يرفضه. لا تسميه استخراجًا من SQL عندك.
+تقدر تستخدم SOURCE_MODE="reference" في Notebook الاستخراج، ثم تشغل 00 و01 والتحقق. ده يعيد تجربة بيانات الـPBIX المرفقة، ويظهر بوضوح كـreference؛ SQL loader يرفضه. لا تسميه استخراجًا من SQL عندك.
 
-النتائج المرجعية المتوقعة للتحقق فقط: 166 دولة ضمن Clusters و29 مستبعدة، Driver فيه 5,218 country-years و179 دولة، و62 Flag من 960 country-years. قيم النسخة الجديدة من SQL يمكن تختلف بسبب تغير البيانات.
+النتائج المرجعية المتوقعة للتحقق فقط: 166 دولة ضمن Clusters (بأحجام 39/31/44/52) و29 مستبعدة. قيم النسخة الجديدة من SQL يمكن تختلف بسبب تغير البيانات.
 
 ## مراجع التنفيذ
 
@@ -185,3 +179,11 @@ Power BI connection سيكون على gold.ML*، وليس مسارات Snapshot.
 - https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
 - https://learn.microsoft.com/en-us/sql/t-sql/language-elements/transactions-transact-sql
 - https://learn.microsoft.com/en-us/power-query/connectors/sql-server
+
+## ملاحظة مهمة بعد حذف Driver وGrowth/Anomaly
+
+- `05_ML_Load.sql` بقى يحمّل 7 جداول فقط (Clustering + Data Coverage + MLRunMetadata + MLFileAudit). **مش بيلمس** جداول `gold.MLDriver*` و`gold.MLAnomaly*` و`gold.MLGrowth*` اللي اتحملت قبل كده؛ هتفضل موجودة بالقيم القديمة من الـRun القديم.
+- بعد أول تحميل بالنسخة دي، `gold.MLRunMetadata` هيشير للـRun الجديد، بينما جداول Driver/Anomaly القديمة من Run تاني. لو لسه فيه صفحة Power BI بتعرضها، لا تعرض الـRunID في الـFooter كأنه بيغطيها. الأنظف إنك تشيل الـVisuals دي أو تسيب الجداول من غير استخدام.
+- `csv_contracts.py` لسه فيه عقود الـ18 ملف عمدًا (للرجوع لاحقًا)، لكن التحقق بيستخدم الـ7 ملفات النشطة فقط.
+- تغيير `ml_pipeline.py` والـNotebooks غيّر الـCode hashes، فلازم تعمل **Extraction جديدة** (00_Extract_Snapshot) قبل ما تشغل 00 و01. أي Run قديم مش هيتقبل بالكود الجديد.
+- شغّلت الحزمة دي end-to-end على بيانات الـ snapshot بتاعتك في وضع Reference للاختبار فقط: 166 دولة، الأحجام 39/31/44/52، 29 مستبعدة، والـDelivery طلع 7 CSV. الـSQL (05 و06) اتعدلوا ونُفحصوا بمراجعة الكود فقط، **وما اتنفذوش على SQL Server**، فشغّلهم عندك وراجع النتيجة.

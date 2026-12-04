@@ -1,11 +1,12 @@
 ﻿/* SQL Server 2017+. Execute the ENTIRE file after 04_Validate_Export.ipynb.
    Edit only @MLFolder below. SQL Server's service account needs read access.
    Each CSV is verified by its byte-level SHA-256 before any target is truncated.
-   All 18 result tables and metadata are replaced in one transaction.
+   The 7 clustering/coverage result tables and metadata are replaced in one transaction.
+   Driver, growth and anomaly tables from earlier runs are NOT touched by this file.
    Existing warehouse tables and report measures are never modified. */
 USE [ClimateWarehouse_dw];
 GO
-DECLARE @MLFolder NVARCHAR(500) = N'D:\grad project DEPI\source\Climate_ML_PrePowerBI\runs\20261201T212954Z_99169b54\delivery\';
+DECLARE @MLFolder NVARCHAR(500) = N'D:\grad project DEPI\Climate_ML_PrePowerBI\runs\20261204T201551Z_eab21bc8\delivery\';
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 IF DB_NAME() <> N'ClimateWarehouse_dw' THROW 52100, 'Wrong database.', 1;
@@ -17,7 +18,7 @@ IF @MLFolder LIKE N'%REPLACE_WITH_RUN_ID%' THROW 52102, 'Edit the one @MLFolder 
 DECLARE @SQL NVARCHAR(MAX), @File NVARCHAR(200), @Digest VARBINARY(32), @Expected CHAR(64);
 DECLARE @RunID VARCHAR(40), @Version VARCHAR(64), @LockResult INT;
 DECLARE @Allowed TABLE (FileName NVARCHAR(200) PRIMARY KEY, TempName SYSNAME NOT NULL);
-DROP TABLE IF EXISTS #Run, #Files, #R0, #R1, #R2, #R3, #R4, #R5, #R6, #R7, #R8, #R9, #R10, #R11, #R12, #R13, #R14, #R15, #R16, #R17;
+DROP TABLE IF EXISTS #Run, #Files, #R2, #R3, #R4, #R5, #R6, #R7, #R16;
 CREATE TABLE #Run (
     [RunID] VARCHAR(40) NOT NULL,
     [SourceMode] VARCHAR(12) NOT NULL,
@@ -34,26 +35,6 @@ CREATE TABLE #Run (
     [FilesSHA256] CHAR(64) NOT NULL,
     [ExpectedFiles] INT NOT NULL);
 CREATE TABLE #Files (FileName NVARCHAR(200) NOT NULL, [RowCount] BIGINT NOT NULL, SHA256 CHAR(64) NOT NULL);
-CREATE TABLE #R0 (
-    [ISO3] CHAR(3) NOT NULL,
-    [YearKey] INT NOT NULL,
-    [PriorCO2Mt] DECIMAL(28,10) NOT NULL,
-    [TerritorialCO2Mt] DECIMAL(28,10) NOT NULL,
-    [EmitterSize] VARCHAR(12) NOT NULL,
-    [ExpectedGrowth] DECIMAL(28,10) NOT NULL,
-    [ActualGrowth] DECIMAL(28,10) NOT NULL,
-    [IsAnomaly] BIT NOT NULL,
-    [ModelVersion] VARCHAR(64) NOT NULL,
-    [CountryName] NVARCHAR(160) NOT NULL,
-    [AbsoluteError_pp] DECIMAL(28,10) NOT NULL,
-    [Threshold_pp] DECIMAL(28,10) NOT NULL
-);
-INSERT INTO @Allowed VALUES (N'anomaly_review.csv', N'#R0');
-CREATE TABLE #R1 (
-    [EmitterSize] VARCHAR(12) NOT NULL,
-    [Threshold_pp] DECIMAL(28,10) NOT NULL
-);
-INSERT INTO @Allowed VALUES (N'anomaly_thresholds.csv', N'#R1');
 CREATE TABLE #R2 (
     [Algorithm] NVARCHAR(40) NOT NULL,
     [Parameters] NVARCHAR(100) NOT NULL,
@@ -113,68 +94,6 @@ CREATE TABLE #R7 (
     [LastValidYear] DECIMAL(28,10) NULL
 );
 INSERT INTO @Allowed VALUES (N'data_coverage.csv', N'#R7');
-CREATE TABLE #R8 (
-    [CountryYears] INT NOT NULL,
-    [Countries] INT NOT NULL,
-    [WithinR2] DECIMAL(28,10) NOT NULL,
-    [ResidualStdLogUnits] DECIMAL(28,10) NOT NULL
-);
-INSERT INTO @Allowed VALUES (N'driver_diagnostics.csv', N'#R8');
-CREATE TABLE #R9 (
-    [DriverName] NVARCHAR(80) NOT NULL,
-    [Coefficient] DECIMAL(28,10) NOT NULL,
-    [StdError] DECIMAL(28,10) NOT NULL,
-    [CI95Low] DECIMAL(28,10) NOT NULL,
-    [CI95High] DECIMAL(28,10) NOT NULL,
-    [PValue] DECIMAL(28,10) NOT NULL
-);
-INSERT INTO @Allowed VALUES (N'driver_intervals.csv', N'#R9');
-CREATE TABLE #R10 (
-    [Scenario] NVARCHAR(160) NOT NULL,
-    [AssociatedChangePct] DECIMAL(28,10) NOT NULL,
-    [CI95LowPct] DECIMAL(28,10) NOT NULL,
-    [CI95HighPct] DECIMAL(28,10) NOT NULL
-);
-INSERT INTO @Allowed VALUES (N'driver_scenarios.csv', N'#R10');
-CREATE TABLE #R11 (
-    [Specification] NVARCHAR(160) NOT NULL,
-    [Coefficient] DECIMAL(28,10) NOT NULL,
-    [AssociatedChangePctFor10pp] DECIMAL(28,10) NOT NULL,
-    [CI95LowPct] DECIMAL(28,10) NOT NULL,
-    [CI95HighPct] DECIMAL(28,10) NOT NULL,
-    [CountryYears] INT NOT NULL
-);
-INSERT INTO @Allowed VALUES (N'driver_sensitivity.csv', N'#R11');
-CREATE TABLE #R12 (
-    [EmitterSize] VARCHAR(12) NOT NULL,
-    [Naive MAE (pp)] DECIMAL(28,10) NOT NULL,
-    [Median MAE (pp)] DECIMAL(28,10) NOT NULL
-);
-INSERT INTO @Allowed VALUES (N'growth_error_by_emitter_size.csv', N'#R12');
-CREATE TABLE #R13 (
-    [Rule] NVARCHAR(100) NOT NULL,
-    [TestMAE_pp] DECIMAL(28,10) NOT NULL,
-    [TestRMSE_pp] DECIMAL(28,10) NOT NULL,
-    [TestR2_Growth] DECIMAL(28,10) NOT NULL
-);
-INSERT INTO @Allowed VALUES (N'growth_test_metrics.csv', N'#R13');
-CREATE TABLE #R14 (
-    [Split] VARCHAR(20) NOT NULL,
-    [Rows] INT NOT NULL,
-    [Countries] INT NOT NULL,
-    [FirstYear] INT NOT NULL,
-    [LastYear] INT NOT NULL
-);
-INSERT INTO @Allowed VALUES (N'growth_time_split.csv', N'#R14');
-CREATE TABLE #R15 (
-    [ISO3] CHAR(3) NOT NULL,
-    [YearKey] INT NOT NULL,
-    [ExpectedGrowth] DECIMAL(28,10) NOT NULL,
-    [ActualGrowth] DECIMAL(28,10) NOT NULL,
-    [IsAnomaly] BIT NOT NULL,
-    [ModelVersion] VARCHAR(64) NOT NULL
-);
-INSERT INTO @Allowed VALUES (N'ml_anomaly.csv', N'#R15');
 CREATE TABLE #R16 (
     [ISO3] CHAR(3) NOT NULL,
     [ClusterID] INT NOT NULL,
@@ -182,13 +101,6 @@ CREATE TABLE #R16 (
     [ModelVersion] VARCHAR(64) NOT NULL
 );
 INSERT INTO @Allowed VALUES (N'ml_cluster_assignment.csv', N'#R16');
-CREATE TABLE #R17 (
-    [DriverName] NVARCHAR(80) NOT NULL,
-    [Coefficient] DECIMAL(28,10) NOT NULL,
-    [StdError] DECIMAL(28,10) NOT NULL,
-    [ModelVersion] VARCHAR(64) NOT NULL
-);
-INSERT INTO @Allowed VALUES (N'ml_driver_coefficients.csv', N'#R17');
 
 BEGIN TRY
     BEGIN TRANSACTION;
@@ -199,7 +111,7 @@ BEGIN TRY
     EXEC sys.sp_executesql @SQL;
     IF (SELECT COUNT_BIG(*) FROM #Run) <> 1 THROW 52104, 'Expected one run-metadata row.', 1;
     IF EXISTS (SELECT 1 FROM #Run WHERE SourceMode <> 'sql' OR ModelVersion <> 'climate-ml-v2'
-                OR ExpectedFiles <> 18 OR InputRows <= 0 OR InputCountries <= 0 OR ProfileYear <> 2023
+                OR ExpectedFiles <> 7 OR InputRows <= 0 OR InputCountries <= 0 OR ProfileYear <> 2023
                 OR LEN(SnapshotSHA256) <> 64 OR LEN(NDGainSHA256) <> 64)
         THROW 52105, 'Invalid run contract, or this is an offline reference run.', 1;
     SELECT @RunID=RunID, @Version=ModelVersion, @Expected=FilesSHA256 FROM #Run;
@@ -210,7 +122,7 @@ BEGIN TRY
         THROW 52106, 'File manifest SHA-256 does not match run metadata.', 1;
     SET @SQL = N'BULK INSERT #Files FROM ''' + REPLACE(@MLFolder + N'ml_files.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
     EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #Files) <> 18
+    IF (SELECT COUNT_BIG(*) FROM #Files) <> 7
         OR EXISTS (SELECT FileName FROM #Files GROUP BY FileName HAVING COUNT_BIG(*) > 1)
         OR EXISTS (SELECT 1 FROM #Files f LEFT JOIN @Allowed a ON a.FileName=f.FileName WHERE a.FileName IS NULL)
         OR EXISTS (SELECT 1 FROM @Allowed a LEFT JOIN #Files f ON f.FileName=a.FileName WHERE f.FileName IS NULL)
@@ -233,45 +145,6 @@ BEGIN TRY
     END;
     CLOSE VerifyFiles;
     DEALLOCATE VerifyFiles;
-    SET @SQL = N'BULK INSERT #R0 FROM ''' + REPLACE(@MLFolder + N'anomaly_review.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
-    EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #R0) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'anomaly_review.csv')
-        THROW 52109, 'CSV row count mismatch: anomaly_review.csv.', 1;
-    IF EXISTS (SELECT [ISO3], [YearKey] FROM #R0 GROUP BY [ISO3], [YearKey] HAVING COUNT_BIG(*) > 1)
-        THROW 52110, 'Duplicate grain: anomaly_review.csv.', 1;
-    IF EXISTS (SELECT 1 FROM #R0 r WHERE NOT EXISTS (SELECT 1 FROM gold.DimCountry c WHERE c.ISO3=r.ISO3 AND c.EntityType='Country'))
-        THROW 52111, 'Unmatched country ISO3: anomaly_review.csv.', 1;
-    IF EXISTS (SELECT 1 FROM #R0 r WHERE NOT EXISTS (SELECT 1 FROM gold.DimYear y WHERE y.YearKey=r.YearKey))
-        THROW 52112, 'Unmatched year: anomaly_review.csv.', 1;
-    IF EXISTS (SELECT 1 FROM #R0 WHERE ModelVersion <> @Version) THROW 52113, 'Mixed model versions.', 1;
-    IF OBJECT_ID(N'gold.MLAnomalyReview', N'U') IS NULL
-    CREATE TABLE gold.MLAnomalyReview (
-    [ISO3] CHAR(3) NOT NULL,
-    [YearKey] INT NOT NULL,
-    [PriorCO2Mt] DECIMAL(28,10) NOT NULL,
-    [TerritorialCO2Mt] DECIMAL(28,10) NOT NULL,
-    [EmitterSize] VARCHAR(12) NOT NULL,
-    [ExpectedGrowth] DECIMAL(28,10) NOT NULL,
-    [ActualGrowth] DECIMAL(28,10) NOT NULL,
-    [IsAnomaly] BIT NOT NULL,
-    [ModelVersion] VARCHAR(64) NOT NULL,
-    [CountryName] NVARCHAR(160) NOT NULL,
-    [AbsoluteError_pp] DECIMAL(28,10) NOT NULL,
-    [Threshold_pp] DECIMAL(28,10) NOT NULL,
-    CONSTRAINT PK_MLAnomalyReview PRIMARY KEY ([ISO3], [YearKey])
-    );
-    SET @SQL = N'BULK INSERT #R1 FROM ''' + REPLACE(@MLFolder + N'anomaly_thresholds.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
-    EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #R1) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'anomaly_thresholds.csv')
-        THROW 52109, 'CSV row count mismatch: anomaly_thresholds.csv.', 1;
-    IF EXISTS (SELECT [EmitterSize] FROM #R1 GROUP BY [EmitterSize] HAVING COUNT_BIG(*) > 1)
-        THROW 52110, 'Duplicate grain: anomaly_thresholds.csv.', 1;
-    IF OBJECT_ID(N'gold.MLAnomalyThresholds', N'U') IS NULL
-    CREATE TABLE gold.MLAnomalyThresholds (
-    [EmitterSize] VARCHAR(12) NOT NULL,
-    [Threshold_pp] DECIMAL(28,10) NOT NULL,
-    CONSTRAINT PK_MLAnomalyThresholds PRIMARY KEY ([EmitterSize])
-    );
     SET @SQL = N'BULK INSERT #R2 FROM ''' + REPLACE(@MLFolder + N'clustering_algorithm_comparison.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
     EXEC sys.sp_executesql @SQL;
     IF (SELECT COUNT_BIG(*) FROM #R2) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'clustering_algorithm_comparison.csv')
@@ -377,129 +250,6 @@ BEGIN TRY
     [LastValidYear] DECIMAL(28,10) NULL,
     CONSTRAINT PK_MLDataCoverage PRIMARY KEY ([Metric])
     );
-    SET @SQL = N'BULK INSERT #R8 FROM ''' + REPLACE(@MLFolder + N'driver_diagnostics.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
-    EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #R8) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'driver_diagnostics.csv')
-        THROW 52109, 'CSV row count mismatch: driver_diagnostics.csv.', 1;
-    IF EXISTS (SELECT [CountryYears] FROM #R8 GROUP BY [CountryYears] HAVING COUNT_BIG(*) > 1)
-        THROW 52110, 'Duplicate grain: driver_diagnostics.csv.', 1;
-    IF OBJECT_ID(N'gold.MLDriverDiagnostics', N'U') IS NULL
-    CREATE TABLE gold.MLDriverDiagnostics (
-    [CountryYears] INT NOT NULL,
-    [Countries] INT NOT NULL,
-    [WithinR2] DECIMAL(28,10) NOT NULL,
-    [ResidualStdLogUnits] DECIMAL(28,10) NOT NULL,
-    CONSTRAINT PK_MLDriverDiagnostics PRIMARY KEY ([CountryYears])
-    );
-    SET @SQL = N'BULK INSERT #R9 FROM ''' + REPLACE(@MLFolder + N'driver_intervals.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
-    EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #R9) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'driver_intervals.csv')
-        THROW 52109, 'CSV row count mismatch: driver_intervals.csv.', 1;
-    IF EXISTS (SELECT [DriverName] FROM #R9 GROUP BY [DriverName] HAVING COUNT_BIG(*) > 1)
-        THROW 52110, 'Duplicate grain: driver_intervals.csv.', 1;
-    IF OBJECT_ID(N'gold.MLDriverIntervals', N'U') IS NULL
-    CREATE TABLE gold.MLDriverIntervals (
-    [DriverName] NVARCHAR(80) NOT NULL,
-    [Coefficient] DECIMAL(28,10) NOT NULL,
-    [StdError] DECIMAL(28,10) NOT NULL,
-    [CI95Low] DECIMAL(28,10) NOT NULL,
-    [CI95High] DECIMAL(28,10) NOT NULL,
-    [PValue] DECIMAL(28,10) NOT NULL,
-    CONSTRAINT PK_MLDriverIntervals PRIMARY KEY ([DriverName])
-    );
-    SET @SQL = N'BULK INSERT #R10 FROM ''' + REPLACE(@MLFolder + N'driver_scenarios.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
-    EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #R10) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'driver_scenarios.csv')
-        THROW 52109, 'CSV row count mismatch: driver_scenarios.csv.', 1;
-    IF EXISTS (SELECT [Scenario] FROM #R10 GROUP BY [Scenario] HAVING COUNT_BIG(*) > 1)
-        THROW 52110, 'Duplicate grain: driver_scenarios.csv.', 1;
-    IF OBJECT_ID(N'gold.MLDriverScenarios', N'U') IS NULL
-    CREATE TABLE gold.MLDriverScenarios (
-    [Scenario] NVARCHAR(160) NOT NULL,
-    [AssociatedChangePct] DECIMAL(28,10) NOT NULL,
-    [CI95LowPct] DECIMAL(28,10) NOT NULL,
-    [CI95HighPct] DECIMAL(28,10) NOT NULL,
-    CONSTRAINT PK_MLDriverScenarios PRIMARY KEY ([Scenario])
-    );
-    SET @SQL = N'BULK INSERT #R11 FROM ''' + REPLACE(@MLFolder + N'driver_sensitivity.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
-    EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #R11) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'driver_sensitivity.csv')
-        THROW 52109, 'CSV row count mismatch: driver_sensitivity.csv.', 1;
-    IF EXISTS (SELECT [Specification] FROM #R11 GROUP BY [Specification] HAVING COUNT_BIG(*) > 1)
-        THROW 52110, 'Duplicate grain: driver_sensitivity.csv.', 1;
-    IF OBJECT_ID(N'gold.MLDriverSensitivity', N'U') IS NULL
-    CREATE TABLE gold.MLDriverSensitivity (
-    [Specification] NVARCHAR(160) NOT NULL,
-    [Coefficient] DECIMAL(28,10) NOT NULL,
-    [AssociatedChangePctFor10pp] DECIMAL(28,10) NOT NULL,
-    [CI95LowPct] DECIMAL(28,10) NOT NULL,
-    [CI95HighPct] DECIMAL(28,10) NOT NULL,
-    [CountryYears] INT NOT NULL,
-    CONSTRAINT PK_MLDriverSensitivity PRIMARY KEY ([Specification])
-    );
-    SET @SQL = N'BULK INSERT #R12 FROM ''' + REPLACE(@MLFolder + N'growth_error_by_emitter_size.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
-    EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #R12) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'growth_error_by_emitter_size.csv')
-        THROW 52109, 'CSV row count mismatch: growth_error_by_emitter_size.csv.', 1;
-    IF EXISTS (SELECT [EmitterSize] FROM #R12 GROUP BY [EmitterSize] HAVING COUNT_BIG(*) > 1)
-        THROW 52110, 'Duplicate grain: growth_error_by_emitter_size.csv.', 1;
-    IF OBJECT_ID(N'gold.MLGrowthErrorBySize', N'U') IS NULL
-    CREATE TABLE gold.MLGrowthErrorBySize (
-    [EmitterSize] VARCHAR(12) NOT NULL,
-    [Naive MAE (pp)] DECIMAL(28,10) NOT NULL,
-    [Median MAE (pp)] DECIMAL(28,10) NOT NULL,
-    CONSTRAINT PK_MLGrowthErrorBySize PRIMARY KEY ([EmitterSize])
-    );
-    SET @SQL = N'BULK INSERT #R13 FROM ''' + REPLACE(@MLFolder + N'growth_test_metrics.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
-    EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #R13) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'growth_test_metrics.csv')
-        THROW 52109, 'CSV row count mismatch: growth_test_metrics.csv.', 1;
-    IF EXISTS (SELECT [Rule] FROM #R13 GROUP BY [Rule] HAVING COUNT_BIG(*) > 1)
-        THROW 52110, 'Duplicate grain: growth_test_metrics.csv.', 1;
-    IF OBJECT_ID(N'gold.MLGrowthTestMetrics', N'U') IS NULL
-    CREATE TABLE gold.MLGrowthTestMetrics (
-    [Rule] NVARCHAR(100) NOT NULL,
-    [TestMAE_pp] DECIMAL(28,10) NOT NULL,
-    [TestRMSE_pp] DECIMAL(28,10) NOT NULL,
-    [TestR2_Growth] DECIMAL(28,10) NOT NULL,
-    CONSTRAINT PK_MLGrowthTestMetrics PRIMARY KEY ([Rule])
-    );
-    SET @SQL = N'BULK INSERT #R14 FROM ''' + REPLACE(@MLFolder + N'growth_time_split.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
-    EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #R14) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'growth_time_split.csv')
-        THROW 52109, 'CSV row count mismatch: growth_time_split.csv.', 1;
-    IF EXISTS (SELECT [Split] FROM #R14 GROUP BY [Split] HAVING COUNT_BIG(*) > 1)
-        THROW 52110, 'Duplicate grain: growth_time_split.csv.', 1;
-    IF OBJECT_ID(N'gold.MLGrowthTimeSplit', N'U') IS NULL
-    CREATE TABLE gold.MLGrowthTimeSplit (
-    [Split] VARCHAR(20) NOT NULL,
-    [Rows] INT NOT NULL,
-    [Countries] INT NOT NULL,
-    [FirstYear] INT NOT NULL,
-    [LastYear] INT NOT NULL,
-    CONSTRAINT PK_MLGrowthTimeSplit PRIMARY KEY ([Split])
-    );
-    SET @SQL = N'BULK INSERT #R15 FROM ''' + REPLACE(@MLFolder + N'ml_anomaly.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
-    EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #R15) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'ml_anomaly.csv')
-        THROW 52109, 'CSV row count mismatch: ml_anomaly.csv.', 1;
-    IF EXISTS (SELECT [ISO3], [YearKey] FROM #R15 GROUP BY [ISO3], [YearKey] HAVING COUNT_BIG(*) > 1)
-        THROW 52110, 'Duplicate grain: ml_anomaly.csv.', 1;
-    IF EXISTS (SELECT 1 FROM #R15 r WHERE NOT EXISTS (SELECT 1 FROM gold.DimCountry c WHERE c.ISO3=r.ISO3 AND c.EntityType='Country'))
-        THROW 52111, 'Unmatched country ISO3: ml_anomaly.csv.', 1;
-    IF EXISTS (SELECT 1 FROM #R15 r WHERE NOT EXISTS (SELECT 1 FROM gold.DimYear y WHERE y.YearKey=r.YearKey))
-        THROW 52112, 'Unmatched year: ml_anomaly.csv.', 1;
-    IF EXISTS (SELECT 1 FROM #R15 WHERE ModelVersion <> @Version) THROW 52113, 'Mixed model versions.', 1;
-    IF OBJECT_ID(N'gold.MLAnomaly', N'U') IS NULL
-    CREATE TABLE gold.MLAnomaly (
-    [ISO3] CHAR(3) NOT NULL,
-    [YearKey] INT NOT NULL,
-    [ExpectedGrowth] DECIMAL(28,10) NOT NULL,
-    [ActualGrowth] DECIMAL(28,10) NOT NULL,
-    [IsAnomaly] BIT NOT NULL,
-    [ModelVersion] VARCHAR(64) NOT NULL,
-    CONSTRAINT PK_MLAnomaly PRIMARY KEY ([ISO3], [YearKey])
-    );
     SET @SQL = N'BULK INSERT #R16 FROM ''' + REPLACE(@MLFolder + N'ml_cluster_assignment.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
     EXEC sys.sp_executesql @SQL;
     IF (SELECT COUNT_BIG(*) FROM #R16) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'ml_cluster_assignment.csv')
@@ -517,24 +267,8 @@ BEGIN TRY
     [ModelVersion] VARCHAR(64) NOT NULL,
     CONSTRAINT PK_MLClusterAssignment PRIMARY KEY ([ISO3])
     );
-    SET @SQL = N'BULK INSERT #R17 FROM ''' + REPLACE(@MLFolder + N'ml_driver_coefficients.csv', N'''', N'''''') + N''' WITH (FORMAT=''CSV'', FIRSTROW=2, FIELDQUOTE=''"'', FIELDTERMINATOR='','', ROWTERMINATOR=''0x0d0a'', CODEPAGE=''65001'', KEEPNULLS, MAXERRORS=0);';
-    EXEC sys.sp_executesql @SQL;
-    IF (SELECT COUNT_BIG(*) FROM #R17) <> (SELECT [RowCount] FROM #Files WHERE FileName=N'ml_driver_coefficients.csv')
-        THROW 52109, 'CSV row count mismatch: ml_driver_coefficients.csv.', 1;
-    IF EXISTS (SELECT [DriverName] FROM #R17 GROUP BY [DriverName] HAVING COUNT_BIG(*) > 1)
-        THROW 52110, 'Duplicate grain: ml_driver_coefficients.csv.', 1;
-    IF EXISTS (SELECT 1 FROM #R17 WHERE ModelVersion <> @Version) THROW 52113, 'Mixed model versions.', 1;
-    IF OBJECT_ID(N'gold.MLDriverCoefficients', N'U') IS NULL
-    CREATE TABLE gold.MLDriverCoefficients (
-    [DriverName] NVARCHAR(80) NOT NULL,
-    [Coefficient] DECIMAL(28,10) NOT NULL,
-    [StdError] DECIMAL(28,10) NOT NULL,
-    [ModelVersion] VARCHAR(64) NOT NULL,
-    CONSTRAINT PK_MLDriverCoefficients PRIMARY KEY ([DriverName])
-    );
 
-    IF (SELECT COUNT_BIG(*) FROM #R16) = 0 OR (SELECT COUNT_BIG(*) FROM #R17) <> 3
-        OR (SELECT COUNT_BIG(*) FROM #R15) = 0
+    IF (SELECT COUNT_BIG(*) FROM #R16) = 0
         THROW 52114, 'Required results are empty.', 1;
     IF EXISTS (SELECT 1 FROM #R16 WHERE ClusterID NOT BETWEEN 1 AND 4)
         OR (SELECT COUNT(DISTINCT ClusterID) FROM #R16) <> 4
@@ -543,15 +277,6 @@ BEGIN TRY
         OR (SELECT COUNT_BIG(*) FROM #R16) + (SELECT COUNT_BIG(*) FROM #R4)
             <> (SELECT InputCountries FROM #Run)
         THROW 52116, 'Cluster coverage does not reconcile.', 1;
-    IF EXISTS (SELECT 1 FROM #R17 WHERE StdError < 0)
-        THROW 52117, 'Negative driver standard error.', 1;
-    IF EXISTS (SELECT 1 FROM #R0 WHERE PriorCO2Mt <= 0 OR TerritorialCO2Mt < 0 OR Threshold_pp < 0)
-        THROW 52118, 'Invalid emissions or anomaly threshold.', 1;
-    IF EXISTS (SELECT ISO3, YearKey, ExpectedGrowth, ActualGrowth, IsAnomaly, ModelVersion FROM #R15
-        EXCEPT SELECT ISO3, YearKey, ExpectedGrowth, ActualGrowth, IsAnomaly, ModelVersion FROM #R0)
-       OR EXISTS (SELECT ISO3, YearKey, ExpectedGrowth, ActualGrowth, IsAnomaly, ModelVersion FROM #R0
-        EXCEPT SELECT ISO3, YearKey, ExpectedGrowth, ActualGrowth, IsAnomaly, ModelVersion FROM #R15)
-        THROW 52119, 'Anomaly exports disagree.', 1;
 
     IF OBJECT_ID(N'gold.MLRunMetadata', N'U') IS NULL
     CREATE TABLE gold.MLRunMetadata (
@@ -576,10 +301,6 @@ BEGIN TRY
     CREATE TABLE gold.MLFileAudit (
         FileName NVARCHAR(200) NOT NULL PRIMARY KEY, [RowCount] BIGINT NOT NULL, SHA256 CHAR(64) NOT NULL
     );
-    TRUNCATE TABLE gold.MLAnomalyReview;
-    INSERT INTO gold.MLAnomalyReview ([ISO3], [YearKey], [PriorCO2Mt], [TerritorialCO2Mt], [EmitterSize], [ExpectedGrowth], [ActualGrowth], [IsAnomaly], [ModelVersion], [CountryName], [AbsoluteError_pp], [Threshold_pp]) SELECT [ISO3], [YearKey], [PriorCO2Mt], [TerritorialCO2Mt], [EmitterSize], [ExpectedGrowth], [ActualGrowth], [IsAnomaly], [ModelVersion], [CountryName], [AbsoluteError_pp], [Threshold_pp] FROM #R0;
-    TRUNCATE TABLE gold.MLAnomalyThresholds;
-    INSERT INTO gold.MLAnomalyThresholds ([EmitterSize], [Threshold_pp]) SELECT [EmitterSize], [Threshold_pp] FROM #R1;
     TRUNCATE TABLE gold.MLClusteringAlgorithmComparison;
     INSERT INTO gold.MLClusteringAlgorithmComparison ([Algorithm], [Parameters], [Groups], [AssignedCountries], [NoiseCountries], [Silhouette], [ARIWithKMeans]) SELECT [Algorithm], [Parameters], [Groups], [AssignedCountries], [NoiseCountries], [Silhouette], [ARIWithKMeans] FROM #R2;
     TRUNCATE TABLE gold.MLClusterFeatures;
@@ -592,26 +313,8 @@ BEGIN TRY
     INSERT INTO gold.MLClusterSelection ([K], [Silhouette], [MeanARI], [MinARI], [SmallestCluster]) SELECT [K], [Silhouette], [MeanARI], [MinARI], [SmallestCluster] FROM #R6;
     TRUNCATE TABLE gold.MLDataCoverage;
     INSERT INTO gold.MLDataCoverage ([Metric], [MissingRows], [MissingPct], [FirstValidYear], [LastValidYear]) SELECT [Metric], [MissingRows], [MissingPct], [FirstValidYear], [LastValidYear] FROM #R7;
-    TRUNCATE TABLE gold.MLDriverDiagnostics;
-    INSERT INTO gold.MLDriverDiagnostics ([CountryYears], [Countries], [WithinR2], [ResidualStdLogUnits]) SELECT [CountryYears], [Countries], [WithinR2], [ResidualStdLogUnits] FROM #R8;
-    TRUNCATE TABLE gold.MLDriverIntervals;
-    INSERT INTO gold.MLDriverIntervals ([DriverName], [Coefficient], [StdError], [CI95Low], [CI95High], [PValue]) SELECT [DriverName], [Coefficient], [StdError], [CI95Low], [CI95High], [PValue] FROM #R9;
-    TRUNCATE TABLE gold.MLDriverScenarios;
-    INSERT INTO gold.MLDriverScenarios ([Scenario], [AssociatedChangePct], [CI95LowPct], [CI95HighPct]) SELECT [Scenario], [AssociatedChangePct], [CI95LowPct], [CI95HighPct] FROM #R10;
-    TRUNCATE TABLE gold.MLDriverSensitivity;
-    INSERT INTO gold.MLDriverSensitivity ([Specification], [Coefficient], [AssociatedChangePctFor10pp], [CI95LowPct], [CI95HighPct], [CountryYears]) SELECT [Specification], [Coefficient], [AssociatedChangePctFor10pp], [CI95LowPct], [CI95HighPct], [CountryYears] FROM #R11;
-    TRUNCATE TABLE gold.MLGrowthErrorBySize;
-    INSERT INTO gold.MLGrowthErrorBySize ([EmitterSize], [Naive MAE (pp)], [Median MAE (pp)]) SELECT [EmitterSize], [Naive MAE (pp)], [Median MAE (pp)] FROM #R12;
-    TRUNCATE TABLE gold.MLGrowthTestMetrics;
-    INSERT INTO gold.MLGrowthTestMetrics ([Rule], [TestMAE_pp], [TestRMSE_pp], [TestR2_Growth]) SELECT [Rule], [TestMAE_pp], [TestRMSE_pp], [TestR2_Growth] FROM #R13;
-    TRUNCATE TABLE gold.MLGrowthTimeSplit;
-    INSERT INTO gold.MLGrowthTimeSplit ([Split], [Rows], [Countries], [FirstYear], [LastYear]) SELECT [Split], [Rows], [Countries], [FirstYear], [LastYear] FROM #R14;
-    TRUNCATE TABLE gold.MLAnomaly;
-    INSERT INTO gold.MLAnomaly ([ISO3], [YearKey], [ExpectedGrowth], [ActualGrowth], [IsAnomaly], [ModelVersion]) SELECT [ISO3], [YearKey], [ExpectedGrowth], [ActualGrowth], [IsAnomaly], [ModelVersion] FROM #R15;
     TRUNCATE TABLE gold.MLClusterAssignment;
     INSERT INTO gold.MLClusterAssignment ([ISO3], [ClusterID], [ClusterName], [ModelVersion]) SELECT [ISO3], [ClusterID], [ClusterName], [ModelVersion] FROM #R16;
-    TRUNCATE TABLE gold.MLDriverCoefficients;
-    INSERT INTO gold.MLDriverCoefficients ([DriverName], [Coefficient], [StdError], [ModelVersion]) SELECT [DriverName], [Coefficient], [StdError], [ModelVersion] FROM #R17;
     TRUNCATE TABLE gold.MLRunMetadata;
     INSERT INTO gold.MLRunMetadata ([RunID], [SourceMode], [SnapshotUTC], [SnapshotSHA256], [NDGainSHA256], [InputRows], [InputCountries], [FirstYear], [LastYear], [ProfileYear], [ModelVersion], [ManifestSHA256], [FilesSHA256], [ExpectedFiles]) SELECT [RunID], [SourceMode], [SnapshotUTC], [SnapshotSHA256], [NDGainSHA256], [InputRows], [InputCountries], [FirstYear], [LastYear], [ProfileYear], [ModelVersion], [ManifestSHA256], [FilesSHA256], [ExpectedFiles] FROM #Run;
     TRUNCATE TABLE gold.MLFileAudit;
@@ -631,6 +334,4 @@ SELECT ISO3, COUNT_BIG(*) AS DuplicateRows FROM gold.MLClusterAssignment GROUP B
 SELECT a.ISO3 FROM gold.MLClusterAssignment a
 WHERE NOT EXISTS (SELECT 1 FROM gold.DimCountry c WHERE c.ISO3=a.ISO3 AND c.EntityType='Country');
 SELECT * FROM gold.MLClusterAssignment WHERE ClusterID IS NULL;
-SELECT 'MLClusterAssignment' AS TableName, COUNT_BIG(*) AS RowsLoaded FROM gold.MLClusterAssignment
-UNION ALL SELECT 'MLDriverCoefficients', COUNT_BIG(*) FROM gold.MLDriverCoefficients
-UNION ALL SELECT 'MLAnomaly', COUNT_BIG(*) FROM gold.MLAnomaly;
+SELECT 'MLClusterAssignment' AS TableName, COUNT_BIG(*) AS RowsLoaded FROM gold.MLClusterAssignment;

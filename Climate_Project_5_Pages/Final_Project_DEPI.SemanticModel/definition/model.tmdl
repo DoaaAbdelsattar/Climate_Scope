@@ -1,0 +1,44 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimCountry", "DimDisasterType", "DimGlobalSeries", "DimSector", "DimYear", "FactCountryDisasterYear", "FactCountrySectorYear", "FactCountryYear", "FactGlobalAnnual", "gold MLClusterExclusions", "gold MLClusterFeatures", "gold MLClusterProfiles", "gold MLClusterSelection", "gold MLRunMetadata"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table DimCountry
+ref table DimDisasterType
+ref table DimGlobalSeries
+ref table DimSector
+ref table DimYear
+ref table FactCountryDisasterYear
+ref table FactCountrySectorYear
+ref table FactCountryYear
+ref table FactGlobalAnnual
+ref table _Measures
+ref table ElecMix
+ref table Scorecard
+ref table Side
+ref table 'Rank By'
+ref table 'gold MLClusterExclusions'
+ref table 'gold MLClusterFeatures'
+ref table 'gold MLClusterProfiles'
+ref table 'gold MLClusterSelection'
+ref table 'gold MLRunMetadata'
+ref table DateTableTemplate_4a51b421-063a-4eb2-bb15-4e26d8e595d7
+ref table LocalDateTable_74eb6ec7-2b10-4b6f-807b-3a6b9c3cadad
+ref table LocalDateTable_73f9b836-2f78-4587-984a-4f448bc0e087
+ref table MLDimCountry
+ref table MLMeasures
+ref table MLProfileMetric
+ref table TrendPeriodYear
+
+ref cultureInfo en-US
+
