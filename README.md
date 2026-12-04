@@ -1,6 +1,6 @@
 # 🌍 Climate Scope — Global Warming Analytics
 
-![Climate Scope Infographic](assets/infographic.png)
+![Climate Scope Infographic](Climate_ML_PrePowerBI/assets/infographic.png.png)
 
 ## 📌 Project Overview
 **Climate Scope** is an end-to-end Data Analytics and Machine Learning project developed under the **Digital Egypt Pioneers Initiative (DEPI) — Professional Data Analysis Track**. It transforms 13 raw global climate CSV datasets into a structured three-layer Data Warehouse, predictive country profiles using Machine Learning, and interactive Power BI dashboards covering global climate indicators from **1998 to 2024**.
@@ -9,7 +9,7 @@
 
 ## 🏗️ Architecture & Data Workflow
 
-![Data Workflow](assets/workflow.png)
+![Data Workflow](Climate_ML_PrePowerBI/assets/workflow.png.png)
 
 1. **Data Ingestion & Preprocessing (Python):**
    * Consolidated **13 raw CSV files** covering temperature anomalies, greenhouse gas emissions, sea levels, Arctic ice extent, forest area, and energy/vulnerability metrics.
@@ -32,17 +32,17 @@
 ### 1. Global Overview (1998–2024)
 Tracks core planetary indicators including **2024 Temperature Anomaly (+0.72°C)**, **Greenhouse Gas Emissions (54K Mt CO₂e)**, **Sea Level Rise (+259 mm)**, **Arctic Sea Ice Minimum (4.35M km²)**, and global forest area decline.
 
-![Global Overview Dashboard](assets/dashboard_overview.png)
+![Global Overview Dashboard](Climate_ML_PrePowerBI/assets/dashboard_overview.png.png)
 
 ### 2. Emitters Landscape
 Analyzes country-level responsibility across top total emitters, per-capita emitters, cumulative historical emissions since 1750, and emission shares across World Bank income groups.
 
-![Emitters Landscape Dashboard](assets/dashboard_emitters.png)
+![Emitters Landscape Dashboard](Climate_ML_PrePowerBI/assets/dashboard_emitters.png.png)
 
 ### 3. Beyond Emissions: Country Profiles (ML Integration)
 Visualizes the 4 Machine Learning country clusters across a global map alongside median metrics for CO₂ per person, renewable energy share, and ND-GAIN climate vulnerability scores.
 
-![Country Profiles Dashboard](assets/dashboard_ml_profiles.png)
+![Country Profiles Dashboard](Climate_ML_PrePowerBI/assets/dashboard_ml_profiles.png.png)
 
 ---
 
@@ -50,8 +50,7 @@ Visualizes the 4 Machine Learning country clusters across a global map alongside
 
 ```text
 Climate_Scope/
-├── assets/                   # Images used in README (infographic, workflow, dashboards)
-├── Climate_ML_PrePowerBI/    # Python scripts for data preprocessing & ML clustering
+├── Climate_ML_PrePowerBI/    # Python scripts, ML clustering & assets folder
 ├── Climate_Project_5_Pages/  # Power BI report files (.pbix) & assets
 ├── source/                   # Data warehouse scripts & source files
 └── README.md                 # Project documentation
