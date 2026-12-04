@@ -1,37 +1,57 @@
-# 🌍 Climate Scope — Global Warming Analytics Dashboard
+# 🌍 Climate Scope — Global Warming Analytics
 
-An end-to-end data analytics and visualization project designed to analyze global warming drivers, greenhouse gas emissions, temperature anomalies, and socioeconomic indicators.
-
----
+![Climate Scope Infographic](assets/infographic.png)
 
 ## 📌 Project Overview
-**Climate Scope** tracks and visualizes global environmental trends over time. By combining multi-source climate datasets—including sector-wise carbon/methane emissions, energy transition indicators, and extreme weather metrics—this project delivers actionable insights through an interactive executive dashboard.
+**Climate Scope** is an end-to-end Data Analytics and Machine Learning project developed under the **Digital Egypt Pioneers Initiative (DEPI) — Professional Data Analysis Track**. It transforms 13 raw global climate CSV datasets into a structured three-layer Data Warehouse, predictive country profiles using Machine Learning, and interactive Power BI dashboards covering global climate indicators from **1998 to 2024**.
 
 ---
 
-## 🏗️ Data Pipeline Architecture
-![Climate Scope](Climate%20Scope.png)
----
+## 🏗️ Architecture & Data Workflow
 
-## 🛠️ Tech Stack & Architecture
-- **Data Processing & ETL:** Python (Pandas) / SQL
-- **Data Storage & Warehousing:** SQL Server Data Warehouse
-- **Visualization & Business Intelligence:** Power BI
+![Data Workflow](assets/workflow.png)
 
----
-
-## 🗓️ High-Level Project Phases
-
-- **Phase 1: Requirements & Data Gathering:** Project initiation, raw data acquisition, and initial wireframing.
-- **Phase 2: Preprocessing & Data Staging:** Data cleaning, unit standardization, and staging environment setup.
-- **Phase 3: Database Integration & Analytics Logic:** Database modeling, metric calculations, and DAX implementation.
-- **Phase 4: Final Integration, Testing & Presentation:** System verification, performance optimization, and final dashboard presentation.
-
----
-
-## 📊 Key Features
-- **Historical Baseline Comparisons:** Tracks temperature and emission deviations relative to pre-industrial levels (1850–1900).
-- **Multi-Dimensional Filtering:** Slice data by geographic region, gas type, economic sector, and custom date ranges.
-- **Executive Storytelling:** High-level KPI indicators and visual trends highlighting renewable energy transition and severe events.
+1. **Data Ingestion & Preprocessing (Python):**
+   * Consolidated **13 raw CSV files** covering temperature anomalies, greenhouse gas emissions, sea levels, Arctic ice extent, forest area, and energy/vulnerability metrics.
+   * Selected relevant columns, standardized schemas, and combined sources into a unified dataset.
+2. **Data Warehouse (Medallion Architecture):**
+   * **Bronze Layer:** Raw ingested data.
+   * **Silver Layer:** Cleaned, validated, and standardized records.
+   * **Gold Layer:** Business-ready analytical tables loaded via initial *Truncate & Load* followed by *Incremental Load*.
+3. **Machine Learning Pipeline (Python Clustering):**
+   * Trained an unsupervised clustering model to group **166 countries** into **4 distinct climate & energy profiles** (Stability ARI: `0.918`, Silhouette Score: `0.252`).
+   * Froze predictions as a snapshot and stored outputs in a dedicated **Results Schema** separate from the main warehouse.
+4. **Business Intelligence (Power BI):**
+   * Connected Power Query to both the Gold Data Warehouse and the ML Results Schema.
+   * Built star-schema data models and custom DAX measures to power a 6-page interactive report.
 
 ---
+
+## 📊 Dashboard Showcase
+
+### 1. Global Overview (1998–2024)
+Tracks core planetary indicators including **2024 Temperature Anomaly (+0.72°C)**, **Greenhouse Gas Emissions (54K Mt CO₂e)**, **Sea Level Rise (+259 mm)**, **Arctic Sea Ice Minimum (4.35M km²)**, and global forest area decline.
+
+![Global Overview Dashboard](assets/dashboard_overview.png)
+
+### 2. Emitters Landscape
+Analyzes country-level responsibility across top total emitters, per-capita emitters, cumulative historical emissions since 1750, and emission shares across World Bank income groups.
+
+![Emitters Landscape Dashboard](assets/dashboard_emitters.png)
+
+### 3. Beyond Emissions: Country Profiles (ML Integration)
+Visualizes the 4 Machine Learning country clusters across a global map alongside median metrics for CO₂ per person, renewable energy share, and ND-GAIN climate vulnerability scores.
+
+![Country Profiles Dashboard](assets/dashboard_ml_profiles.png)
+
+---
+
+## 📂 Repository Structure
+
+```text
+Climate_Scope/
+├── assets/                   # Images used in README (infographic, workflow, dashboards)
+├── Climate_ML_PrePowerBI/    # Python scripts for data preprocessing & ML clustering
+├── Climate_Project_5_Pages/  # Power BI report files (.pbix) & assets
+├── source/                   # Data warehouse scripts & source files
+└── README.md                 # Project documentation
