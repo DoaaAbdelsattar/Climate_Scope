@@ -1,6 +1,6 @@
 # 🌍 Climate Scope — Global Warming Analytics
 
-![Climate Scope Infographic](Climate_ML_PrePowerBI/assets/infographic.png.png)
+![Climate Scope Infographic](Climate_ML_PrePowerBI/assets/infographic.png.png.png)
 
 ## 📌 Project Overview
 **Climate Scope** is an end-to-end Data Analytics and Machine Learning project developed under the **Digital Egypt Pioneers Initiative (DEPI) — Professional Data Analysis Track**. It transforms 13 raw global climate CSV datasets into a structured three-layer Data Warehouse, predictive country profiles using Machine Learning, and interactive Power BI dashboards covering global climate indicators from **1998 to 2024**.
