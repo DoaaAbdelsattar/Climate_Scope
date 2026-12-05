@@ -23,9 +23,21 @@
    * Froze predictions as a snapshot and stored outputs in a dedicated **Results Schema** separate from the main warehouse.
 4. **Business Intelligence (Power BI):**
    * Connected Power Query to both the Gold Data Warehouse and the ML Results Schema.
-   * Built star-schema data models and custom DAX measures to power a 6-page interactive report.
+   * Built star-schema data models and custom DAX measures to power a 8-page interactive report.
 
 ---
+## 📊 Dashboards at a glance
+
+| # | Page | Questions it answers |
+|---|------|----------------------|
+| 1 | **Global Overview** | Is the planet warming? Is sea level rising? Is Arctic ice shrinking? Are we losing forest? Which gases drive emissions? |
+| 2 | **Emitters Landscape** | Who emits most in total, per person and cumulatively since 1750? Do richer countries emit more? |
+| 3 | **Sources** | Which sectors and electricity sources drive emissions? Do cleaner grids emit less per person? |
+| 4 | **Highest & lowest country** | How do the extremes behave: sectors, power mix, forest, disaster deaths, share of world CO₂? |
+| 5 | **Country progress** | Which countries cut or increased emissions between two years, and how widespread is the change? |
+| 6 | **Country transition** | Do GDP, total CO₂, renewable share and CO₂ per person move together? |
+| 7 | **Beyond the ranking** | Which of the 4 ML profiles does each country belong to? |
+| 8 | **Insights & Recommendations** | Key findings and what to do next. |
 
 ## 📊 Dashboard Showcase
 
@@ -45,6 +57,26 @@ Visualizes the 4 Machine Learning country clusters across a global map alongside
 ![Country Profiles Dashboard](Climate_ML_PrePowerBI/assets/dashboard_ml_profiles.png.png)
 
 ---
+## 💡 Key Findings
+
+1. **The planet's vital signs move together:** 2024 is the hottest year in the series (+0.72°C), sea level is up, Arctic ice is down, forest cover slid from about 32.5% to 31.1%.
+2. **"Biggest emitter" depends on the lens:** total, per-person and cumulative rankings differ, and China overtakes the US in total emissions over time.
+3. **Energy and the power grid are the main lever:** energy is 76.65% of emissions and electricity is still 63.62% fossil.
+4. **Low emitters are the least prepared:** the lowest-emitting profile (0.28 t per person) also has the lowest ND-GAIN score (36.10).
+5. **One policy does not fit all:** 4 profiles, with median CO₂ per person from 0.28 t to 7.87 t (ARI 0.918, Silhouette 0.252).
+6. **Progress is uneven:** 2020–2024, 38 countries cut CO₂ per person by more than 5% while 46 increased by more than 5% (median +0.7%).
+
+## ✅ Recommendations
+
+1. Prioritise by the right metric (total, per person, cumulative) and report them side by side.
+2. Decarbonise electricity first: replace coal and gas with solar and wind.
+3. Tailor action to each country profile, use profiles as guides and avoid uniform targets.
+4. Monitor decoupling and learn from leaders (for example the US: GDP +132.3% with total CO₂ −4.4% since 1990).
+5. Fund adaptation where readiness is lowest, even when emissions are tiny.
+6. Close data gaps (29 excluded countries), refresh annually and add forward-looking scenarios.
+
+> Findings describe historical observations, not forecasts, and show associations, not causation. The ±5% band on Country progress is a display threshold, not a statistical test. Figures reflect the default slicer settings and change with filters or after a refresh.
+
 
 ## 📂 Repository Structure
 

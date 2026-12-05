@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "2a2a069dca03de868890",
   "position": {
-    "x": 1632.6086956521738,
+    "x": 1646,
     "y": 150,
     "z": 12000,
-    "height": 131.11111111111111,
-    "width": 251.11111111111111,
+    "height": 132,
+    "width": 238,
     "tabOrder": 12000
   },
   "visual": {
@@ -351,5 +351,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "22fb845317cc00fa46f5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Carbon Intensity"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
