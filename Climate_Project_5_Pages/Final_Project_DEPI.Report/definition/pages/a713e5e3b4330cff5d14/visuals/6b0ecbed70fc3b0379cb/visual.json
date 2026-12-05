@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "6b0ecbed70fc3b0379cb",
   "position": {
     "x": 32.608695652173914,
@@ -185,8 +185,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#3B7BB7'"
+                    "ThemeDataColor": {
+                      "ColorId": 7,
+                      "Percent": -0.25
                     }
                   }
                 }

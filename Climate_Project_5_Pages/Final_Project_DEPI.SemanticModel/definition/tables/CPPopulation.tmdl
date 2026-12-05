@@ -1,0 +1,21 @@
+table CPPopulation
+	lineageTag: 69b1e546-79cc-4e37-af38-0e40fca0d7b9
+
+	column 'Population Filter'
+		dataType: string
+		lineageTag: eafb8bca-8b9b-426b-b5ef-c5bad2715d16
+		summarizeBy: none
+		sourceColumn: [Population Filter]
+		sortByColumn: MinPopulation
+
+	column MinPopulation
+		dataType: int64
+		formatString: 0
+		lineageTag: 49667d36-bff8-475f-81fb-eb4a80c1f924
+		summarizeBy: none
+		sourceColumn: [MinPopulation]
+
+	partition CPPopulation = calculated
+		mode: import
+		source = DATATABLE ( "Population Filter", STRING, "MinPopulation", INTEGER, { { "1 million+", 1000000 }, { "5 million+", 5000000 }, { "All countries", 0 } } )
+

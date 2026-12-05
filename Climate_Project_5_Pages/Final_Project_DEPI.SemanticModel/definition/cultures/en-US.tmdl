@@ -12725,6 +12725,341 @@ cultureInfo en-US
 			        }
 			      },
 			      "State": "Generated"
+			    },
+			    "cpmeasures.cp_band_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CPMeasures",
+			          "ConceptualProperty": "CP Band Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Share of countries": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cpmeasures.cp_band_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CPMeasures",
+			          "ConceptualProperty": "CP Band Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Countries": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cpmeasures.cp_renewables_pp": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CPMeasures",
+			          "ConceptualProperty": "CP Renewables PP"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Renewable share change (pp)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cpmeasures.cp_co2_change": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CPMeasures",
+			          "ConceptualProperty": "CP CO2 Change"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CO₂ change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cpmeasures.cp_start_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CPMeasures",
+			          "ConceptualProperty": "CP Start Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Start": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cpmeasures.cp_end_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CPMeasures",
+			          "ConceptualProperty": "CP End Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "End": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cpmeasures.cp_indexed_trend": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CPMeasures",
+			          "ConceptualProperty": "CP Indexed Trend"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Selected country": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cpmeasures.cp_baseline_100": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CPMeasures",
+			          "ConceptualProperty": "CP Baseline 100"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Starting year = 100": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cpband.band": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CPBand",
+			          "ConceptualProperty": "Band"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Group": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ctcountry.countryname": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CTCountry",
+			          "ConceptualProperty": "CountryName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Country": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ctmeasures.ct_gdp_index": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CTMeasures",
+			          "ConceptualProperty": "CT GDP Index"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Real GDP": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ctmeasures.ct_co2_index": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CTMeasures",
+			          "ConceptualProperty": "CT CO2 Index"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total CO₂": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ctmeasures.ct_renewables_index": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CTMeasures",
+			          "ConceptualProperty": "CT Renewables Index"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Renewable electricity share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ctmeasures.ct_co2_per_person_index": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CTMeasures",
+			          "ConceptualProperty": "CT CO2 Per Person Index"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CO₂ per person": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.weather_disaster_deaths_selected": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Weather Disaster Deaths (Selected)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reported deaths": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {

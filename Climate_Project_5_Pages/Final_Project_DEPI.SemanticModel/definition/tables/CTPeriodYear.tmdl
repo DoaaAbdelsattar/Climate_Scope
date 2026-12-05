@@ -1,0 +1,13 @@
+table CTPeriodYear
+	lineageTag: eb46476f-b8aa-4c55-84de-8a4494a44dde
+
+	column YearKey
+		dataType: int64
+		lineageTag: d479ba84-03e8-48fa-81aa-93b571e657c7
+		summarizeBy: none
+		sourceColumn: [YearKey]
+
+	partition CTPeriodYear = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( FILTER ( FactCountryYear, FactCountryYear[YearKey] >= 1990 && NOT ISBLANK ( FactCountryYear[TerritorialCO2Mt] ) ), "YearKey", FactCountryYear[YearKey] ) )
+

@@ -1,0 +1,238 @@
+table CTMeasures
+	lineageTag: 27b0ef62-026a-42bb-95a7-746108e514c3
+
+	measure 'CT Start Year' = MINX ( ALLSELECTED ( CTPeriodYear[YearKey] ), CTPeriodYear[YearKey] )
+		formatString: 0
+		displayFolder: Country transition
+		lineageTag: 388c17ea-0a31-4409-8e73-3fc8dc4c0551
+
+	measure 'CT End Year' = MAXX ( ALLSELECTED ( CTPeriodYear[YearKey] ), CTPeriodYear[YearKey] )
+		formatString: 0
+		displayFolder: Country transition
+		lineageTag: d2f6563d-4a26-43e1-96c9-5f319fec752d
+
+	measure 'CT GDP' =
+			VAR iso = SELECTEDVALUE ( CTCountry[ISO3] )
+			VAR y = SELECTEDVALUE ( CTPeriodYear[YearKey] )
+			RETURN IF ( NOT ISBLANK ( iso ) && NOT ISBLANK ( y ),
+			    CALCULATE ( SUM ( FactCountryYear[GDP2021PPP] ), REMOVEFILTERS ( DimCountry ), REMOVEFILTERS ( DimYear ),
+			        REMOVEFILTERS ( FactCountryYear[YearKey] ), TREATAS ( { iso }, DimCountry[ISO3] ),
+			        TREATAS ( { y }, FactCountryYear[YearKey] ) ) )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: dd21af95-207d-44ef-bb4d-6946c18f03c1
+
+	measure 'CT GDP Start' =
+			VAR y = [CT Start Year]
+			RETURN CALCULATE ( [CT GDP], REMOVEFILTERS ( CTPeriodYear ), TREATAS ( { y }, CTPeriodYear[YearKey] ) )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: 61f33a5e-047c-4539-91c7-41cb40e29f94
+
+	measure 'CT GDP End' =
+			VAR y = [CT End Year]
+			RETURN CALCULATE ( [CT GDP], REMOVEFILTERS ( CTPeriodYear ), TREATAS ( { y }, CTPeriodYear[YearKey] ) )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: 0619a8ee-2d14-4f95-baed-d0aea57e5241
+
+	measure 'CT GDP Index' =
+			VAR b = [CT GDP Start]
+			VAR v = [CT GDP]
+			RETURN IF ( NOT ISBLANK ( b ) && b > 0 && NOT ISBLANK ( v ) && v >= 0, DIVIDE ( v, b ) * 100 )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: 68db36cb-673b-4b25-8c06-fe387011e05e
+
+	measure 'CT GDP Change' =
+			VAR b = [CT GDP Start]
+			VAR e = [CT GDP End]
+			RETURN IF ( NOT ISBLANK ( b ) && b > 0 && NOT ISBLANK ( e ), DIVIDE ( e - b, b ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Country transition
+		lineageTag: fe973a83-019e-4f8b-a6e2-7cf461399798
+
+	measure 'CT GDP Endpoints' =
+			VAR b = [CT GDP Start]
+			VAR e = [CT GDP End]
+			RETURN IF ( ISBLANK ( b ) || ISBLANK ( e ), "Missing endpoint data",
+			 FORMAT ( b/1000000000, "#,0.0" ) & "  →  " & FORMAT ( e/1000000000, "#,0.0" ) )
+		displayFolder: Country transition
+		lineageTag: ce71e0d2-3ace-477e-af08-9b2f84f1e1a0
+
+	measure 'CT CO2' =
+			VAR iso = SELECTEDVALUE ( CTCountry[ISO3] )
+			VAR y = SELECTEDVALUE ( CTPeriodYear[YearKey] )
+			RETURN IF ( NOT ISBLANK ( iso ) && NOT ISBLANK ( y ),
+			    CALCULATE ( SUM ( FactCountryYear[TerritorialCO2Mt] ), REMOVEFILTERS ( DimCountry ), REMOVEFILTERS ( DimYear ),
+			        REMOVEFILTERS ( FactCountryYear[YearKey] ), TREATAS ( { iso }, DimCountry[ISO3] ),
+			        TREATAS ( { y }, FactCountryYear[YearKey] ) ) )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: 0ce6bb63-9135-4455-92c3-c946c0c53508
+
+	measure 'CT CO2 Start' =
+			VAR y = [CT Start Year]
+			RETURN CALCULATE ( [CT CO2], REMOVEFILTERS ( CTPeriodYear ), TREATAS ( { y }, CTPeriodYear[YearKey] ) )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: f0142b76-8871-45be-9d2d-ffdcb671246f
+
+	measure 'CT CO2 End' =
+			VAR y = [CT End Year]
+			RETURN CALCULATE ( [CT CO2], REMOVEFILTERS ( CTPeriodYear ), TREATAS ( { y }, CTPeriodYear[YearKey] ) )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: ad1b3df9-a97c-45df-a3ed-8884a4d55ba5
+
+	measure 'CT CO2 Index' =
+			VAR b = [CT CO2 Start]
+			VAR v = [CT CO2]
+			RETURN IF ( NOT ISBLANK ( b ) && b > 0 && NOT ISBLANK ( v ) && v >= 0, DIVIDE ( v, b ) * 100 )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: 8977b3dc-a480-41b8-81fb-1cd32698322e
+
+	measure 'CT CO2 Change' =
+			VAR b = [CT CO2 Start]
+			VAR e = [CT CO2 End]
+			RETURN IF ( NOT ISBLANK ( b ) && b > 0 && NOT ISBLANK ( e ), DIVIDE ( e - b, b ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Country transition
+		lineageTag: 01579e27-2d66-4a16-8d46-0ee1f2c24e44
+
+	measure 'CT CO2 Endpoints' =
+			VAR b = [CT CO2 Start]
+			VAR e = [CT CO2 End]
+			RETURN IF ( ISBLANK ( b ) || ISBLANK ( e ), "Missing endpoint data",
+			 FORMAT ( b, "#,0.0" ) & "  →  " & FORMAT ( e, "#,0.0" ) )
+		displayFolder: Country transition
+		lineageTag: d59cc8bf-b2ec-4a29-aead-e2add25ea130
+
+	measure 'CT Renewables' =
+			VAR iso = SELECTEDVALUE ( CTCountry[ISO3] )
+			VAR y = SELECTEDVALUE ( CTPeriodYear[YearKey] )
+			RETURN IF ( NOT ISBLANK ( iso ) && NOT ISBLANK ( y ),
+			    CALCULATE ( MAX ( FactCountryYear[RenewablesElectricityPct] ), REMOVEFILTERS ( DimCountry ), REMOVEFILTERS ( DimYear ),
+			        REMOVEFILTERS ( FactCountryYear[YearKey] ), TREATAS ( { iso }, DimCountry[ISO3] ),
+			        TREATAS ( { y }, FactCountryYear[YearKey] ) ) )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: 43479c60-a4f8-4912-b0f2-e420e6420d59
+
+	measure 'CT Renewables Start' =
+			VAR y = [CT Start Year]
+			RETURN CALCULATE ( [CT Renewables], REMOVEFILTERS ( CTPeriodYear ), TREATAS ( { y }, CTPeriodYear[YearKey] ) )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: 5ef4ad28-2545-446a-9f84-f42095729091
+
+	measure 'CT Renewables End' =
+			VAR y = [CT End Year]
+			RETURN CALCULATE ( [CT Renewables], REMOVEFILTERS ( CTPeriodYear ), TREATAS ( { y }, CTPeriodYear[YearKey] ) )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: 5310bade-8a2d-4cc5-a2de-91ae52712085
+
+	measure 'CT Renewables Index' =
+			VAR b = [CT Renewables Start]
+			VAR v = [CT Renewables]
+			RETURN IF ( NOT ISBLANK ( b ) && b > 0 && NOT ISBLANK ( v ) && v >= 0, DIVIDE ( v, b ) * 100 )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: 38e0d37c-1988-4639-a731-cfee1d814c7d
+
+	measure 'CT Renewables Change' =
+			VAR b = [CT Renewables Start]
+			VAR e = [CT Renewables End]
+			RETURN IF ( NOT ISBLANK ( b ) && b > 0 && NOT ISBLANK ( e ), DIVIDE ( e - b, b ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Country transition
+		lineageTag: 4d7d3991-3827-4006-a540-152a3a579547
+
+	measure 'CT Renewables Endpoints' =
+			VAR b = [CT Renewables Start]
+			VAR e = [CT Renewables End]
+			RETURN IF ( ISBLANK ( b ) || ISBLANK ( e ), "Missing endpoint data",
+			 FORMAT ( b, "0.0" ) & "  →  " & FORMAT ( e, "0.0" ) )
+		displayFolder: Country transition
+		lineageTag: de9d72fd-9e80-46c7-91c3-1c2b4485516e
+
+	measure 'CT CO2 Per Person' =
+			VAR iso = SELECTEDVALUE ( CTCountry[ISO3] )
+			VAR y = SELECTEDVALUE ( CTPeriodYear[YearKey] )
+			RETURN IF ( NOT ISBLANK ( iso ) && NOT ISBLANK ( y ),
+			    CALCULATE ( DIVIDE ( SUM ( FactCountryYear[TerritorialCO2Mt] ) * 1000000, SUM ( FactCountryYear[Population] ) ), REMOVEFILTERS ( DimCountry ), REMOVEFILTERS ( DimYear ),
+			        REMOVEFILTERS ( FactCountryYear[YearKey] ), TREATAS ( { iso }, DimCountry[ISO3] ),
+			        TREATAS ( { y }, FactCountryYear[YearKey] ) ) )
+		formatString: 0.00
+		displayFolder: Country transition
+		lineageTag: 99311472-1efb-4b80-ad7e-3bea1001960a
+
+	measure 'CT CO2 Per Person Start' =
+			VAR y = [CT Start Year]
+			RETURN CALCULATE ( [CT CO2 Per Person], REMOVEFILTERS ( CTPeriodYear ), TREATAS ( { y }, CTPeriodYear[YearKey] ) )
+		formatString: 0.00
+		displayFolder: Country transition
+		lineageTag: b18f2b6c-e8d1-4aab-b887-ec1313a6dbbc
+
+	measure 'CT CO2 Per Person End' =
+			VAR y = [CT End Year]
+			RETURN CALCULATE ( [CT CO2 Per Person], REMOVEFILTERS ( CTPeriodYear ), TREATAS ( { y }, CTPeriodYear[YearKey] ) )
+		formatString: 0.00
+		displayFolder: Country transition
+		lineageTag: bb07832b-44ce-4da1-9620-7a4e41193529
+
+	measure 'CT CO2 Per Person Index' =
+			VAR b = [CT CO2 Per Person Start]
+			VAR v = [CT CO2 Per Person]
+			RETURN IF ( NOT ISBLANK ( b ) && b > 0 && NOT ISBLANK ( v ) && v >= 0, DIVIDE ( v, b ) * 100 )
+		formatString: 0.0
+		displayFolder: Country transition
+		lineageTag: 5ae1617d-dc91-4f07-a766-2c4273718445
+
+	measure 'CT CO2 Per Person Change' =
+			VAR b = [CT CO2 Per Person Start]
+			VAR e = [CT CO2 Per Person End]
+			RETURN IF ( NOT ISBLANK ( b ) && b > 0 && NOT ISBLANK ( e ), DIVIDE ( e - b, b ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Country transition
+		lineageTag: db62f83e-428a-4917-9196-dadd54a758bf
+
+	measure 'CT CO2 Per Person Endpoints' =
+			VAR b = [CT CO2 Per Person Start]
+			VAR e = [CT CO2 Per Person End]
+			RETURN IF ( ISBLANK ( b ) || ISBLANK ( e ), "Missing endpoint data",
+			 FORMAT ( b, "0.00" ) & "  →  " & FORMAT ( e, "0.00" ) )
+		displayFolder: Country transition
+		lineageTag: fc16447b-f4ab-4029-942d-038933cd5e13
+
+	measure 'CT Renewables PP' =
+			VAR b = [CT Renewables Start]
+			VAR e = [CT Renewables End]
+			RETURN IF ( NOT ISBLANK ( b ) && NOT ISBLANK ( e ), e - b )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Country transition
+		lineageTag: 33ec9f17-a2b9-40da-a771-36843805078a
+
+	measure 'CT Selection Label' = SELECTEDVALUE ( CTCountry[CountryName], "Select one country" ) & " | " & FORMAT ( [CT Start Year], "0" ) & "–" & FORMAT ( [CT End Year], "0" )
+		displayFolder: Country transition
+		lineageTag: 2eacb508-20a2-4174-89f8-0099deb3837f
+
+	measure 'CT Data Status' =
+			VAR n = INT ( ISBLANK ( [CT GDP Start] ) || [CT GDP Start] <= 0 ) + INT ( ISBLANK ( [CT CO2 Start] ) || [CT CO2 Start] <= 0 ) + INT ( ISBLANK ( [CT Renewables Start] ) || [CT Renewables Start] <= 0 ) + INT ( ISBLANK ( [CT CO2 Per Person Start] ) || [CT CO2 Per Person Start] <= 0 )
+			RETURN IF ( NOT HASONEVALUE ( CTCountry[ISO3] ), "Select one country to compare its indicators", IF ( n > 0, "Missing or zero starting values: affected indexed series are blank", "Starting year = 100 | Renewables line represents electricity share" ) )
+		displayFolder: Country transition
+		lineageTag: c6276bb2-d2f4-4f3c-8d94-66caf4eb291c
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 408f1b8e-f49c-4853-b317-577c898a5334
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition CTMeasures = calculated
+		mode: import
+		source = { BLANK () }
+

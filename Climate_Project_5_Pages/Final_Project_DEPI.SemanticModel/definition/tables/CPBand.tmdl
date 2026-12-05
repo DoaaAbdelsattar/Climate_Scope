@@ -1,0 +1,21 @@
+table CPBand
+	lineageTag: 0c0528d7-adc7-4791-a778-7a9cc0cbd190
+
+	column Band
+		dataType: string
+		lineageTag: 9583c541-1e33-4eb4-9c7b-fe1473808f8f
+		summarizeBy: none
+		sourceColumn: [Band]
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: de521a8d-0583-4458-ae25-7a3bf971642a
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	partition CPBand = calculated
+		mode: import
+		source = DATATABLE ( "Band", STRING, "Order", INTEGER, { { "Reduction", 1 }, { "Within ±5%", 2 }, { "Increase", 3 } } )
+

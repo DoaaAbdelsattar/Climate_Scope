@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "a88ab32e7f6e5765925e",
   "position": {
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 123.91304347826086,
-    "width": 1919.5652173913043,
+    "height": 95.930504889923483,
+    "width": 1920.3542887964684,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "                                        Emitters landscape: who is responsible?",
+                    "value": "Emitters landscape: who is responsible?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Georgia",
@@ -27,21 +27,19 @@
                       "color": "#ffffff"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "center"
+                ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "                                                                                                            CO₂ emissions by country, 1998–2024  ·  Ranking Year controls rankings; Trend period controls the trend only",
+                    "value": " CO₂ emissions by country, 1998–2024  ·  Ranking Year controls rankings; Trend period controls the trend only",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
                       "color": "#c9d1d8"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "center"
+                ]
               }
             ]
           }
@@ -64,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#313832'"
+                      "Value": "'#3B6F43'"
                     }
                   }
                 }

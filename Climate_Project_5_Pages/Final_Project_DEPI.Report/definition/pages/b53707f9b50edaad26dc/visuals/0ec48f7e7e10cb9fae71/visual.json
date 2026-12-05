@@ -42,12 +42,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Deaths by Type (Sel)"
+                  "Property": "Weather Disaster Deaths (Selected)"
                 }
               },
-              "queryRef": "_Measures.Deaths by Type (Sel)",
-              "nativeQueryRef": "Deaths by Type ",
-              "displayName": "Deaths by Type "
+              "queryRef": "_Measures.Weather Disaster Deaths (Selected)",
+              "nativeQueryRef": "Weather Disaster Deaths (Selected)",
+              "displayName": "Reported deaths"
             }
           ]
         }
@@ -56,16 +56,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Measures"
+                    "Entity": "DimYear"
                   }
                 },
-                "Property": "CO2_PerCapita_T"
+                "Property": "YearKey"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -275,7 +275,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Disaster deaths'"
+                  "Value": "'Weather-related disaster deaths'"
                 }
               }
             },
@@ -327,21 +327,21 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tonnes of CO₂ per person, by World Bank income group'"
+                  "Value": "'Floods, droughts, storms, extreme temperatures | Reported deaths'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -360,13 +360,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'center'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
                 }
               }
             }

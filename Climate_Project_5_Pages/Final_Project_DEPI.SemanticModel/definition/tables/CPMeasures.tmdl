@@ -1,0 +1,363 @@
+table CPMeasures
+	lineageTag: beab6bc1-f290-4201-b970-fdbfa9ef26a7
+
+	measure 'CP Start Year Raw' = COALESCE ( SELECTEDVALUE ( CPStartYear[Start Year] ), 2013 )
+		formatString: 0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: df61b94c-48ef-4514-b867-c10537510d50
+
+	measure 'CP End Year Raw' = COALESCE ( SELECTEDVALUE ( CPEndYear[End Year] ), 2023 )
+		formatString: 0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: 694cecb8-7fde-4c1a-a37e-f490ed20fae7
+
+	measure 'CP End Year' =
+			VAR s = [CP Start Year Raw]
+			VAR e = [CP End Year Raw]
+			VAR mx = MAXX ( ALL ( CPEndYear ), CPEndYear[End Year] )
+			RETURN IF ( e > s, e, MIN ( s + 1, mx ) )
+		formatString: 0
+		displayFolder: Country progress
+		lineageTag: 7c2378cb-017e-40e3-baea-b007e28aef4d
+
+	measure 'CP Start Year' =
+			VAR s = [CP Start Year Raw]
+			VAR e = [CP End Year]
+			RETURN IF ( e > s, s, e - 1 )
+		formatString: 0
+		displayFolder: Country progress
+		lineageTag: e7d431c2-4e08-44ab-9d92-85eb6cdace6a
+
+	measure 'CP Metric Key' = SELECTEDVALUE ( CPMetric[MetricKey], "PerPerson" )
+		isHidden
+		displayFolder: Country progress
+		lineageTag: ef3f89f3-a42a-4fe6-8440-72b928a961ed
+
+	measure 'CP Units Label' = IF ( [CP Metric Key] = "PerPerson", "Tonnes of CO₂ per person", "Million tonnes of CO₂" )
+		displayFolder: Country progress
+		lineageTag: 5e05d48f-fff8-4275-a7e8-eac4f9021017
+
+	measure 'CP Population Min' = COALESCE ( SELECTEDVALUE ( CPPopulation[MinPopulation] ), 1000000 )
+		formatString: 0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: 50cb1e7d-0d93-4b71-bde6-70c6935fce75
+
+	measure 'CP Selected ISO3' = COALESCE ( SELECTEDVALUE ( CPCountry[ISO3] ), "CHN" )
+		isHidden
+		displayFolder: Country progress
+		lineageTag: e188378e-ec25-4db4-86e5-31f05961fec1
+
+	measure 'CP Metric Value' =
+			IF (
+			    [CP Metric Key] = "PerPerson",
+			    DIVIDE ( SUM ( FactCountryYear[TerritorialCO2Mt] ) * 1000000, SUM ( FactCountryYear[Population] ) ),
+			    SUM ( FactCountryYear[TerritorialCO2Mt] )
+			)
+		formatString: 0.00
+		isHidden
+		displayFolder: Country progress
+		lineageTag: e68186c9-fedf-4d0c-9986-2897f7f9ae8c
+
+	measure 'CP Start Value' =
+			VAR y = [CP Start Year]
+			RETURN CALCULATE ( [CP Metric Value], REMOVEFILTERS ( DimYear ), REMOVEFILTERS ( FactCountryYear[YearKey] ), TREATAS ( { y }, FactCountryYear[YearKey] ) )
+		displayFolder: Country progress
+		lineageTag: 59019090-6e83-43bf-a5da-ce8b4fd676c1
+
+		formatStringDefinition = IF ( [CP Metric Key] = "PerPerson", "0.00", "#,0.0" )
+
+	measure 'CP End Value' =
+			VAR y = [CP End Year]
+			RETURN CALCULATE ( [CP Metric Value], REMOVEFILTERS ( DimYear ), REMOVEFILTERS ( FactCountryYear[YearKey] ), TREATAS ( { y }, FactCountryYear[YearKey] ) )
+		displayFolder: Country progress
+		lineageTag: 76862ec9-d439-45d1-b492-e897854b0a70
+
+		formatStringDefinition = IF ( [CP Metric Key] = "PerPerson", "0.00", "#,0.0" )
+
+	measure 'CP End Population' =
+			VAR y = [CP End Year]
+			RETURN CALCULATE ( SUM ( FactCountryYear[Population] ), REMOVEFILTERS ( DimYear ), REMOVEFILTERS ( FactCountryYear[YearKey] ), TREATAS ( { y }, FactCountryYear[YearKey] ) )
+		formatString: #,0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: 220c5a3b-6326-487a-a344-23079335713c
+
+	measure 'CP Is Country' = IF ( SELECTEDVALUE ( DimCountry[EntityType] ) = "Country", 1 )
+		formatString: 0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: fad493ab-4ddf-44cd-ab06-0daaade65d99
+
+	measure 'CP Passes Population' =
+			IF (
+			    [CP Is Country] = 1
+			        && NOT ISBLANK ( [CP End Population] )
+			        && [CP End Population] > 0
+			        && [CP End Population] >= [CP Population Min],
+			    1
+			)
+		formatString: 0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: fe1fbac6-f649-4d4c-b03f-6b507112c2e9
+
+	measure 'CP Eligible' =
+			IF (
+			    [CP Passes Population] = 1
+			        && NOT ISBLANK ( [CP Start Value] )
+			        && [CP Start Value] > 0
+			        && NOT ISBLANK ( [CP End Value] )
+			        && [CP End Value] >= 0,
+			    1
+			)
+		formatString: 0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: 96014892-b2eb-4cef-9646-26a83b47e8d7
+
+	measure 'CP CO2 Change' = IF ( [CP Eligible] = 1, DIVIDE ( [CP End Value], [CP Start Value] ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Country progress
+		lineageTag: 8842defb-d296-4458-9600-f5468364c9b9
+
+	measure 'CP Compared' = SUMX ( VALUES ( DimCountry[ISO3] ), IF ( NOT ISBLANK ( [CP CO2 Change] ), 1, 0 ) )
+		formatString: 0
+		displayFolder: Country progress
+		lineageTag: 64f0b4e6-2b1d-4bf6-9e1d-5e5e07f5a1ac
+
+	measure 'CP Passing Population' = SUMX ( VALUES ( DimCountry[ISO3] ), IF ( [CP Passes Population] = 1, 1, 0 ) )
+		formatString: 0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: 0a6d7b5b-6b7a-401a-9c70-defdae7c253c
+
+	measure 'CP Excluded Text' = ( [CP Passing Population] - [CP Compared] ) & " excluded after population filter"
+		isHidden
+		displayFolder: Country progress
+		lineageTag: cda8327b-f0dd-4a4b-8649-54e808817766
+
+	measure 'CP Reduced' =
+			SUMX (
+			    VALUES ( DimCountry[ISO3] ),
+			    VAR c = [CP CO2 Change]
+			    RETURN IF ( NOT ISBLANK ( c ) && c < -0.05, 1, 0 )
+			)
+		formatString: 0
+		displayFolder: Country progress
+		lineageTag: 4bf6c288-7c73-4ab3-b9ad-27ac8ea6c2ab
+
+	measure 'CP Increased' =
+			SUMX (
+			    VALUES ( DimCountry[ISO3] ),
+			    VAR c = [CP CO2 Change]
+			    RETURN IF ( NOT ISBLANK ( c ) && c > 0.05, 1, 0 )
+			)
+		formatString: 0
+		displayFolder: Country progress
+		lineageTag: 1069c8fb-636b-465e-9d2f-07f30ab94334
+
+	measure 'CP Stable' = [CP Compared] - [CP Reduced] - [CP Increased]
+		formatString: 0
+		displayFolder: Country progress
+		lineageTag: c3d7c784-e3e2-4abb-83da-065b51d04cad
+
+	measure 'CP Median Change' =
+			MEDIANX (
+			    FILTER ( VALUES ( DimCountry[ISO3] ), NOT ISBLANK ( [CP CO2 Change] ) ),
+			    [CP CO2 Change]
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Country progress
+		lineageTag: fdfed2b0-48ce-4b4a-b7b7-41fa297088b1
+
+	measure 'CP Reduction Size' =
+			VAR c = [CP CO2 Change]
+			RETURN IF ( NOT ISBLANK ( c ) && c < 0, -c )
+		formatString: -0.0%;-0.0%;0.0%
+		displayFolder: Country progress
+		lineageTag: 39eb1eb9-420a-47b5-9aa4-4fd2baa2736a
+
+	measure 'CP Increase Size' =
+			VAR c = [CP CO2 Change]
+			RETURN IF ( NOT ISBLANK ( c ) && c > 0, c )
+		formatString: +0.0%;+0.0%;0.0%
+		displayFolder: Country progress
+		lineageTag: 0a00641f-6359-4a4c-821e-61265939a50d
+
+	measure 'CP Reduction Rank' =
+			IF (
+			    NOT ISBLANK ( [CP Reduction Size] ),
+			    RANKX (
+			        FILTER ( ALL ( DimCountry[ISO3], DimCountry[CountryName] ), NOT ISBLANK ( [CP Reduction Size] ) ),
+			        [CP Reduction Size], , DESC, DENSE
+			    )
+			)
+		formatString: 0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: 88336799-9ac3-4cf4-8805-03ec7fd0e999
+
+	measure 'CP Increase Rank' =
+			IF (
+			    NOT ISBLANK ( [CP Increase Size] ),
+			    RANKX (
+			        FILTER ( ALL ( DimCountry[ISO3], DimCountry[CountryName] ), NOT ISBLANK ( [CP Increase Size] ) ),
+			        [CP Increase Size], , DESC, DENSE
+			    )
+			)
+		formatString: 0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: fa226d93-4091-4184-adf6-04cc30fe77ad
+
+	measure 'CP Band Count' =
+			VAR b = SELECTEDVALUE ( CPBand[Band] )
+			RETURN
+			    SUMX (
+			        VALUES ( DimCountry[ISO3] ),
+			        VAR c = [CP CO2 Change]
+			        RETURN
+			            IF (
+			                NOT ISBLANK ( c )
+			                    && (
+			                        ( b = "Reduction" && c < -0.05 )
+			                            || ( b = "Increase" && c > 0.05 )
+			                            || ( b = "Within ±5%" && c >= -0.05 && c <= 0.05 )
+			                    ),
+			                1,
+			                0
+			            )
+			    )
+		formatString: 0
+		displayFolder: Country progress
+		lineageTag: 50fda165-ddab-4100-a32d-e7aca158b050
+
+	measure 'CP Band Share' = DIVIDE ( [CP Band Count], [CP Compared] )
+		formatString: 0%
+		displayFolder: Country progress
+		lineageTag: bb090c10-77fc-47e5-9bdc-4770880ce0a0
+
+	measure 'CP Change Color' =
+			VAR c = [CP CO2 Change]
+			RETURN
+			    IF (
+			        ISBLANK ( c ), BLANK (),
+			        IF ( c < -0.05, "#728574", IF ( c > 0.05, "#A9313E", "#BC9B69" ) )
+			    )
+		isHidden
+		displayFolder: Country progress
+		lineageTag: 197868e3-0116-46d8-9f8c-ffefa6b95c11
+
+	measure 'CP Indexed Trend' =
+			VAR iso = [CP Selected ISO3]
+			VAR s = [CP Start Year]
+			VAR e = [CP End Year]
+			VAR y = SELECTEDVALUE ( DimYear[YearKey] )
+			VAR base =
+			    CALCULATE (
+			        [CP Metric Value],
+			        REMOVEFILTERS ( DimCountry ),
+			        TREATAS ( { iso }, DimCountry[ISO3] ),
+			        REMOVEFILTERS ( DimYear ),
+			        REMOVEFILTERS ( FactCountryYear[YearKey] ),
+			        TREATAS ( { s }, FactCountryYear[YearKey] )
+			    )
+			VAR v =
+			    CALCULATE (
+			        [CP Metric Value],
+			        REMOVEFILTERS ( DimCountry ),
+			        TREATAS ( { iso }, DimCountry[ISO3] )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( y ) && y >= s && y <= e
+			            && NOT ISBLANK ( base ) && base > 0
+			            && NOT ISBLANK ( v ),
+			        DIVIDE ( v, base ) * 100
+			    )
+		formatString: 0.0
+		displayFolder: Country progress
+		lineageTag: 879d2c0a-8939-4d17-8932-79812e198fd9
+
+	measure 'CP Baseline 100' = IF ( NOT ISBLANK ( [CP Indexed Trend] ), 100 )
+		formatString: 0
+		displayFolder: Country progress
+		lineageTag: f91d58e3-b689-48bd-9fa5-8c7b482d5247
+
+	measure 'CP Renewables Start' =
+			VAR y = [CP Start Year]
+			RETURN CALCULATE ( MAX ( FactCountryYear[RenewablesElectricityPct] ), REMOVEFILTERS ( DimYear ), REMOVEFILTERS ( FactCountryYear[YearKey] ), TREATAS ( { y }, FactCountryYear[YearKey] ) )
+		formatString: 0.0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: 93b6991c-b6fa-4fca-9c0d-9b607755d574
+
+	measure 'CP Renewables End' =
+			VAR y = [CP End Year]
+			RETURN CALCULATE ( MAX ( FactCountryYear[RenewablesElectricityPct] ), REMOVEFILTERS ( DimYear ), REMOVEFILTERS ( FactCountryYear[YearKey] ), TREATAS ( { y }, FactCountryYear[YearKey] ) )
+		formatString: 0.0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: 4ee10b33-8cf1-4da0-9604-b9f064ed50fc
+
+	measure 'CP Renewables PP' =
+			VAR s = [CP Renewables Start]
+			VAR e = [CP Renewables End]
+			RETURN IF ( NOT ISBLANK ( s ) && NOT ISBLANK ( e ) && NOT ISBLANK ( [CP CO2 Change] ), e - s )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Country progress
+		lineageTag: 320ce203-1bf8-4104-b6fb-4ea262bd891d
+
+	measure 'CP Change Rank Asc' =
+			IF (
+			    NOT ISBLANK ( [CP CO2 Change] ),
+			    RANKX (
+			        FILTER ( ALL ( DimCountry[ISO3], DimCountry[CountryName] ), NOT ISBLANK ( [CP CO2 Change] ) ),
+			        [CP CO2 Change], , ASC, SKIP
+			    )
+			)
+		formatString: 0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: 99ae5d97-5dbd-4936-b9ef-9d02f3fc4382
+
+	measure 'CP Show In Table' =
+			VAR c = [CP CO2 Change]
+			VAR r = [CP Change Rank Asc]
+			VAR n = CALCULATE ( [CP Compared], REMOVEFILTERS ( DimCountry ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( c )
+			            && (
+			                SELECTEDVALUE ( DimCountry[ISO3] ) = [CP Selected ISO3]
+			                    || r <= 2
+			                    || r > n - 2
+			            ),
+			        1
+			    )
+		formatString: 0
+		isHidden
+		displayFolder: Country progress
+		lineageTag: b05bc2a8-0b89-423e-9abd-a5773baf3103
+
+	measure 'CP Selection Label' =
+			[CP Units Label] & " | " & FORMAT ( [CP Start Year], "0" ) & "–" & FORMAT ( [CP End Year], "0" )
+			    & " | " & [CP Compared] & " countries compared, " & [CP Excluded Text]
+			    & IF ( [CP End Year Raw] <= [CP Start Year Raw], " | Ending year must be after the starting year: adjusted automatically", "" )
+		displayFolder: Country progress
+		lineageTag: b6ba718c-9154-4cd6-b75d-a7565b4567b0
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 09406441-25e3-4095-8937-a9e7cf2c2af4
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition CPMeasures = calculated
+		mode: import
+		source = { BLANK () }
+

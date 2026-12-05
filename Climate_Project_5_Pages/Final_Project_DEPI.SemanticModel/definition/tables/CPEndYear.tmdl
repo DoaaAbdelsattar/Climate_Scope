@@ -1,0 +1,14 @@
+table CPEndYear
+	lineageTag: 91bd8b27-6104-4855-a211-808a9dce4fa0
+
+	column 'End Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4edc3d95-a407-4f91-8a2d-e206d7e065e5
+		summarizeBy: none
+		sourceColumn: [End Year]
+
+	partition CPEndYear = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( DimYear, "End Year", DimYear[YearKey] ) )
+

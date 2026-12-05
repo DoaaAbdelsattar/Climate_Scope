@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "275c6c0ad5c800143b9c",
   "position": {
     "x": 1280.4371240181786,
     "y": 944.72587805710987,
-    "z": 12000,
+    "z": 11000,
     "height": 314.19129429689758,
     "width": 602.55864659678991,
-    "tabOrder": 12000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "barChart",
@@ -112,6 +112,23 @@
               "expr": {
                 "Literal": {
                   "Value": "'Georgia'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3B6F43'"
+                    }
+                  }
                 }
               }
             }

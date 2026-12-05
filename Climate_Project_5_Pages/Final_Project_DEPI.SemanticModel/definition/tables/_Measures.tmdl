@@ -438,6 +438,27 @@ table _Measures
 		displayFolder: Emitters trend
 		lineageTag: aa50282a-0ad3-48b3-9cfd-888e3375382a
 
+	measure 'Weather Disaster Deaths (Selected)' =
+			VAR SelectedCountryName = [Selected Country]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( SelectedCountryName ),
+			        CALCULATE (
+			            SUM ( FactCountryDisasterYear[ReportedDeaths] ),
+			            REMOVEFILTERS ( DimCountry ),
+			            TREATAS ( { SelectedCountryName }, DimCountry[CountryName] ),
+			            FILTER (
+			                ALL ( DimDisasterType ),
+			                DimDisasterType[IsReportedTotal] = FALSE ()
+			                    && DimDisasterType[DisasterTypeName]
+			                        IN { "Droughts", "Floods", "Storms", "Extreme temperatures" }
+			            )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Disaster chart fix
+		lineageTag: aab32403-efe2-42d5-a6c1-89b8afaa5fb4
+
 	column Column
 		isHidden
 		formatString: 0

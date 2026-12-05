@@ -93,16 +93,6 @@
     },
     {
       "source": "trend_period_year_slicer",
-      "target": "254705219aa4066fad1c",
-      "type": "NoFilter"
-    },
-    {
-      "source": "254705219aa4066fad1c",
-      "target": "trend_period_year_slicer",
-      "type": "NoFilter"
-    },
-    {
-      "source": "trend_period_year_slicer",
       "target": "f1f15542e1270e2732e6",
       "type": "DataFilter"
     },

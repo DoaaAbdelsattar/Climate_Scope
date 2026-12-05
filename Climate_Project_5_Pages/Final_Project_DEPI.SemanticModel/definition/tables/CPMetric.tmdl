@@ -1,0 +1,27 @@
+table CPMetric
+	lineageTag: e519f1f9-eac8-42e9-8fcb-13f13dfb4fc5
+
+	column Metric
+		dataType: string
+		lineageTag: 53365dca-b4dc-41e0-8f8e-fe4fec1a9efd
+		summarizeBy: none
+		sourceColumn: [Metric]
+		sortByColumn: Order
+
+	column MetricKey
+		dataType: string
+		lineageTag: b09f1bf4-23eb-4017-bc4d-aa7cdadacdcf
+		summarizeBy: none
+		sourceColumn: [MetricKey]
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: b11440fa-a1e9-464a-83fa-577a94c74ff4
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	partition CPMetric = calculated
+		mode: import
+		source = DATATABLE ( "Metric", STRING, "MetricKey", STRING, "Order", INTEGER, { { "CO₂ per person", "PerPerson", 1 }, { "Total territorial CO₂", "Total", 2 } } )
+

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "2a2d34b88155b9246d65",
   "position": {
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 121.73913043478261,
-    "width": 1919.5652173913043,
+    "height": 103.39300363911737,
+    "width": 1919.6634342329457,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "                                               Beyond emissions: how do countries compare?",
+                    "value": "Beyond emissions",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Georgia",
@@ -27,21 +27,19 @@
                       "color": "#ffffff"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "center"
+                ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "                                                                                       Country profiles across emissions, energy, warming and ND-GAIN | 2023",
+                    "value": " Country profiles across emissions, energy, warming and ND-GAIN | 2023",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
                       "color": "#c9d1d8"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "center"
+                ]
               }
             ]
           }
@@ -64,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#313832'"
+                      "Value": "'#3B6F43'"
                     }
                   }
                 }

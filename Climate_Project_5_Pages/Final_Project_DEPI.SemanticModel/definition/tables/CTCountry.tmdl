@@ -1,0 +1,19 @@
+table CTCountry
+	lineageTag: ca2fd18c-649c-4aae-aaf9-4bbf91783d54
+
+	column ISO3
+		dataType: string
+		lineageTag: 18c5b882-7e9e-485e-bf44-e0bb6bddd570
+		summarizeBy: none
+		sourceColumn: [ISO3]
+
+	column CountryName
+		dataType: string
+		lineageTag: b653c1bd-0009-4b2a-a203-3233895a91dc
+		summarizeBy: none
+		sourceColumn: [CountryName]
+
+	partition CTCountry = calculated
+		mode: import
+		source = SELECTCOLUMNS ( FILTER ( DimCountry, NOT ISBLANK ( DimCountry[ISO3] ) && DimCountry[EntityType] = "Country" ), "ISO3", DimCountry[ISO3], "CountryName", DimCountry[CountryName] )
+

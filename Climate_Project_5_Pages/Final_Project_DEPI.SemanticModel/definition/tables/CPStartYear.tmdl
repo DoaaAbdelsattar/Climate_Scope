@@ -1,0 +1,14 @@
+table CPStartYear
+	lineageTag: 307840a1-a8dc-4aef-b6be-0e4582d79bf7
+
+	column 'Start Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 25d5b301-9e8a-4796-911e-6e43381236b3
+		summarizeBy: none
+		sourceColumn: [Start Year]
+
+	partition CPStartYear = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( DimYear, "Start Year", DimYear[YearKey] ) )
+

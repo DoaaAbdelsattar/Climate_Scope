@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "7def6ca7aa2ffd937eab",
   "position": {
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 119.56521739130434,
-    "width": 1919.5652173913043,
+    "height": 95.930504889923483,
+    "width": 1920.3542887964684,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "                              Global warming: where do we stand?",
+                    "value": "Global warming: where do we stand?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Georgia",
@@ -27,21 +27,19 @@
                       "color": "#ffffff"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "center"
+                ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "                                   Global climate indicators, 1998–2024 ",
+                    "value": " Global climate indicators, 1998–2024 ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
                       "color": "#c9d1d8"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "center"
+                ]
               }
             ]
           }
@@ -64,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#313832'"
+                      "Value": "'#3B6F43'"
                     }
                   }
                 }

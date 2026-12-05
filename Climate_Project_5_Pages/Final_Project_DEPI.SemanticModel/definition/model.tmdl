@@ -39,6 +39,16 @@ ref table MLDimCountry
 ref table MLMeasures
 ref table MLProfileMetric
 ref table TrendPeriodYear
+ref table CTCountry
+ref table CTPeriodYear
+ref table CTMeasures
+ref table CPStartYear
+ref table CPEndYear
+ref table CPMetric
+ref table CPPopulation
+ref table CPBand
+ref table CPCountry
+ref table CPMeasures
 
 ref cultureInfo en-US
 

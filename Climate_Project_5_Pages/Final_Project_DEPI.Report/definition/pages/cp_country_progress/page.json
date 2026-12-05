@@ -1,0 +1,395 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "cp_country_progress",
+  "displayName": "Country progress",
+  "displayOption": "FitToPage",
+  "height": 1349,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "cp_best",
+      "target": "cp_worst",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_best",
+      "target": "cp_band_chart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_best",
+      "target": "cp_band_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_best",
+      "target": "cp_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_best",
+      "target": "cp_scatter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_best",
+      "target": "cp_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_best",
+      "target": "cp_kpi_compared",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_best",
+      "target": "cp_kpi_reduced",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_best",
+      "target": "cp_kpi_increased",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_best",
+      "target": "cp_kpi_median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_best",
+      "target": "cp_selection",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_worst",
+      "target": "cp_best",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_worst",
+      "target": "cp_band_chart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_worst",
+      "target": "cp_band_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_worst",
+      "target": "cp_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_worst",
+      "target": "cp_scatter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_worst",
+      "target": "cp_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_worst",
+      "target": "cp_kpi_compared",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_worst",
+      "target": "cp_kpi_reduced",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_worst",
+      "target": "cp_kpi_increased",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_worst",
+      "target": "cp_kpi_median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_worst",
+      "target": "cp_selection",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_chart",
+      "target": "cp_best",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_chart",
+      "target": "cp_worst",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_chart",
+      "target": "cp_band_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_chart",
+      "target": "cp_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_chart",
+      "target": "cp_scatter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_chart",
+      "target": "cp_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_chart",
+      "target": "cp_kpi_compared",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_chart",
+      "target": "cp_kpi_reduced",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_chart",
+      "target": "cp_kpi_increased",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_chart",
+      "target": "cp_kpi_median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_chart",
+      "target": "cp_selection",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_table",
+      "target": "cp_best",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_table",
+      "target": "cp_worst",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_table",
+      "target": "cp_band_chart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_table",
+      "target": "cp_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_table",
+      "target": "cp_scatter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_table",
+      "target": "cp_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_table",
+      "target": "cp_kpi_compared",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_table",
+      "target": "cp_kpi_reduced",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_table",
+      "target": "cp_kpi_increased",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_table",
+      "target": "cp_kpi_median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_band_table",
+      "target": "cp_selection",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_trend",
+      "target": "cp_best",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_trend",
+      "target": "cp_worst",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_trend",
+      "target": "cp_band_chart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_trend",
+      "target": "cp_band_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_trend",
+      "target": "cp_scatter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_trend",
+      "target": "cp_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_trend",
+      "target": "cp_kpi_compared",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_trend",
+      "target": "cp_kpi_reduced",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_trend",
+      "target": "cp_kpi_increased",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_trend",
+      "target": "cp_kpi_median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_trend",
+      "target": "cp_selection",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_scatter",
+      "target": "cp_best",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_scatter",
+      "target": "cp_worst",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_scatter",
+      "target": "cp_band_chart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_scatter",
+      "target": "cp_band_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_scatter",
+      "target": "cp_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_scatter",
+      "target": "cp_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_scatter",
+      "target": "cp_kpi_compared",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_scatter",
+      "target": "cp_kpi_reduced",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_scatter",
+      "target": "cp_kpi_increased",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_scatter",
+      "target": "cp_kpi_median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_scatter",
+      "target": "cp_selection",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_table",
+      "target": "cp_best",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_table",
+      "target": "cp_worst",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_table",
+      "target": "cp_band_chart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_table",
+      "target": "cp_band_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_table",
+      "target": "cp_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_table",
+      "target": "cp_scatter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_table",
+      "target": "cp_kpi_compared",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_table",
+      "target": "cp_kpi_reduced",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_table",
+      "target": "cp_kpi_increased",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_table",
+      "target": "cp_kpi_median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cp_table",
+      "target": "cp_selection",
+      "type": "NoFilter"
+    }
+  ]
+}

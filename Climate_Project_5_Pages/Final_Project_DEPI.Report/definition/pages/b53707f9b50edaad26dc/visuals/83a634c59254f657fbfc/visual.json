@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "83a634c59254f657fbfc",
   "position": {
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 115.21739130434783,
-    "width": 1919.5652173913043,
+    "height": 99.4188868859207,
+    "width": 1920.3542887964684,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "                                          How do the extremes behave?",
+                    "value": "How do the extremes behave?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Georgia",
@@ -27,20 +27,10 @@
                       "color": "#ffffff"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "center"
+                ]
               },
               {
                 "textRuns": [
-                  {
-                    "value": "                                                                ",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "Georgia",
-                      "fontSize": "14pt",
-                      "color": "#ffffff"
-                    }
-                  },
                   {
                     "value": " Highest & lowest country",
                     "textStyle": {
@@ -50,8 +40,7 @@
                       "color": "#e6e6e6"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "center"
+                ]
               }
             ]
           }
@@ -74,7 +63,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#313832'"
+                      "Value": "'#3B6F43'"
                     }
                   }
                 }
